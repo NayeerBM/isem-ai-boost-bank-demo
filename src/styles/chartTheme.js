@@ -31,12 +31,12 @@ export const CHART_TOOLTIP_PROPS = {
     wrapperClassName: "chart-tooltip",
     labelClassName: "chart-tooltip-label",
     contentStyle: {
-        padding: "var(--space-2) 10px",
-        backgroundColor: "var(--color-tooltip)",
-        border: 0,
+        padding: "8px 15px 6px",
+        backgroundColor: "var(--color-surface)",
+        border: "1px solid var(--color-border)",
         whiteSpace: "normal",
     },
-    labelStyle: { marginBottom: "var(--space-1)" },
+    labelStyle: { marginBottom: "5px" },
     itemStyle: { padding: 0, color: "inherit" },
     formatter(value, name, { color, payload }) {
         return [

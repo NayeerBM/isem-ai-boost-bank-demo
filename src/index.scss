@@ -199,34 +199,45 @@ body,
     }
 }
 
+/* Chart tooltip: white card from Figma; the dot keeps the series colour */
 .chart-tooltip {
-    padding: var(--space-2) 10px;
-    border-radius: var(--radius-tooltip);
-    background: var(--color-tooltip);
-    color: var(--color-on-dark);
+    border-radius: var(--radius-chip);
+    box-shadow: 1px 1px 10px 2px rgb(22 20 25 / 10%);
+    color: var(--color-text);
     font-family: var(--font-family);
-    font-size: 11px;
-    letter-spacing: 0.2px;
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
 
     &-label {
-        margin-bottom: var(--space-1);
-        font-weight: 700;
+        font-weight: 500;
+    }
+
+    .recharts-tooltip-item-list {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
     }
 
     .recharts-tooltip-item-value {
         display: flex;
         align-items: center;
-        gap: 6px;
+
+        span:not(.chart-tooltip-dot)::after {
+            content: ":";
+        }
 
         strong {
-            margin-left: auto;
-            padding-left: var(--space-3);
+            margin-left: 0.25em;
+            font-weight: inherit;
         }
     }
 
     &-dot {
         width: 8px;
         height: 8px;
+        margin-right: 7px;
         border-radius: 50%;
+        box-shadow: 0 0 5px 2px rgb(255 255 255 / 50%);
     }
 }
