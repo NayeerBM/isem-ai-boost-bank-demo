@@ -222,6 +222,10 @@ function SummaryBarChart({
         filter.duration,
     );
     const hasHighlight = data.some((point) => point.highlighted);
+    const bars = data.map((point, index) => ({
+        ...point,
+        color: BAR_COLORS[index % BAR_COLORS.length],
+    }));
 
     return (
         <ChartCard
@@ -239,7 +243,7 @@ function SummaryBarChart({
             <div className="chart-card-plot">
                 <ResponsiveContainer width="100%" height="100%">
                     <BarChart
-                        data={data}
+                        data={bars}
                         margin={{ top: 9, right: 10, bottom: 0, left: 0 }}
                     >
                         <CartesianGrid vertical={false} stroke={GRID_COLOR} />
@@ -261,10 +265,10 @@ function SummaryBarChart({
                             isAnimationActive={!reducedMotion}
                             animationDuration={500}
                         >
-                            {data.map((point, index) => (
+                            {bars.map((point) => (
                                 <Cell
                                     key={point.key}
-                                    fill={BAR_COLORS[index % BAR_COLORS.length]}
+                                    fill={point.color}
                                     fillOpacity={
                                         hasHighlight && !point.highlighted
                                             ? 0.25

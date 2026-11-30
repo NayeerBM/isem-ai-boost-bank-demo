@@ -45,7 +45,7 @@ export const CHART_TOOLTIP_PROPS = {
                 null,
                 createElement("span", {
                     className: "chart-tooltip-dot",
-                    style: { background: color ?? payload?.fill },
+                    style: { background: color ?? payload?.color ?? payload?.fill },
                 }),
                 createElement("span", null, name),
                 createElement("strong", null, value),
