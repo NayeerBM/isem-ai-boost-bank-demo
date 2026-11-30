@@ -20,12 +20,16 @@ Switch pages from the sidebar (Dashboard group) or by URL. The header shows only
 
 ## Scripts
 
-| Command           | Purpose                      |
-| ----------------- | ---------------------------- |
-| `npm run dev`     | Start the dev server         |
-| `npm run build`   | Build for production         |
-| `npm run lint`    | Run ESLint                   |
-| `npm run preview` | Preview the production build |
+| Command            | Purpose                                              |
+| ------------------ | ---------------------------------------------------- |
+| `npm run dev`      | Start the dev server                                 |
+| `npm run build`    | Build for production                                 |
+| `npm run lint`     | Run ESLint                                           |
+| `npm run lint:css` | Run Stylelint on the SCSS files                      |
+| `npm run format`   | Format all code with ESLint and Stylelint (4 spaces) |
+| `npm run preview`  | Preview the production build                         |
+
+Formatting uses ESLint (`@stylistic/eslint-plugin`) and Stylelint (`@stylistic/stylelint-plugin`). In VS Code, install the recommended ESLint and Stylelint extensions and use Format Document.
 
 ## Structure
 

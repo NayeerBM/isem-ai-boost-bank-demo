@@ -1,9 +1,21 @@
 {
-    "extends": ["stylelint-config-standard-scss"],
+    "extends": [
+        "stylelint-config-standard-scss",
+        "@stylistic/stylelint-plugin/recommended"
+    ],
     "rules": {
         "value-keyword-case": [
             "lower",
             { "ignoreKeywords": ["BlinkMacSystemFont"] }
         ]
-    }
+    },
+    "overrides": [
+        {
+            "files": ["**/*.scss"],
+            "rules": {
+                "@stylistic/scss/indentation": 4,
+                "@stylistic/scss/string-quotes": "double"
+            }
+        }
+    ]
 }
