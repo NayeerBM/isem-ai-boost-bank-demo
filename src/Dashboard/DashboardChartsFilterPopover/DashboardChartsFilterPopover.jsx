@@ -62,24 +62,22 @@ export default function DashboardChartsFilterPopover({
                 <span className="chart-filter-title">Filters</span>
                 <div className="chart-filter-actions">
                     <Tooltip title="Reset">
-                        <Button
-                            type="text"
+                        <div
                             className="chart-filter-icon-button"
                             onClick={() => setDraft(resetValue)}
                             aria-label="Reset filters"
                         >
                             <Refresh />
-                        </Button>
+                        </div>
                     </Tooltip>
                     <Tooltip title="Close">
-                        <Button
-                            type="text"
+                        <div
                             className="chart-filter-icon-button"
                             onClick={() => setOpen(false)}
                             aria-label="Close filters"
                         >
                             <Minus />
-                        </Button>
+                        </div>
                     </Tooltip>
                 </div>
             </div>

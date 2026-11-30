@@ -41,25 +41,16 @@
         gap: var(--space-2);
     }
 
-    &-icon-button.ant-btn {
-        position: static;
+    &-icon-button {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         width: 24px;
         height: 24px;
-        padding: 0;
-        border: 0;
         border-radius: 50px;
         background: var(--color-icon-button);
-        line-height: 1;
         cursor: pointer;
         transition: background var(--transition-fast);
-
-        &:focus,
-        &:active {
-            background: var(--color-icon-button);
-        }
 
         &:hover {
             background: var(--color-icon-button-hover);
