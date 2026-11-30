@@ -63,7 +63,6 @@ const LINE_SERIES = [
 function ChartCard({
     title,
     subtitle,
-    badge,
     filter,
     className = "",
     children,
@@ -75,9 +74,6 @@ function ChartCard({
                     <h3 className="card-title">{title}</h3>
                     <p className="chart-card-subtitle text-body">
                         {subtitle}
-                        {badge && (
-                            <span className="chart-card-badge">{badge}</span>
-                        )}
                     </p>
                 </div>
                 {filter}

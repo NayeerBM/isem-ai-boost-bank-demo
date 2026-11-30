@@ -59,7 +59,6 @@ import "./CommitteeOverviewCharts.scss";
 function ChartCard({
     title,
     subtitle,
-    badge,
     filter,
     className = "",
     children,
@@ -71,9 +70,6 @@ function ChartCard({
                     <h3 className="card-title">{title}</h3>
                     <p className="chart-card-subtitle text-body">
                         {subtitle}
-                        {badge && (
-                            <span className="chart-card-badge">{badge}</span>
-                        )}
                     </p>
                 </div>
                 {filter}
@@ -274,7 +270,6 @@ function BacklogChart({
     filter,
     resetValue,
     onFilterChange,
-    period,
     data,
     axis,
 }) {
@@ -289,16 +284,6 @@ function BacklogChart({
         <ChartCard
             title="AML Investigation Backlogs"
             subtitle="Cases Summary"
-            badge={(
-                <>
-                    <CalendarDates
-                        width={10}
-                        height={10}
-                        color="currentColor"
-                    />
-                    {period.label}
-                </>
-            )}
             filter={(
                 <DashboardChartsFilterPopover
                     value={filter}
@@ -405,7 +390,6 @@ function TopRulesChart({
     filter,
     resetValue,
     onFilterChange,
-    period,
     data,
     axis,
 }) {
@@ -422,16 +406,6 @@ function TopRulesChart({
             className="rules-card"
             title="Top 10 Rules Generating Red Flags"
             subtitle="Rules Summary"
-            badge={(
-                <>
-                    <CalendarDates
-                        width={10}
-                        height={10}
-                        color="currentColor"
-                    />
-                    {period.label}
-                </>
-            )}
             filter={(
                 <DashboardChartsFilterPopover
                     value={filter}
@@ -598,7 +572,6 @@ export default function CommitteeOverviewCharts() {
                     filter={backlog.filter}
                     resetValue={resetFilters.backlog}
                     onFilterChange={setChartFilter("backlog")}
-                    period={backlog.period}
                     data={backlog.data}
                     axis={backlog.axis}
                 />
@@ -607,7 +580,6 @@ export default function CommitteeOverviewCharts() {
                     filter={rules.filter}
                     resetValue={resetFilters.rules}
                     onFilterChange={setChartFilter("rules")}
-                    period={rules.period}
                     data={rules.data}
                     axis={rules.axis}
                 />
