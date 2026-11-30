@@ -113,19 +113,21 @@ function TrendBadge({ value, suffix = "" }) {
         <span
             className={`trend-badge ${isUp ? "trend-badge-up" : "trend-badge-down"}`}
         >
-            {isUp ? (
-                <ArrowIncrease
-                    role="img"
-                    aria-hidden={false}
-                    aria-label="Increase"
-                />
-            ) : (
-                <ArrowDecrease
-                    role="img"
-                    aria-hidden={false}
-                    aria-label="Decrease"
-                />
-            )}
+            {isUp
+                ? (
+                        <ArrowIncrease
+                            role="img"
+                            aria-hidden={false}
+                            aria-label="Increase"
+                        />
+                    )
+                : (
+                        <ArrowDecrease
+                            role="img"
+                            aria-hidden={false}
+                            aria-label="Decrease"
+                        />
+                    )}
             {isUp ? "" : "-"}
             {Math.abs(value)}
             {suffix}
@@ -146,8 +148,7 @@ function OverviewSection({ filter, kpis, onFilterChange }) {
                         value={filter.quarter}
                         options={QUARTER_SELECT_OPTIONS}
                         onChange={(quarter) =>
-                            onFilterChange({ ...filter, quarter })
-                        }
+                            onFilterChange({ ...filter, quarter })}
                     />
                     <FilterPill
                         icon={<CalendarDates />}
@@ -158,8 +159,7 @@ function OverviewSection({ filter, kpis, onFilterChange }) {
                             onFilterChange({
                                 ...filter,
                                 year: year ?? filter.year,
-                            })
-                        }
+                            })}
                     />
                 </div>
             </header>
@@ -230,14 +230,14 @@ function SummaryBarChart({
         <ChartCard
             title={title}
             subtitle={DURATION_SUMMARY[filter.duration]}
-            filter={
+            filter={(
                 <DashboardChartsFilterPopover
                     value={filter}
                     resetValue={resetValue}
                     onApply={onFilterChange}
                     ariaLabel={`Filter ${title}`}
                 />
-            }
+            )}
         >
             <div className="chart-card-plot">
                 <ResponsiveContainer width="100%" height="100%">
@@ -292,27 +292,26 @@ function RiskTrendChart({ filter, resetValue, onFilterChange, data }) {
     const axis = buildAxis(
         Math.max(
             ...data.map((point) =>
-                Math.max(point.fraudLoss, point.fraudPrevented),
-            ),
+                Math.max(point.fraudLoss, point.fraudPrevented)),
         ),
         filter.duration,
     );
-    const sidePadding =
-        data.length <= 4 ? Math.round(width * QUARTER_PADDING_RATIO) : 24;
+    const sidePadding
+        = data.length <= 4 ? Math.round(width * QUARTER_PADDING_RATIO) : 24;
 
     return (
         <ChartCard
             className="trend-card"
             title="Financial Crime Risk Trends"
             subtitle="Fraud Loss vs Fraud Prevented"
-            filter={
+            filter={(
                 <DashboardChartsFilterPopover
                     value={filter}
                     resetValue={resetValue}
                     onApply={onFilterChange}
                     ariaLabel="Filter Financial Crime Risk Trends"
                 />
-            }
+            )}
         >
             <div className="chart-card-plot" ref={ref}>
                 <ResponsiveContainer width="100%" height="100%">
@@ -413,8 +412,7 @@ function buildChart(chartFilter, globalFilter) {
 export default function BoardOverviewCharts() {
     const [filter, setFilter] = useState(DEFAULT_GLOBAL_FILTER);
     const [chartFilters, setChartFilters] = useState(() =>
-        defaultChartFilters(DEFAULT_GLOBAL_FILTER),
-    );
+        defaultChartFilters(DEFAULT_GLOBAL_FILTER));
 
     const resetFilters = defaultChartFilters(filter);
     const setChartFilter = (key) => (value) =>

@@ -135,8 +135,7 @@
         font-size: var(--font-size-body);
     }
 
-    &-field
-        .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+    &-field .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
         background: var(--color-primary-soft);
         color: var(--color-primary);
         font-weight: 600;

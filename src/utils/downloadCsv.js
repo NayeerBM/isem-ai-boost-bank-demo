@@ -2,7 +2,7 @@ const BOM = String.fromCharCode(0xfeff);
 
 function escapeCell(value) {
     const text = String(value ?? "");
-    return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    return /[",\n]/.test(text) ? `"${text.replace(/"/g, "\"\"")}"` : text;
 }
 
 export function downloadCsv(filename, rows) {

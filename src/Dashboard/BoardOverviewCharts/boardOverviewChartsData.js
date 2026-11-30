@@ -32,8 +32,7 @@ const SERIES_RANGE = {
 export function buildSeries(filter, globalFilter) {
     const [min, max] = SERIES_RANGE[filter.duration];
     return buildPeriods(filter, globalFilter).map((period) =>
-        buildPoint(period.key, period.label, min, max, period.highlighted),
-    );
+        buildPoint(period.key, period.label, min, max, period.highlighted));
 }
 
 function kpisForQuarter(year, quarter) {
@@ -71,9 +70,9 @@ function previousPeriodKpis(year, quarter) {
 export function buildKpis({ year, quarter }) {
     const current = quarter ? kpisForQuarter(year, quarter) : kpisForYear(year);
     const previous = previousPeriodKpis(year, quarter);
-    const lossChange =
-        (current.fraudLossesAmount - previous.fraudLossesAmount) /
-        previous.fraudLossesAmount;
+    const lossChange
+        = (current.fraudLossesAmount - previous.fraudLossesAmount)
+            / previous.fraudLossesAmount;
 
     return {
         ...current,

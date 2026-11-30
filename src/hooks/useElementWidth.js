@@ -8,8 +8,7 @@ export function useElementWidth() {
         const node = ref.current;
         if (!node) return undefined;
         const observer = new ResizeObserver(([entry]) =>
-            setWidth(entry.contentRect.width),
-        );
+            setWidth(entry.contentRect.width));
         observer.observe(node);
         return () => observer.disconnect();
     }, []);

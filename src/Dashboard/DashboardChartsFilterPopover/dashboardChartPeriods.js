@@ -85,9 +85,9 @@ export function buildPeriods(filter, globalFilter) {
             key: `${filter.year}-M${value}`,
             label: moment().month(value).format("MMM"),
             highlighted:
-                filter.year === globalYear &&
-                quarter !== null &&
-                quarterOfMonth(value) === quarter,
+                filter.year === globalYear
+                && quarter !== null
+                && quarterOfMonth(value) === quarter,
         }));
     }
 

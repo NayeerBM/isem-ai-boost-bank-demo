@@ -198,10 +198,10 @@ function describePeriod(filter, globalFilter) {
     if (filter.duration === "quarterly") {
         return quarter
             ? {
-                  key: `${year}-Q${quarter}`,
-                  label: `Q${quarter} ${year}`,
-                  scale: "quarter",
-              }
+                    key: `${year}-Q${quarter}`,
+                    label: `Q${quarter} ${year}`,
+                    scale: "quarter",
+                }
             : { key: `${year}`, label: `${year}`, scale: "year" };
     }
     if (filter.duration === "yearly") {
@@ -330,8 +330,7 @@ export function buildExportRows({
         blank,
         ["Overview", "Metric", "Value"],
         ...kpiRows.flatMap((row) =>
-            row.cards.map((card) => [card.caption, card.label, card.value]),
-        ),
+            row.cards.map((card) => [card.caption, card.label, card.value])),
         blank,
         ["Red Flag Inflow vs Case Investigation Completion"],
         ["Period", "Red Flag Inflow", "Case Completion"],

@@ -139,8 +139,7 @@ function CommitteeOverviewSection({ filter, rows, onFilterChange }) {
                         value={filter.quarter}
                         options={QUARTER_SELECT_OPTIONS}
                         onChange={(quarter) =>
-                            onFilterChange({ ...filter, quarter })
-                        }
+                            onFilterChange({ ...filter, quarter })}
                     />
                     <FilterPill
                         icon={<CalendarDates />}
@@ -151,8 +150,7 @@ function CommitteeOverviewSection({ filter, rows, onFilterChange }) {
                             onFilterChange({
                                 ...filter,
                                 year: year ?? filter.year,
-                            })
-                        }
+                            })}
                     />
                 </div>
             </header>
@@ -180,8 +178,8 @@ function InflowCompletionChart({
 }) {
     const { ref, width } = useElementWidth();
     const reducedMotion = usePrefersReducedMotion();
-    const sidePadding =
-        data.length <= 5 && width >= INFLOW_NARROW_WIDTH
+    const sidePadding
+        = data.length <= 5 && width >= INFLOW_NARROW_WIDTH
             ? Math.round(width * FEW_POINTS_PADDING_RATIO)
             : 24;
     const hasHighlight = data.some((point) => point.highlighted);
@@ -191,14 +189,14 @@ function InflowCompletionChart({
             className="inflow-card"
             title="Red Flag Inflow vs Case Investigation Completion"
             subtitle="Productivity Summary"
-            filter={
+            filter={(
                 <DashboardChartsFilterPopover
                     value={filter}
                     resetValue={resetValue}
                     onApply={onFilterChange}
                     ariaLabel="Filter Red Flag Inflow vs Case Investigation Completion"
                 />
-            }
+            )}
         >
             <div className="chart-card-plot" ref={ref}>
                 <ResponsiveContainer width="100%" height="100%">
@@ -282,8 +280,8 @@ function BacklogChart({
 }) {
     const { ref, width } = useElementWidth();
     const reducedMotion = usePrefersReducedMotion();
-    const sidePadding =
-        width >= BACKLOG_NARROW_WIDTH
+    const sidePadding
+        = width >= BACKLOG_NARROW_WIDTH
             ? Math.round(width * SIDE_PADDING_RATIO)
             : 8;
 
@@ -291,7 +289,7 @@ function BacklogChart({
         <ChartCard
             title="AML Investigation Backlogs"
             subtitle="Cases Summary"
-            badge={
+            badge={(
                 <>
                     <CalendarDates
                         width={10}
@@ -300,15 +298,15 @@ function BacklogChart({
                     />
                     {period.label}
                 </>
-            }
-            filter={
+            )}
+            filter={(
                 <DashboardChartsFilterPopover
                     value={filter}
                     resetValue={resetValue}
                     onApply={onFilterChange}
                     ariaLabel="Filter AML Investigation Backlogs"
                 />
-            }
+            )}
         >
             <div className="chart-card-plot" ref={ref}>
                 <ResponsiveContainer width="100%" height="100%">
@@ -323,8 +321,7 @@ function BacklogChart({
                             tickFormatter={(label) =>
                                 width >= BACKLOG_NARROW_WIDTH
                                     ? label
-                                    : label.replace(" Days", "d")
-                            }
+                                    : label.replace(" Days", "d")}
                         />
                         <YAxis
                             {...Y_AXIS_PROPS}
@@ -415,8 +412,8 @@ function TopRulesChart({
     const reducedMotion = usePrefersReducedMotion();
     const { ref, width } = useElementWidth();
     const domain = [0, axis.max];
-    const ticks =
-        width && width < RULES_NARROW_WIDTH
+    const ticks
+        = width && width < RULES_NARROW_WIDTH
             ? axis.ticks.filter((_, index) => index % 2 === 0)
             : axis.ticks;
 
@@ -425,7 +422,7 @@ function TopRulesChart({
             className="rules-card"
             title="Top 10 Rules Generating Red Flags"
             subtitle="Rules Summary"
-            badge={
+            badge={(
                 <>
                     <CalendarDates
                         width={10}
@@ -434,15 +431,15 @@ function TopRulesChart({
                     />
                     {period.label}
                 </>
-            }
-            filter={
+            )}
+            filter={(
                 <DashboardChartsFilterPopover
                     value={filter}
                     resetValue={resetValue}
                     onApply={onFilterChange}
                     ariaLabel="Filter Top 10 Rules Generating Red Flags"
                 />
-            }
+            )}
         >
             <div className="chart-card-plot rules-card-plot" ref={ref}>
                 <ResponsiveContainer width="100%" height="100%">
@@ -463,8 +460,7 @@ function TopRulesChart({
                             domain={domain}
                             ticks={ticks}
                             tickFormatter={(value) =>
-                                `${Math.round((value / axis.max) * 100)}%`
-                            }
+                                `${Math.round((value / axis.max) * 100)}%`}
                         />
                         <XAxis
                             {...NUMBER_AXIS_PROPS}
@@ -533,8 +529,7 @@ function defaultChartFilters(globalFilter) {
 export default function CommitteeOverviewCharts() {
     const [filter, setFilter] = useState(DEFAULT_GLOBAL_FILTER);
     const [chartFilters, setChartFilters] = useState(() =>
-        defaultChartFilters(DEFAULT_GLOBAL_FILTER),
-    );
+        defaultChartFilters(DEFAULT_GLOBAL_FILTER));
 
     const resetFilters = defaultChartFilters(filter);
     const setChartFilter = (key) => (value) =>
