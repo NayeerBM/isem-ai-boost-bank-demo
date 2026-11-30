@@ -1,4 +1,5 @@
 @use "../../styles/breakpoints" as bp;
+
 .trend-badge {
   display: inline-flex;
   align-items: center;
@@ -119,6 +120,7 @@
 
   .ant-tooltip-arrow-content {
     --antd-arrow-background-color: var(--color-tooltip);
+
     background: var(--color-tooltip);
   }
 }

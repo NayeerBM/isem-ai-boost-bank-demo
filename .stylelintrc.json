@@ -1,0 +1,9 @@
+{
+    "extends": ["stylelint-config-standard-scss"],
+    "rules": {
+        "value-keyword-case": [
+            "lower",
+            { "ignoreKeywords": ["BlinkMacSystemFont"] }
+        ]
+    }
+}
