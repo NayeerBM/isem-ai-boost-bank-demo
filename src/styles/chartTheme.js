@@ -14,7 +14,7 @@ export const Y_AXIS_PROPS = {
     axisLine: false,
     tickLine: false,
     tick: AXIS_TICK,
-    width: 40,
+    width: 51,
     tickMargin: 10,
 };
 
@@ -23,7 +23,8 @@ export const X_AXIS_PROPS = {
     axisLine: false,
     tickLine: false,
     tick: AXIS_TICK,
-    tickMargin: 12,
+    tickMargin: 20,
+    height: 38,
     interval: 0,
 };
 

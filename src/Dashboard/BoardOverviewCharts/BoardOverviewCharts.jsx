@@ -244,7 +244,7 @@ function SummaryBarChart({
                 <ResponsiveContainer width="100%" height="100%">
                     <BarChart
                         data={bars}
-                        margin={{ top: 9, right: 10, bottom: 0, left: 0 }}
+                        margin={{ top: 8, right: 11, bottom: 0, left: 0 }}
                     >
                         <CartesianGrid vertical={false} stroke={GRID_COLOR} />
                         <XAxis {...X_AXIS_PROPS} />
@@ -318,7 +318,7 @@ function RiskTrendChart({ filter, resetValue, onFilterChange, data }) {
                 <ResponsiveContainer width="100%" height="100%">
                     <LineChart
                         data={data}
-                        margin={{ top: 9, right: 20, bottom: 0, left: 20 }}
+                        margin={{ top: 8, right: 41, bottom: 0, left: 30 }}
                     >
                         <CartesianGrid vertical={false} stroke={GRID_COLOR} />
                         <XAxis

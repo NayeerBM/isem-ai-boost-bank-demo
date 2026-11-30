@@ -198,7 +198,7 @@ function InflowCompletionChart({
                 <ResponsiveContainer width="100%" height="100%">
                     <LineChart
                         data={data}
-                        margin={{ top: 9, right: 20, bottom: 0, left: 0 }}
+                        margin={{ top: 8, right: 41, bottom: 0, left: 30 }}
                     >
                         <CartesianGrid vertical={false} stroke={GRID_COLOR} />
                         <XAxis
@@ -297,7 +297,7 @@ function BacklogChart({
                 <ResponsiveContainer width="100%" height="100%">
                     <BarChart
                         data={data}
-                        margin={{ top: 9, right: 20, bottom: 0, left: 0 }}
+                        margin={{ top: 8, right: 41, bottom: 0, left: 30 }}
                     >
                         <CartesianGrid vertical={false} stroke={GRID_COLOR} />
                         <XAxis
@@ -336,8 +336,8 @@ function BacklogChart({
     );
 }
 
-const LABEL_WIDTH = 100;
-const LABEL_GAP = 21;
+const LABEL_WIDTH = 125;
+const LABEL_GAP = 15;
 const MAX_CHARS_PER_LINE = 15;
 const LINE_HEIGHT = 18;
 const RULES_NARROW_WIDTH = 640;
@@ -420,7 +420,7 @@ function TopRulesChart({
                     <BarChart
                         data={data}
                         layout="vertical"
-                        margin={{ top: 0, right: 30, bottom: 0, left: 20 }}
+                        margin={{ top: 0, right: 40, bottom: 0, left: 20 }}
                     >
                         <CartesianGrid
                             horizontal={false}
@@ -431,6 +431,7 @@ function TopRulesChart({
                             {...NUMBER_AXIS_PROPS}
                             xAxisId="share"
                             orientation="top"
+                            tickMargin={10}
                             domain={domain}
                             ticks={ticks}
                             tickFormatter={(value) =>
@@ -440,6 +441,7 @@ function TopRulesChart({
                             {...NUMBER_AXIS_PROPS}
                             xAxisId="count"
                             domain={domain}
+                            tickMargin={11}
                             ticks={ticks}
                         />
                         <YAxis
