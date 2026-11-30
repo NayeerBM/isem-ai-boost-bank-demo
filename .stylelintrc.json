@@ -6,15 +6,23 @@
     "rules": {
         "value-keyword-case": [
             "lower",
-            { "ignoreKeywords": ["BlinkMacSystemFont"] }
-        ]
+            {
+                "ignoreKeywords": [
+                    "BlinkMacSystemFont"
+                ]
+            }
+        ],
+        "@stylistic/color-hex-case": "upper"
     },
     "overrides": [
         {
-            "files": ["**/*.scss"],
+            "files": [
+                "**/*.scss"
+            ],
             "rules": {
                 "@stylistic/scss/indentation": 4,
-                "@stylistic/scss/string-quotes": "double"
+                "@stylistic/scss/string-quotes": "double",
+                "@stylistic/scss/color-hex-case": "upper"
             }
         }
     ]

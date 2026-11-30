@@ -145,8 +145,8 @@ export function buildAppetite(globalFilter) {
 /* Red Flag Inflow vs Case Investigation Completion */
 
 export const INFLOW_SERIES = [
-    { key: "inflow", name: "Red Flag Inflow", color: "#e53935" },
-    { key: "completion", name: "Case Completion", color: "#1a7d71" },
+    { key: "inflow", name: "Red Flag Inflow", color: "#E53935" },
+    { key: "completion", name: "Case Completion", color: "#1A7D71" },
 ];
 
 const INFLOW_RANGE = {
@@ -234,11 +234,11 @@ function scaledValue(seed, period, [min, max]) {
 }
 
 const BACKLOG_BUCKETS = [
-    { key: "le7", label: "≤ 7 Days", color: "#09285f" },
+    { key: "le7", label: "≤ 7 Days", color: "#09285F" },
     { key: "8to14", label: "8-14 Days", color: "#264886" },
-    { key: "15to21", label: "15-21 Days", color: "#8eabe0" },
-    { key: "22to30", label: "22-30 Days", color: "#bfcfeb" },
-    { key: "gt30", label: "> 30 Days", color: "#d5e4ff" },
+    { key: "15to21", label: "15-21 Days", color: "#8EABE0" },
+    { key: "22to30", label: "22-30 Days", color: "#BFCFEB" },
+    { key: "gt30", label: "> 30 Days", color: "#D5E4FF" },
 ];
 
 export function buildBacklog(filter, globalFilter) {
@@ -255,16 +255,16 @@ export function buildBacklog(filter, globalFilter) {
 }
 
 const RULE_COLORS = [
-    "#09285f",
-    "#203d71",
+    "#09285F",
+    "#203D71",
     "#264886",
-    "#4d6794",
-    "#647ca6",
-    "#8eabe0",
-    "#91a5ca",
-    "#a8badb",
-    "#becfed",
-    "#d5e4ff",
+    "#4D6794",
+    "#647CA6",
+    "#8EABE0",
+    "#91A5CA",
+    "#A8BADB",
+    "#BECFED",
+    "#D5E4FF",
 ];
 
 const RULES = [

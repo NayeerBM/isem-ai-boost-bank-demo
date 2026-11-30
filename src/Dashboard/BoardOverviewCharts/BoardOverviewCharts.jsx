@@ -52,11 +52,11 @@ import {
 } from "../../assets/images/SVGLogo";
 import "./BoardOverviewCharts.scss";
 
-const BAR_COLORS = ["#09285f", "#5273b0", "#8eabe0", "#d5e4ff"];
+const BAR_COLORS = ["#09285F", "#5273B0", "#8EABE0", "#D5E4FF"];
 
 const LINE_SERIES = [
-    { key: "fraudLoss", name: "Fraud Loss", color: "#e53935" },
-    { key: "fraudPrevented", name: "Fraud Prevented", color: "#1a7d71" },
+    { key: "fraudLoss", name: "Fraud Loss", color: "#E53935" },
+    { key: "fraudPrevented", name: "Fraud Prevented", color: "#1A7D71" },
 ];
 
 function ChartCard({

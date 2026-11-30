@@ -1,9 +1,9 @@
 import { createElement, Fragment } from "react";
 
-export const GRID_COLOR = "#d9d9d9";
+export const GRID_COLOR = "#D9D9D9";
 
 export const AXIS_TICK = {
-    fill: "#7f7f7f",
+    fill: "#7F7F7F",
     fontSize: 12,
     fontWeight: 500,
     letterSpacing: 0.4,
