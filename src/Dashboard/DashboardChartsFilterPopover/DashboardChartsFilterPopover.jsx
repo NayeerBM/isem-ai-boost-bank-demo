@@ -62,24 +62,24 @@ export default function DashboardChartsFilterPopover({
                 <span className="chart-filter-title">Filters</span>
                 <div className="chart-filter-actions">
                     <Tooltip title="Reset">
-                        <button
-                            type="button"
+                        <Button
+                            type="text"
                             className="chart-filter-icon-button"
                             onClick={() => setDraft(resetValue)}
                             aria-label="Reset filters"
                         >
                             <Refresh />
-                        </button>
+                        </Button>
                     </Tooltip>
                     <Tooltip title="Close">
-                        <button
-                            type="button"
+                        <Button
+                            type="text"
                             className="chart-filter-icon-button"
                             onClick={() => setOpen(false)}
                             aria-label="Close filters"
                         >
                             <Minus />
-                        </button>
+                        </Button>
                     </Tooltip>
                 </div>
             </div>
@@ -139,13 +139,13 @@ export default function DashboardChartsFilterPopover({
             overlayClassName="chart-filter-overlay"
             destroyTooltipOnHide
         >
-            <button
-                type="button"
+            <Button
+                type="text"
                 className="icon-button"
                 aria-label={ariaLabel}
             >
                 <Filter />
-            </button>
+            </Button>
         </Popover>
     );
 }
@@ -187,8 +187,8 @@ export function FilterPill({
             placement="bottomRight"
             overlayClassName="filter-pill-menu"
         >
-            <button
-                type="button"
+            <Button
+                type="text"
                 className={`filter-pill${selected ? " filter-pill-active" : ""}`}
             >
                 {icon}
@@ -196,7 +196,7 @@ export function FilterPill({
                     {selected ? selected.label : placeholder}
                 </span>
                 <ChevronDownLight />
-            </button>
+            </Button>
         </Dropdown>
     );
 }

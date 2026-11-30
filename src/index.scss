@@ -127,7 +127,8 @@ body,
     justify-content: flex-end;
 }
 
-.icon-button {
+.icon-button.ant-btn {
+    position: static;
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
@@ -138,8 +139,14 @@ body,
     border: 0;
     border-radius: 30px;
     background: var(--color-surface-muted);
+    line-height: 1;
     cursor: pointer;
     transition: background var(--transition-fast);
+
+    &:focus,
+    &:active {
+        background: var(--color-surface-muted);
+    }
 
     &:hover,
     &:focus-visible,

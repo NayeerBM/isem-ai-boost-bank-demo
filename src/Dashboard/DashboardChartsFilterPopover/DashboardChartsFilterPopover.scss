@@ -41,7 +41,8 @@
         gap: var(--space-2);
     }
 
-    &-icon-button {
+    &-icon-button.ant-btn {
+        position: static;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -51,8 +52,14 @@
         border: 0;
         border-radius: 50px;
         background: var(--color-icon-button);
+        line-height: 1;
         cursor: pointer;
         transition: background var(--transition-fast);
+
+        &:focus,
+        &:active {
+            background: var(--color-icon-button);
+        }
 
         &:hover {
             background: var(--color-icon-button-hover);
@@ -163,34 +170,42 @@
     }
 }
 
-.filter-pill {
+.filter-pill.ant-btn {
+    position: static;
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
+    height: auto;
     padding: 5px;
     border: 0;
     border-radius: var(--radius-pill);
     background: var(--color-surface-muted);
     font-family: var(--font-family);
+    line-height: 1;
     cursor: pointer;
     transition: background var(--transition-fast);
 
-    &-text {
-        color: var(--color-text-placeholder);
-        font-size: var(--font-size-body);
-        font-weight: 500;
-        line-height: 1.5;
-        letter-spacing: 0.4px;
-        text-align: right;
-    }
-
-    &-active &-text {
-        color: var(--color-text);
+    &:focus,
+    &:active {
+        background: var(--color-surface-muted);
     }
 
     &:hover,
     &.ant-dropdown-open {
         background: var(--color-surface-hover);
+    }
+}
+
+.filter-pill-text {
+    color: var(--color-text-placeholder);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+    text-align: right;
+
+    .filter-pill-active & {
+        color: var(--color-text);
     }
 }
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Button } from "antd";
 import logo from "./assets/logo.svg";
 import { ChevronUp, Home } from "./assets/images/SVGLogo";
 import "./AppLayout.scss";
@@ -8,8 +9,8 @@ function Sidebar({ routes, currentPath }) {
 
     return (
         <nav className="sidebar" aria-label="Main navigation">
-            <button
-                type="button"
+            <Button
+                type="text"
                 className="sidebar-group"
                 aria-expanded={open}
                 aria-controls="sidebar-dashboard"
@@ -22,7 +23,7 @@ function Sidebar({ routes, currentPath }) {
                 <ChevronUp
                     className={`sidebar-chevron${open ? "" : " sidebar-chevron-closed"}`}
                 />
-            </button>
+            </Button>
 
             {open && (
                 <ul id="sidebar-dashboard" className="sidebar-list">

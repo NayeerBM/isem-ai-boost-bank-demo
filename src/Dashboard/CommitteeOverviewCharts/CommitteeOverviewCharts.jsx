@@ -1,4 +1,4 @@
-// import { Tooltip } from "antd"; // Export is disabled for now
+// import { Button, Tooltip } from "antd"; // Export is disabled for now
 import {
     QUARTER_SELECT_OPTIONS,
     YEAR_SELECT_OPTIONS,
@@ -89,14 +89,14 @@ function ChartCard({
 //   return (
 //     <div className="page-toolbar">
 //       <Tooltip title="Export CSV" placement="left">
-//         <button
-//           type="button"
+//         <Button
+//           type="text"
 //           className="icon-button"
 //           onClick={onClick}
 //           aria-label="Export dashboard data as CSV"
 //         >
 //           <Share />
-//         </button>
+//         </Button>
 //       </Tooltip>
 //     </div>
 //   );

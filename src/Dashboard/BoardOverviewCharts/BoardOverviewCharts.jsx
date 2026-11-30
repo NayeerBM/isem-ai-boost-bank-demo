@@ -1,4 +1,5 @@
 import { Tooltip } from "antd";
+// import { Button } from "antd"; // Export is disabled for now
 import { formatRM } from "../../utils/formatValue";
 import {
     buildKpiCards,
@@ -92,14 +93,14 @@ function ChartCard({
 //   return (
 //     <div className="page-toolbar">
 //       <Tooltip title="Export CSV" placement="left">
-//         <button
-//           type="button"
+//         <Button
+//           type="text"
 //           className="icon-button"
 //           onClick={onClick}
 //           aria-label="Export dashboard data as CSV"
 //         >
 //           <Share />
-//         </button>
+//         </Button>
 //       </Tooltip>
 //     </div>
 //   );
