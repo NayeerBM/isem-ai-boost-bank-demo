@@ -1,5 +1,3 @@
-@use "./styles/breakpoints" as bp;
-
 /* Page frame */
 
 .app-layout {
@@ -7,10 +5,6 @@
 
   &-body {
     display: flex;
-
-    @media (max-width: bp.$tablet) {
-      flex-direction: column;
-    }
   }
 
   &-content {
@@ -55,12 +49,6 @@
   padding: 10px var(--space-5);
   background: var(--color-surface-muted);
   font-family: var(--font-family);
-
-  @media (max-width: bp.$tablet) {
-    position: static;
-    width: 100%;
-    height: auto;
-  }
 
   &-group {
     display: flex;
