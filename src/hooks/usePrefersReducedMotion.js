@@ -3,16 +3,16 @@ import { useEffect, useState } from "react";
 const QUERY = "(prefers-reduced-motion: reduce)";
 
 export function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(
-    () => window.matchMedia(QUERY).matches,
-  );
+    const [reduced, setReduced] = useState(
+        () => window.matchMedia(QUERY).matches,
+    );
 
-  useEffect(() => {
-    const media = window.matchMedia(QUERY);
-    const handleChange = () => setReduced(media.matches);
-    media.addEventListener("change", handleChange);
-    return () => media.removeEventListener("change", handleChange);
-  }, []);
+    useEffect(() => {
+        const media = window.matchMedia(QUERY);
+        const handleChange = () => setReduced(media.matches);
+        media.addEventListener("change", handleChange);
+        return () => media.removeEventListener("change", handleChange);
+    }, []);
 
-  return reduced;
+    return reduced;
 }
