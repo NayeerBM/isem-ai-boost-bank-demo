@@ -4,7 +4,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    padding: var(--space-5);
+    padding: 19px;
 
     &-header {
         display: flex;
@@ -18,7 +18,7 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: flex-end;
-        gap: var(--space-2);
+        gap: var(--space-1);
     }
 
     &-row {
@@ -40,7 +40,7 @@
     display: flex;
     flex-direction: column;
     min-height: 117px;
-    padding: var(--space-4) var(--space-5) var(--space-5);
+    padding: 15px 19px 19px;
     border: 1px solid var(--kpi-color);
     border-radius: var(--radius-card);
     background: var(--kpi-soft);
@@ -65,8 +65,8 @@
 
     &-icon {
         position: absolute;
-        top: var(--space-5);
-        right: var(--space-5);
+        top: 19px;
+        right: 19px;
         color: var(--kpi-color);
     }
 }
@@ -106,7 +106,7 @@
 }
 
 .client-appetite {
-    padding: var(--space-4) var(--space-5) var(--space-5);
+    padding: 15px 19px 19px;
 
     &-grid {
         display: grid;
@@ -120,7 +120,7 @@
         flex-direction: column;
         gap: var(--space-4);
         min-height: 98px;
-        padding: var(--space-4) var(--space-5);
+        padding: 15px 19px;
         border: 1px solid var(--color-border);
         border-radius: var(--radius-card);
     }

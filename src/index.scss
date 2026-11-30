@@ -83,6 +83,8 @@ body,
     }
 }
 
+/* Figma draws strokes inside the frame, so bordered boxes use
+   1px less padding (e.g. 19px instead of 20px) to match it. */
 .card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -159,13 +161,17 @@ body,
     display: flex;
     flex-direction: column;
     min-height: 341px;
-    padding: var(--space-4) var(--space-5) var(--space-5);
+    padding: 15px 19px 19px;
 
     &-header {
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
         gap: var(--space-3);
+
+        > .icon-button.ant-btn {
+            margin-right: -4px;
+        }
     }
 
     &-subtitle {
