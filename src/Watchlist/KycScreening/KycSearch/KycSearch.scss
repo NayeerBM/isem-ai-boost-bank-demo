@@ -1,0 +1,218 @@
+// Search tab: UBO + Name cards (1158px wide, 20px apart), Search button.
+
+.kyc-search {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+
+    &-actions {
+        display: flex;
+        justify-content: flex-end;
+    }
+}
+
+.kyc-card {
+    overflow: hidden;
+
+    // Header is 52px including the card border; title 16px, switch 17px from the top.
+    &-header {
+        --switch-knob: var(--color-surface-muted);
+
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        height: 50px;
+        padding: 15px 15px 0 19px;
+        background: var(--color-surface-muted);
+
+        &:not(:last-child) {
+            height: 51px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        &-actions {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-2);
+        }
+
+        .kyc-switch {
+            margin-top: 1px;
+        }
+    }
+
+    &-body {
+        display: grid;
+        align-items: start;
+        padding: 20px 19px 19px;
+    }
+}
+
+.kyc-ubo-body {
+    grid-template-columns: 310px 1fr;
+}
+
+.kyc-name-body {
+    grid-template-columns: 330px 1fr;
+}
+
+// Figma puts this title 1px lower than the UBO one.
+.text-title.kyc-name-title {
+    margin-top: 1px;
+}
+
+.kyc-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.kyc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.kyc-input.ant-input {
+    height: 46px;
+    padding: 0 15px;
+    border-color: var(--color-border);
+    border-radius: var(--radius-control);
+    color: var(--color-text);
+    font-size: var(--font-size-title);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+
+    &:hover,
+    &:focus {
+        border-color: var(--color-primary);
+    }
+
+    &:focus {
+        box-shadow: 0 0 0 2px var(--color-primary-off);
+    }
+}
+
+.kyc-switch-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    label {
+        cursor: pointer;
+    }
+}
+
+// Collapsed sections: rows 84px apart, 1px divider 30px above a row.
+.kyc-sections {
+    grid-column: 1 / -1;
+}
+
+.kyc-divider {
+    height: 1px;
+    margin: 30px 0 0;
+    border: 0;
+    background: var(--color-border);
+}
+
+.kyc-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 24px;
+    margin-top: 60px;
+
+    .kyc-divider + & {
+        margin-top: 29px;
+    }
+
+    h4 {
+        margin: 0;
+    }
+}
+
+.kyc-plus-button.ant-btn {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    padding: 5px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-muted);
+
+    &:hover,
+    &:focus {
+        background: var(--color-surface-hover);
+    }
+}
+
+.kyc-icon-button.ant-btn {
+    position: static;
+    display: inline-flex;
+    width: 20px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    &:hover,
+    &:focus {
+        background: transparent;
+    }
+}
+
+.kyc-primary-button.ant-btn {
+    width: 100px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--color-primary);
+    color: var(--color-on-dark);
+    font-size: var(--font-size-title);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    box-shadow: none;
+
+    &:hover,
+    &:focus {
+        background: #133B82;
+        color: var(--color-on-dark);
+    }
+}
+
+// Settings popover (portal): 275x126, 20px padding, rows 16px apart.
+.kyc-settings-popover {
+    padding: 0;
+
+    .ant-popover-arrow {
+        display: none;
+    }
+
+    // Fixed Figma width, so antd lines the right edge up on a whole pixel.
+    .ant-popover-inner {
+        width: 275px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-popover);
+    }
+
+    .ant-popover-inner-content {
+        padding: 19px;
+    }
+}
+
+.kyc-settings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}

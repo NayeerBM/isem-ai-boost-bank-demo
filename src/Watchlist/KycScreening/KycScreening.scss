@@ -1,0 +1,14 @@
+.kyc-screening {
+    margin-top: var(--space-4);
+
+    &-tab.ant-btn {
+        font-size: var(--font-size-title);
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 0.2px;
+    }
+
+    &-panel {
+        margin-top: var(--space-4);
+    }
+}
