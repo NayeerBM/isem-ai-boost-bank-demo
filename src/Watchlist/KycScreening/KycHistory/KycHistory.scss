@@ -8,6 +8,15 @@
         letter-spacing: 0.4px;
     }
 
+    // Figma rounds these hug widths up to whole pixels.
+    &-tab-ubo.ant-btn {
+        min-width: 122px;
+    }
+
+    &-tab-name.ant-btn {
+        min-width: 130px;
+    }
+
     &-actions {
         display: flex;
         justify-content: flex-end;

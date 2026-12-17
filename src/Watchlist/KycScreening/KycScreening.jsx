@@ -24,7 +24,7 @@ export default function KycScreening() {
                             type="text"
                             role="tab"
                             aria-selected={active}
-                            className={`kyc-segment-item kyc-screening-tab${active ? " kyc-segment-item-active" : ""}`}
+                            className={`kyc-segment-item kyc-screening-tab kyc-screening-tab-${item.key}${active ? " kyc-segment-item-active" : ""}`}
                             onClick={() => setTab(item.key)}
                         >
                             {item.label}

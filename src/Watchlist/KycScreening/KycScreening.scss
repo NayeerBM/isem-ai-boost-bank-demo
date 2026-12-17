@@ -8,6 +8,15 @@
         letter-spacing: 0.2px;
     }
 
+    // Figma rounds these hug widths up to whole pixels.
+    &-tab-search.ant-btn {
+        min-width: 81px;
+    }
+
+    &-tab-history.ant-btn {
+        min-width: 82px;
+    }
+
     &-panel {
         margin-top: var(--space-4);
     }

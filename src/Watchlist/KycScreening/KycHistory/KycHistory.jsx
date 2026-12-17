@@ -106,7 +106,7 @@ export default function KycHistory() {
                             type="text"
                             role="tab"
                             aria-selected={active}
-                            className={`kyc-segment-item kyc-history-tab${active ? " kyc-segment-item-active" : ""}`}
+                            className={`kyc-segment-item kyc-history-tab kyc-history-tab-${item.key}${active ? " kyc-segment-item-active" : ""}`}
                             onClick={() => changeTab(item.key)}
                         >
                             {item.label}
