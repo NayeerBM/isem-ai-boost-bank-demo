@@ -1,3 +1,4 @@
+// Design tokens from the Figma KYC Screening frames (iSEM.ai V2.0).
 :root {
     --font-family:
         "Manrope",
@@ -5,7 +6,7 @@
         BlinkMacSystemFont,
         "Segoe UI",
         sans-serif;
-    --font-size-caption: 10px;
+    --font-size-tiny: 8px;
     --font-size-body: 12px;
     --font-size-title: 14px;
     --color-text: #161419;
@@ -17,13 +18,11 @@
     --color-surface-muted: #FAFAFA;
     --color-surface-hover: #F0F0F0;
     --color-primary: #09285F;
-    --color-primary-hover: #133B82;
-    --color-primary-soft: rgb(9 40 95 / 8%);
-    --color-primary-ring: rgb(9 40 95 / 10%);
+    --color-primary-off: rgb(9 40 95 / 30%);
+    --color-brand: #AA263C;
+    --color-brand-navy: #00205C;
     --color-danger: #E53935;
     --color-success: #1A7D71;
-    --color-icon-button: rgb(191 207 235 / 20%);
-    --color-icon-button-hover: rgb(191 207 235 / 45%);
     --color-on-dark: #FFF;
     --sidebar-width: 242px;
     --header-height: 70px;
@@ -56,13 +55,19 @@ body {
 }
 
 body,
+.ant-input,
 .ant-select,
 .ant-select-dropdown,
-.ant-dropdown,
 .ant-btn,
-.ant-tooltip,
-.ant-popover {
+.ant-table,
+.ant-popover,
+.ant-pagination,
+.ant-tag {
     font-family: var(--font-family);
+
+    // antd turns on tabular digits ("tnum"); Figma uses Manrope's own widths.
+    font-variant: normal;
+    font-feature-settings: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -74,21 +79,21 @@ body,
     }
 }
 
-/* Figma draws strokes inside the frame, so bordered boxes use
-   1px less padding (e.g. 19px instead of 20px) to match it. */
+// Figma draws strokes inside the frame, so bordered boxes use
+// 1px less padding (e.g. 19px instead of 20px) to match it.
 .card {
-    background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
+    background: var(--color-surface);
+}
 
-    &-title {
-        margin: 0;
-        color: var(--color-text);
-        font-size: var(--font-size-title);
-        font-weight: 600;
-        line-height: 1.4;
-        letter-spacing: 0.2px;
-    }
+.text-title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-title);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
 }
 
 .text-body {
@@ -99,10 +104,10 @@ body,
     letter-spacing: 0.4px;
 }
 
-.text-caption {
+.text-label {
     color: var(--color-text-secondary);
-    font-size: var(--font-size-caption);
-    font-weight: 500;
+    font-size: var(--font-size-body);
+    font-weight: 700;
     line-height: 1.5;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.2px;
 }
