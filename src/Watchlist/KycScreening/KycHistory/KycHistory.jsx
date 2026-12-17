@@ -1,0 +1,173 @@
+import { useMemo, useState } from "react";
+import { Button, Input, Pagination, Select, Table, Tag } from "antd";
+import {
+    ChevronLeftIcon,
+    ChevronRightIcon,
+    FilterIcon,
+    SearchIcon,
+    SelectChevronIcon,
+    SortIcon,
+    ViewIcon,
+} from "../../../assets/SVGIcon/SVGLogo";
+import { HISTORY_ROWS, HISTORY_TABS, PAGE_SIZE_OPTIONS } from "../kycScreeningData";
+import "./KycHistory.scss";
+
+function SortableTitle({ label }) {
+    return (
+        <span className="kyc-history-th">
+            {label}
+            <SortIcon />
+        </span>
+    );
+}
+
+const COLUMNS = [
+    {
+        key: "parameter",
+        dataIndex: "parameter",
+        title: <SortableTitle label="Search Parameters" />,
+        width: 266,
+        sorter: (a, b) => a.parameter.localeCompare(b.parameter),
+    },
+    {
+        key: "screenedDate",
+        dataIndex: "screenedDate",
+        title: <SortableTitle label="Screened Date" />,
+        width: 270,
+        sorter: (a, b) => a.screenedAt - b.screenedAt,
+    },
+    {
+        key: "screenedBy",
+        dataIndex: "screenedBy",
+        title: <SortableTitle label="Screened by" />,
+        width: 266,
+        sorter: (a, b) => a.screenedBy.localeCompare(b.screenedBy),
+    },
+    {
+        key: "status",
+        dataIndex: "status",
+        title: <SortableTitle label="Document Status" />,
+        width: 266,
+        sorter: (a, b) => a.status.localeCompare(b.status),
+        render: (status) => (
+            <Tag className={`kyc-status kyc-status-${status.toLowerCase()}`}>{status}</Tag>
+        ),
+    },
+    {
+        key: "action",
+        title: "Action",
+        width: 90,
+        align: "center",
+        className: "kyc-history-action",
+        // No Figma target for "view" yet, so the icon has no action.
+        render: () => <ViewIcon />,
+    },
+];
+
+function renderPageItem(page, type, element) {
+    if (type === "prev") {
+        return <ChevronLeftIcon className="kyc-pagination-arrow" />;
+    }
+    if (type === "next") {
+        return <ChevronRightIcon className="kyc-pagination-arrow" />;
+    }
+    if (type === "jump-prev" || type === "jump-next") {
+        return <span className="kyc-pagination-ellipsis">...</span>;
+    }
+    return element;
+}
+
+export default function KycHistory() {
+    const [tab, setTab] = useState(HISTORY_TABS[0].key);
+    const [query, setQuery] = useState("");
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
+
+    const rows = useMemo(() => {
+        const text = query.trim().toLowerCase();
+        return HISTORY_ROWS[tab].filter((row) =>
+            [row.parameter, row.screenedDate, row.screenedBy, row.status]
+                .some((value) => value.toLowerCase().includes(text)));
+    }, [tab, query]);
+
+    const changeTab = (key) => {
+        setTab(key);
+        setPage(1);
+    };
+
+    return (
+        <div className="kyc-history">
+            <div className="kyc-segment" role="tablist" aria-label="Screening type">
+                {HISTORY_TABS.map((item) => {
+                    const active = item.key === tab;
+                    return (
+                        <Button
+                            key={item.key}
+                            type="text"
+                            role="tab"
+                            aria-selected={active}
+                            className={`kyc-segment-item kyc-history-tab${active ? " kyc-segment-item-active" : ""}`}
+                            onClick={() => changeTab(item.key)}
+                        >
+                            {item.label}
+                        </Button>
+                    );
+                })}
+            </div>
+
+            <div className="kyc-history-actions">
+                <Input
+                    className="kyc-history-search"
+                    placeholder="Search"
+                    aria-label="Search history"
+                    prefix={<SearchIcon />}
+                    value={query}
+                    onChange={(event) => {
+                        setQuery(event.target.value);
+                        setPage(1);
+                    }}
+                />
+                {/* No Figma target for the filter yet, so it has no action. */}
+                <Button type="text" className="kyc-history-filter" aria-label="Filter history">
+                    <FilterIcon />
+                </Button>
+            </div>
+
+            <Table
+                className="kyc-history-table"
+                columns={COLUMNS}
+                dataSource={rows}
+                tableLayout="fixed"
+                showSorterTooltip={false}
+                pagination={{ current: page, pageSize, position: ["none"] }}
+                onChange={(_, __, ___, extra) => {
+                    if (extra.action === "sort") setPage(1);
+                }}
+            />
+
+            <div className="kyc-history-pagination">
+                <Pagination
+                    current={page}
+                    pageSize={pageSize}
+                    total={rows.length}
+                    showLessItems
+                    showSizeChanger={false}
+                    itemRender={renderPageItem}
+                    onChange={setPage}
+                />
+                <Select
+                    className="kyc-page-size"
+                    popupClassName="kyc-page-size-dropdown"
+                    value={pageSize}
+                    suffixIcon={<SelectChevronIcon />}
+                    aria-label="Rows per page"
+                    options={PAGE_SIZE_OPTIONS.map((size) => ({ value: size, label: `${size} / page` }))}
+                    onChange={(size) => {
+                        setPageSize(size);
+                        setPage(1);
+                    }}
+                />
+            </div>
+        </div>
+    );
+}

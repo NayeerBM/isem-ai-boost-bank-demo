@@ -1,0 +1,290 @@
+// History tab: sub-tabs, search + filter, table (1158x716), pagination.
+
+.kyc-history {
+    &-tab.ant-btn {
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.4px;
+    }
+
+    &-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: var(--space-1);
+        margin-top: var(--space-4);
+    }
+
+    &-search.ant-input-affix-wrapper {
+        width: 300px;
+        height: 30px;
+        padding: 0 0 0 10px;
+        border: 0;
+        border-radius: var(--radius-control);
+        background: var(--color-surface-muted);
+        box-shadow: none;
+
+        .ant-input-prefix {
+            margin-right: 8px;
+        }
+
+        .ant-input {
+            background: transparent;
+            color: var(--color-text);
+            font-size: var(--font-size-title);
+            font-weight: 500;
+            line-height: 1.5;
+            letter-spacing: 0.4px;
+
+            &::placeholder {
+                color: var(--color-text-placeholder);
+            }
+        }
+
+        &:focus-within {
+            box-shadow: 0 0 0 2px var(--color-primary-off);
+        }
+    }
+
+    &-filter.ant-btn {
+        position: static;
+        display: inline-flex;
+        width: 30px;
+        min-width: 30px;
+        height: 30px;
+        padding: 5px;
+        border: 0;
+        border-radius: var(--radius-pill);
+        background: var(--color-surface-muted);
+
+        &:hover,
+        &:focus {
+            background: var(--color-surface-hover);
+        }
+    }
+
+    &-th {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2);
+    }
+
+    &-pagination {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 10px;
+    }
+}
+
+// Table: the 1px card border is drawn on top (like Figma's inside stroke),
+// so the header (56px) and rows (66px) keep their Figma heights.
+.kyc-history-table {
+    margin-top: var(--space-4);
+
+    .ant-table {
+        overflow: hidden;
+        border-radius: var(--radius-card);
+        color: var(--color-text);
+
+        &::after {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-card);
+            pointer-events: none;
+            content: "";
+        }
+    }
+
+    .ant-table-thead > tr > th {
+        height: 56px;
+        padding: 0 12px 0 0;
+        border-bottom: 1px solid var(--color-border);
+        background: var(--color-surface-muted);
+        color: var(--color-text);
+        font-size: var(--font-size-body);
+        font-weight: 700;
+        line-height: 1.5;
+        letter-spacing: 0.4px;
+
+        &:first-child {
+            padding-left: 20px;
+        }
+
+        &::before {
+            display: none;
+        }
+
+        &.ant-table-column-has-sorters:hover {
+            background: var(--color-surface-hover);
+        }
+    }
+
+    .ant-table-column-sorters {
+        display: block;
+    }
+
+    .ant-table-column-sorter {
+        display: none;
+    }
+
+    .ant-table-tbody > tr > td {
+        height: 66px;
+        padding: 12px 0 0;
+        border-bottom: 0;
+        vertical-align: top;
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.4px;
+
+        &:first-child {
+            padding: 12px 20px 0;
+        }
+
+        &.ant-table-column-sort {
+            background: transparent;
+        }
+    }
+
+    .ant-table-tbody > tr:hover > td {
+        background: var(--color-surface-muted);
+    }
+
+    // Inside stroke like Figma, so the icon centres in the full 90px.
+    th.kyc-history-action,
+    td.kyc-history-action {
+        box-shadow: inset 1px 0 0 var(--color-border);
+        text-align: center;
+    }
+
+    .ant-table-thead > tr > th.kyc-history-action {
+        padding: 0;
+    }
+
+    td.kyc-history-action svg {
+        display: block;
+        margin: 0 auto;
+    }
+}
+
+.kyc-status.ant-tag {
+    margin: 0;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: var(--radius-chip);
+    color: var(--color-on-dark);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+
+    &.kyc-status-active {
+        background: var(--color-success);
+    }
+
+    &.kyc-status-expired {
+        background: var(--color-text);
+    }
+}
+
+// Pagination: 24px arrows, 32px pages, 6px apart.
+.kyc-history-pagination .ant-pagination {
+    display: flex;
+
+    > li {
+        height: 32px;
+        margin: 0 6px 0 0;
+        line-height: 21px;
+
+        &:last-child {
+            margin-right: 0;
+        }
+    }
+
+    .ant-pagination-prev,
+    .ant-pagination-next {
+        display: flex;
+        align-items: center;
+        min-width: 24px;
+        width: 24px;
+    }
+
+    .kyc-pagination-arrow path {
+        fill: var(--color-text-placeholder);
+    }
+
+    .ant-pagination-disabled .kyc-pagination-arrow path {
+        fill: var(--color-border);
+    }
+
+    .ant-pagination-item,
+    .ant-pagination-jump-prev,
+    .ant-pagination-jump-next {
+        min-width: 32px;
+        padding-top: 4px;
+        border: 0;
+        border-radius: var(--radius-chip);
+        background: transparent;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-title);
+        font-weight: 400;
+        letter-spacing: 0.3px;
+        text-align: center;
+
+        a {
+            padding: 0;
+            color: inherit;
+        }
+    }
+
+    .ant-pagination-item-active {
+        padding-top: 3px;
+        border: 1px solid var(--color-border);
+        color: var(--color-text);
+        font-weight: 800;
+        letter-spacing: 0.2px;
+    }
+
+    .ant-pagination-item:hover {
+        color: var(--color-text);
+    }
+}
+
+.kyc-page-size.ant-select {
+    width: 94px;
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+
+    // Beats antd's ".ant-select:not(.ant-select-customize-input) .ant-select-selector".
+    &:not(.ant-select-customize-input) .ant-select-selector {
+        height: 32px;
+        padding: 0 29px 0 11px;
+        border-color: var(--color-border);
+        border-radius: var(--radius-chip);
+    }
+
+    // Figma: 12px padding, text, 6px gap, 12px chevron. The text box is
+    // exactly as wide as "10 / page", so let it overflow instead of "...".
+    .ant-select-selection-item {
+        overflow: visible;
+        padding-right: 0;
+        font-weight: 500;
+        line-height: 30px;
+        text-overflow: clip;
+    }
+
+    .ant-select-arrow {
+        right: 12px;
+        display: flex;
+        width: 12px;
+        height: 12px;
+        margin-top: -6px;
+    }
+}

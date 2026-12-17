@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Button } from "antd";
 import KycSearch from "./KycSearch/KycSearch";
+import KycHistory from "./KycHistory/KycHistory";
 import "./KycScreening.scss";
 
 const TABS = [
     { key: "search", label: "Search", Panel: KycSearch },
+    { key: "history", label: "History", Panel: KycHistory },
 ];
 
 export default function KycScreening() {
