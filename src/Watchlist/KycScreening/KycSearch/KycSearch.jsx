@@ -113,13 +113,13 @@ function MultipleNameFields() {
 }
 
 // Field lists and options follow devtest; sizes follow the Figma Expanded frame.
-function SearchIdFields() {
-    const [multipleId, setMultipleId] = useState(false);
+// One ID set; suffix keeps the field ids unique when Multiple ID shows two sets.
+function IdFields({ suffix = "" }) {
     return (
-        <div className="kyc-fields">
-            <SelectField id="kyc-id-type" label="ID Type" options={ID_TYPE_OPTIONS} defaultValue="New ID no." />
+        <>
+            <SelectField id={`kyc-id-type${suffix}`} label="ID Type" options={ID_TYPE_OPTIONS} defaultValue="New ID no." />
             <Field
-                id="kyc-id-reference"
+                id={`kyc-id-reference${suffix}`}
                 label={(
                     <span className="kyc-label-info">
                         ID Reference
@@ -128,9 +128,33 @@ function SearchIdFields() {
                     </span>
                 )}
             />
-            <Field id="kyc-security-no" label="Security No." />
-            <DateField id="kyc-expiry-date" label="Expiry Date" placeholder="Please select" format="DD/MM/YYYY" />
-            <Field id="kyc-expiry-security-no" label="Expiry Date Security No." />
+            <Field id={`kyc-security-no${suffix}`} label="Security No." />
+            <DateField id={`kyc-expiry-date${suffix}`} label="Expiry Date" placeholder="Please select" format="DD/MM/YYYY" />
+            <Field id={`kyc-expiry-security-no${suffix}`} label="Expiry Date Security No." />
+        </>
+    );
+}
+
+// Figma "Multiple ID": the switch turns the ID set into two "Identification" cards.
+// Figma has no way to add a third card, so there are two.
+const IDENTIFICATIONS = [1, 2];
+
+function SearchIdFields() {
+    const [multipleId, setMultipleId] = useState(false);
+    return (
+        <div className="kyc-fields">
+            {multipleId
+                ? IDENTIFICATIONS.map((number) => (
+                        <section key={number} className="kyc-id-card" aria-labelledby={`kyc-identification-${number}`}>
+                            <h5 id={`kyc-identification-${number}`} className="kyc-id-card-header text-title">
+                                {`Identification ${number}`}
+                            </h5>
+                            <div className="kyc-fields kyc-id-card-body">
+                                <IdFields suffix={`-${number}`} />
+                            </div>
+                        </section>
+                    ))
+                : <IdFields />}
             <SwitchRow id="kyc-multiple-id" label="Multiple ID" checked={multipleId} onChange={setMultipleId} />
         </div>
     );

@@ -505,3 +505,23 @@
         color: var(--color-link);
     }
 }
+
+// Multiple ID "Identification" card: 1px border, 16px radius, 52px #FAFAFA header
+// (title 16px down, 20px in), fields 16px below the header and 20px from the edges.
+.kyc-id-card {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+
+    &-header {
+        height: 51px;
+        padding: 15px 19px 0;
+        border-bottom: 1px solid var(--color-border);
+        background: var(--color-surface-muted);
+    }
+
+    &-body {
+        padding: 16px 19px 19px;
+    }
+}
