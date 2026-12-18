@@ -82,7 +82,8 @@ function SwitchRow({ id, label, checked, onChange, className = "" }) {
 }
 
 // Figma "Multiple Name": two numbered name rows, each removable, plus an add link.
-// Devtest has no multiple name yet, so the behaviour follows Figma.
+// Devtest has no multiple name yet, so the behaviour follows Figma. The switch stays
+// 16px below Name as in "Search > Name" (the older "Multiple Name" frame has 17px).
 function MultipleNameFields() {
     const [rows, setRows] = useState([1, 2]);
     const [nextId, setNextId] = useState(3);
@@ -364,7 +365,6 @@ export default function KycSearch() {
                             <Field id="kyc-name" label="Name" />
                             <SwitchRow
                                 id="kyc-multiple-name"
-                                className="kyc-name-switch"
                                 label="Multiple Name"
                                 checked={multipleName}
                                 onChange={setMultipleName}

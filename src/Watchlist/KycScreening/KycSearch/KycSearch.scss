@@ -452,11 +452,6 @@
     list-style: none;
 }
 
-// Multiple Name (Figma "Multiple Name"): the switch sits 17px below the Name field.
-.kyc-name-switch {
-    margin-top: 1px;
-}
-
 // Name row 799px + 10px gap + 20px remove button; Figma lets it run 1px past the column.
 .kyc-name-row {
     display: grid;
