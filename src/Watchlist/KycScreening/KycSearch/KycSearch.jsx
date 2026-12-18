@@ -2,6 +2,7 @@ import { Fragment, useState } from "react";
 import { Button, DatePicker, Input, Popover, Select, Switch, Upload } from "antd";
 import {
     CalendarIcon,
+    CancelIcon,
     DeleteIcon,
     DropdownChevronIcon,
     InfoCircleIcon,
@@ -77,6 +78,37 @@ function SwitchRow({ id, label, checked, onChange, className = "" }) {
             <Switch id={id} className="kyc-switch" checked={checked} onChange={onChange} />
             <label className="text-body" htmlFor={id}>{label}</label>
         </div>
+    );
+}
+
+// Figma "Multiple Name": two numbered name rows, each removable, plus an add link.
+// Devtest has no multiple name yet, so the behaviour follows Figma.
+function MultipleNameFields() {
+    const [rows, setRows] = useState([1, 2]);
+    const [nextId, setNextId] = useState(3);
+    const addRow = () => {
+        setRows((list) => [...list, nextId]);
+        setNextId((id) => id + 1);
+    };
+    return (
+        <>
+            {rows.map((rowId, index) => (
+                <div key={rowId} className="kyc-name-row">
+                    <Field id={`kyc-multiple-name-${rowId}`} label={`Multiple Name ${index + 1}`} />
+                    <Button
+                        type="text"
+                        className="kyc-name-remove"
+                        aria-label={`Remove Multiple Name ${index + 1}`}
+                        onClick={() => setRows((list) => list.filter((id) => id !== rowId))}
+                    >
+                        <CancelIcon />
+                    </Button>
+                </div>
+            ))}
+            <Button type="link" className="kyc-name-add" onClick={addRow}>
+                + Add Multiple Name
+            </Button>
+        </>
     );
 }
 
@@ -308,10 +340,12 @@ export default function KycSearch() {
                             <Field id="kyc-name" label="Name" />
                             <SwitchRow
                                 id="kyc-multiple-name"
+                                className="kyc-name-switch"
                                 label="Multiple Name"
                                 checked={multipleName}
                                 onChange={setMultipleName}
                             />
+                            {multipleName && <MultipleNameFields />}
                         </div>
 
                         {/* Several sections can be open at once, like devtest. */}

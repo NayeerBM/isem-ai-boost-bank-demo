@@ -451,3 +451,57 @@
     padding: 0;
     list-style: none;
 }
+
+// Multiple Name (Figma "Multiple Name"): the switch sits 17px below the Name field.
+.kyc-name-switch {
+    margin-top: 1px;
+}
+
+// Name row 799px + 10px gap + 20px remove button; Figma lets it run 1px past the column.
+.kyc-name-row {
+    display: grid;
+    grid-template-columns: 1fr 20px;
+    gap: 10px;
+    align-items: end;
+    margin-right: -1px;
+}
+
+.kyc-name-remove.ant-btn {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 13px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+
+    svg {
+        display: block;
+    }
+
+    &:hover,
+    &:focus {
+        background: transparent;
+    }
+}
+
+.kyc-name-add.ant-btn {
+    align-self: flex-start;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    color: var(--color-link);
+    font-size: var(--font-size-body);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+
+    > span {
+        text-decoration: underline;
+    }
+
+    &:hover,
+    &:focus {
+        color: var(--color-link);
+    }
+}

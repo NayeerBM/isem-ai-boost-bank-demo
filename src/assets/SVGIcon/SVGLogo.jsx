@@ -447,3 +447,15 @@ export function DeleteIcon({ width = 8, height = 8, color = "#161419", ...props 
         </svg>
     );
 }
+
+// Multiple Name row remove (cancel, 20px white circle with a 1px #09285F cross)
+// Paths copied unchanged from the Figma frame SVG; the viewBox points at the 20px button.
+export function CancelIcon({ width = 20, height = 20, color = "#09285F", ...props }) {
+    return (
+        <svg width={width} height={height} viewBox="1401 348 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <rect x="1401" y="348" width="20" height="20" rx="10" fill="white" />
+            <path d="M1413.79 355.013L1408.01 360.787" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M1408.01 355.013L1413.79 360.787" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+        </svg>
+    );
+}
