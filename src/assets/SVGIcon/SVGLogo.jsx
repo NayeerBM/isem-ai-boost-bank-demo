@@ -315,13 +315,16 @@ export function DropdownChevronIcon({ width = 20, height = 20, color = "#7F7F7F"
     );
 }
 
-// Date picker suffix (tabler calendar, 20px, stroke 1.3)
-// Drawn from the Figma CSS layer boxes; swap for the Copy-as-SVG paste if it differs.
+// Date picker suffix (tabler calendar, 20px)
 export function CalendarIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
-            <path d="M3.333 5.833C3.333 4.913 4.08 4.167 5 4.167H15C15.92 4.167 16.667 4.913 16.667 5.833V15.833C16.667 16.754 15.92 17.5 15 17.5H5C4.08 17.5 3.333 16.754 3.333 15.833V5.833Z" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
-            <path d="M13.333 2.5V5.833M6.667 2.5V5.833M3.333 9.167H16.667M9.167 12.5H10M10 12.5V15" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M4.9987 4.16699H14.9987C15.9192 4.16699 16.6654 4.91318 16.6654 5.83366V15.8337C16.6654 16.7541 15.9192 17.5003 14.9987 17.5003H4.9987C4.07822 17.5003 3.33203 16.7541 3.33203 15.8337V5.83366C3.33203 4.91318 4.07822 4.16699 4.9987 4.16699Z" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M13.332 2.5V5.83333" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M6.66406 2.5V5.83333" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M3.33203 9.16699H16.6654" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M9.16406 12.5H9.9974" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M10 12.5V15" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
         </svg>
     );
 }
