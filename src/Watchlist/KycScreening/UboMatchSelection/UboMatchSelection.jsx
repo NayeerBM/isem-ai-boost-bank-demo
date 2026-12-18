@@ -12,6 +12,7 @@ import {
 import { DOCUMENT_TYPES, findMatches } from "../kycScreeningData";
 import { KYC_SCREENING_PATH } from "../../../routePaths";
 import { buildHash, parseHash } from "../../../utils/hashRoute";
+import UboConfirmModal from "./UboConfirmModal";
 import "./UboMatchSelection.scss";
 
 // UBO Match Selection (Figma "UBO Screening > Match Selection"): pick one
@@ -116,6 +117,7 @@ export default function UboMatchSelection() {
     const [query, setQuery] = useState("");
     const [selectedMatch, setSelectedMatch] = useState(matches[0]?.key);
     const [documentType, setDocumentType] = useState(DOCUMENT_TYPES[0].key);
+    const [confirmOpen, setConfirmOpen] = useState(false);
     const found = matches.length > 0;
 
     const rows = useMemo(() => {
@@ -200,7 +202,7 @@ export default function UboMatchSelection() {
                 <Button className="kyc-secondary-button" href={BACK_HASH}>Back</Button>
                 {found
                     ? (
-                            <Button type="primary" className="kyc-primary-button" disabled={!selectedMatch}>
+                            <Button type="primary" className="kyc-primary-button" disabled={!selectedMatch} onClick={() => setConfirmOpen(true)}>
                                 Proceed
                             </Button>
                         )
@@ -210,6 +212,9 @@ export default function UboMatchSelection() {
                             </Button>
                         )}
             </div>
+
+            {/* Proceed in the modal has no action yet: the next screen is not built. */}
+            <UboConfirmModal open={confirmOpen} onChange={() => setConfirmOpen(false)} onProceed={() => {}} />
         </div>
     );
 }
