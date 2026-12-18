@@ -37,8 +37,13 @@ const ACTION_COLUMN = {
     title: "Action",
     width: 90,
     align: "center",
+    // Stays in view when the table scrolls sideways (zoomed in, narrow window).
+    fixed: "right",
     className: "kyc-history-action",
 };
+
+// Figma table width (1158): below it the table scrolls and Action stays pinned.
+const TABLE_WIDTH = 1158;
 
 const COLUMNS = [
     {
@@ -198,7 +203,8 @@ export default function KycHistory() {
                 columns={columns}
                 dataSource={rows}
                 tableLayout="fixed"
-                showSorterTooltip={false}
+                // antd's sorter tooltip stays on (devtest: "Click to sort ascending").
+                scroll={{ x: TABLE_WIDTH }}
                 pagination={{ current: page, pageSize, position: ["none"] }}
                 onChange={(_, __, ___, extra) => {
                     if (extra.action === "sort") setPage(1);

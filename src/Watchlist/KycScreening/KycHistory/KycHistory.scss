@@ -309,3 +309,25 @@
         margin-top: -6px;
     }
 }
+
+// Tooltips (sort hint on table headers, devtest): white card with the popover shadow.
+.ant-tooltip {
+    .ant-tooltip-inner {
+        padding: 8px 12px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-chip);
+        background: var(--color-surface);
+        color: var(--color-text);
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+        box-shadow: var(--shadow-popover);
+    }
+
+    .ant-tooltip-arrow-content {
+        --antd-arrow-background-color: var(--color-surface);
+
+        background: var(--color-surface);
+    }
+}

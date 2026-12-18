@@ -179,7 +179,6 @@ export default function UboMatchSelection() {
                 columns={COLUMNS}
                 dataSource={rows}
                 tableLayout="fixed"
-                showSorterTooltip={false}
                 pagination={false}
                 locale={{ emptyText: <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="No data" /> }}
                 rowSelection={{
