@@ -1,17 +1,214 @@
 import { Fragment, useState } from "react";
-import { Button, Input, Popover, Switch } from "antd";
-import { PlusIcon, SettingConfigIcon } from "../../../assets/SVGIcon/SVGLogo";
-import { NAME_SECTIONS, NAME_SETTINGS } from "../kycScreeningData";
+import { Button, DatePicker, Input, Popover, Select, Switch, Upload } from "antd";
+import { DeleteFilled } from "@ant-design/icons";
+import {
+    CalendarIcon,
+    DropdownChevronIcon,
+    InfoCircleIcon,
+    PlusIcon,
+    SettingConfigIcon,
+    SubtractIcon,
+    UploadPicIcon,
+} from "../../../assets/SVGIcon/SVGLogo";
+import {
+    COUNT_OPTIONS,
+    COUNTRY_OPTIONS,
+    DIFFERENCE_OPTIONS,
+    ENTITY_TYPE_OPTIONS,
+    GENDER_OPTIONS,
+    ID_TYPE_OPTIONS,
+    NAME_SECTIONS,
+    NAME_SETTINGS,
+    PEP_OPTIONS,
+    PURPOSE_OPTIONS,
+    SAMPLE_ATTACHMENTS,
+    SANCTION_COUNTRY_OPTIONS,
+    SPECIAL_INTEREST_OPTIONS,
+} from "../kycScreeningData";
 import "./KycSearch.scss";
 
-function Field({ id, label }) {
+// Label above a 46px control; children replace the default text input.
+function Field({ id, label, children }) {
     return (
         <div className="kyc-field">
             <label className="text-label" htmlFor={id}>{label}</label>
-            <Input id={id} className="kyc-input" />
+            {children || <Input id={id} className="kyc-input" />}
         </div>
     );
 }
+
+function SelectField({ id, label, options, multiple, ...props }) {
+    return (
+        <Field id={id} label={label}>
+            <Select
+                id={id}
+                className="kyc-select"
+                popupClassName="kyc-select-dropdown"
+                placeholder="Please select"
+                suffixIcon={<DropdownChevronIcon />}
+                mode={multiple ? "multiple" : undefined}
+                maxTagCount="responsive"
+                showArrow
+                showSearch
+                options={options.map((value) => ({ value, label: value }))}
+                {...props}
+            />
+        </Field>
+    );
+}
+
+function DateField({ id, label, ...props }) {
+    return (
+        <Field id={id} label={label}>
+            <DatePicker
+                id={id}
+                className="kyc-picker"
+                popupClassName="kyc-picker-dropdown"
+                suffixIcon={<CalendarIcon />}
+                {...props}
+            />
+        </Field>
+    );
+}
+
+function SwitchRow({ id, label, checked, onChange, className = "" }) {
+    return (
+        <div className={`kyc-switch-row ${className}`}>
+            <Switch id={id} className="kyc-switch" checked={checked} onChange={onChange} />
+            <label className="text-body" htmlFor={id}>{label}</label>
+        </div>
+    );
+}
+
+// Field lists and options follow devtest; sizes follow the Figma Expanded frame.
+function SearchIdFields() {
+    const [multipleId, setMultipleId] = useState(false);
+    return (
+        <div className="kyc-fields">
+            <SelectField id="kyc-id-type" label="ID Type" options={ID_TYPE_OPTIONS} defaultValue="New ID no." />
+            <Field
+                id="kyc-id-reference"
+                label={(
+                    <span className="kyc-label-info">
+                        ID Reference
+                        {/* Devtest shows no tooltip text for this icon yet. */}
+                        <InfoCircleIcon />
+                    </span>
+                )}
+            />
+            <Field id="kyc-security-no" label="Security No." />
+            <DateField id="kyc-expiry-date" label="Expiry Date" placeholder="Please select" format="DD/MM/YYYY" />
+            <Field id="kyc-expiry-security-no" label="Expiry Date Security No." />
+            <SwitchRow id="kyc-multiple-id" label="Multiple ID" checked={multipleId} onChange={setMultipleId} />
+        </div>
+    );
+}
+
+function SearchFilterFields() {
+    return (
+        <div className="kyc-fields">
+            <SelectField id="kyc-country" label="Country" options={COUNTRY_OPTIONS} multiple />
+            <DateField
+                id="kyc-year-of-birth"
+                label="Year of Birth / Date of Incorporation"
+                picker="year"
+                placeholder="yyyy"
+            />
+            <div className="kyc-field-pair">
+                <SelectField id="kyc-difference" label="Difference" options={DIFFERENCE_OPTIONS} showSearch={false} />
+                <SelectField id="kyc-count" label="Count" options={COUNT_OPTIONS} showSearch={false} />
+            </div>
+            <SelectField id="kyc-entity-type" label="Entity Type" options={ENTITY_TYPE_OPTIONS} showSearch={false} />
+            <SelectField id="kyc-gender" label="Gender" options={GENDER_OPTIONS} showSearch={false} />
+        </div>
+    );
+}
+
+function CategoryFilterFields() {
+    // Figma draws the switch on; devtest starts it off, which is the behaviour we keep.
+    const [suspended, setSuspended] = useState(false);
+    return (
+        <div className="kyc-fields">
+            <SelectField id="kyc-pep" label="Politically Exposed Person" options={PEP_OPTIONS} multiple />
+            <SelectField
+                id="kyc-special-interest"
+                label="Special Interest Category"
+                options={SPECIAL_INTEREST_OPTIONS}
+                multiple
+            />
+            <SelectField id="kyc-sanction-country" label="Sanction Country" options={SANCTION_COUNTRY_OPTIONS} multiple />
+            <SwitchRow
+                id="kyc-suspended-list"
+                className="kyc-switch-row-loose"
+                label="Display Suspended List"
+                checked={suspended}
+                onChange={setSuspended}
+            />
+        </div>
+    );
+}
+
+function SearchImageUpload() {
+    const [files, setFiles] = useState(SAMPLE_ATTACHMENTS);
+    return (
+        <div className="kyc-upload">
+            <Upload.Dragger
+                className="kyc-upload-drop"
+                accept=".jpg,.jpeg,.png"
+                multiple
+                showUploadList={false}
+                // Files stay in the browser until the search API exists.
+                beforeUpload={(file) => {
+                    setFiles((list) => [...list, file.name]);
+                    return false;
+                }}
+            >
+                <div className="kyc-upload-content">
+                    <UploadPicIcon className="kyc-upload-pic" />
+                    <div className="kyc-upload-text">
+                        <strong>Upload File</strong>
+                        <span>Drop or Select your files here</span>
+                        <small>Formats allowed are .jpg, .jpeg, .png</small>
+                    </div>
+                </div>
+            </Upload.Dragger>
+            <ul className="kyc-upload-list">
+                {files.map((name, index) => (
+                    <li key={`${name}-${index}`}>
+                        <span>{name}</span>
+                        {/* antd icon until the Figma delete SVG (7.2x8) is pasted. */}
+                        <Button
+                            type="text"
+                            className="kyc-upload-delete"
+                            aria-label={`Remove ${name}`}
+                            onClick={() => setFiles((list) => list.filter((_, i) => i !== index))}
+                        >
+                            <DeleteFilled />
+                        </Button>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+}
+
+function ScreeningPurposeFields() {
+    return (
+        <div className="kyc-fields">
+            <SelectField id="kyc-purpose" label="Purpose" options={PURPOSE_OPTIONS} defaultValue="Other" showSearch={false} />
+            {/* Figma shows a second box under Purpose with no label text; devtest has no such field. */}
+            <Field id="kyc-purpose-detail" label="" />
+        </div>
+    );
+}
+
+const SECTION_BODIES = {
+    searchId: SearchIdFields,
+    searchFilter: SearchFilterFields,
+    categoryFilter: CategoryFilterFields,
+    searchImage: SearchImageUpload,
+    screeningPurpose: ScreeningPurposeFields,
+};
 
 function CardHeader({ title, titleId, enabled, onToggle, children }) {
     return (
@@ -55,6 +252,10 @@ export default function KycSearch() {
     const [uboEnabled, setUboEnabled] = useState(true);
     const [nameEnabled, setNameEnabled] = useState(false);
     const [multipleName, setMultipleName] = useState(false);
+    const [openSections, setOpenSections] = useState([]);
+    const toggleSection = (key) => setOpenSections((keys) => (
+        keys.includes(key) ? keys.filter((k) => k !== key) : [...keys, key]
+    ));
     const [settings, setSettings] = useState({
         passport: true,
         countryRisk: true,
@@ -106,35 +307,43 @@ export default function KycSearch() {
                         <h3 className="text-title kyc-name-title">Search Name</h3>
                         <div className="kyc-fields">
                             <Field id="kyc-name" label="Name" />
-                            <div className="kyc-switch-row">
-                                <Switch
-                                    id="kyc-multiple-name"
-                                    className="kyc-switch"
-                                    checked={multipleName}
-                                    onChange={setMultipleName}
-                                />
-                                <label className="text-body" htmlFor="kyc-multiple-name">
-                                    Multiple Name
-                                </label>
-                            </div>
+                            <SwitchRow
+                                id="kyc-multiple-name"
+                                label="Multiple Name"
+                                checked={multipleName}
+                                onChange={setMultipleName}
+                            />
                         </div>
 
+                        {/* Several sections can be open at once, like devtest. */}
                         <div className="kyc-sections">
-                            {NAME_SECTIONS.map((section) => (
-                                <Fragment key={section.key}>
-                                    {!section.noDivider && <hr className="kyc-divider" />}
-                                    <div className="kyc-section">
-                                        <Button
-                                            type="text"
-                                            className="kyc-plus-button"
-                                            aria-label={`Add ${section.title}`}
-                                        >
-                                            <PlusIcon />
-                                        </Button>
-                                        <h4 className="text-title">{section.title}</h4>
-                                    </div>
-                                </Fragment>
-                            ))}
+                            {NAME_SECTIONS.map((section) => {
+                                const open = openSections.includes(section.key);
+                                const Body = SECTION_BODIES[section.key];
+                                const showDivider = !section.noDivider
+                                    || open
+                                    || openSections.includes("categoryFilter");
+                                return (
+                                    <Fragment key={section.key}>
+                                        {showDivider && <hr className="kyc-divider" />}
+                                        <div className="kyc-section">
+                                            <div className="kyc-section-header">
+                                                <Button
+                                                    type="text"
+                                                    className="kyc-plus-button"
+                                                    aria-expanded={open}
+                                                    aria-label={`${open ? "Collapse" : "Expand"} ${section.title}`}
+                                                    onClick={() => toggleSection(section.key)}
+                                                >
+                                                    {open ? <SubtractIcon /> : <PlusIcon />}
+                                                </Button>
+                                                <h4 className="text-title">{section.title}</h4>
+                                            </div>
+                                            {open && <Body />}
+                                        </div>
+                                    </Fragment>
+                                );
+                            })}
                         </div>
                     </div>
                 )}

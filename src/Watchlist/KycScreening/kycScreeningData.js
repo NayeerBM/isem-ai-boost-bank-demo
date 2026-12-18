@@ -98,7 +98,8 @@ export const NAME_SECTIONS = [
     { key: "searchId", title: "Search ID" },
     { key: "searchFilter", title: "Search Filter" },
     { key: "categoryFilter", title: "Category Filter" },
-    // Figma has no divider between Category Filter and Search Image.
+    // Figma has no divider between Category Filter and Search Image while both are
+    // collapsed; the Expanded frame shows one when either of them is open.
     { key: "searchImage", title: "Search Image", noDivider: true },
     { key: "screeningPurpose", title: "Screening Purpose" },
 ];
@@ -167,4 +168,129 @@ export const DOCUMENT_TYPES = [
         description: "Retrieve shareholder information and ownership analysis.",
         disabled: true,
     },
+];
+
+// Name Screening section options, copied from devtest on 2026-12-18.
+export const ID_TYPE_OPTIONS = [
+    "New ID no.",
+    "Old ID no.",
+    "Passport no.",
+    "Social ID",
+    "Driving license ID",
+    "Other ID no.",
+];
+export const COUNTRY_OPTIONS = [
+    // Sample only: devtest lists 253 countries, the real list comes from the API.
+    "Abkhazia",
+    "Afghanistan",
+    "Åland Islands",
+    "Albania",
+    "Algeria",
+    "American Samoa",
+    "Andorra",
+    "Angola",
+    "Anguilla",
+    "Antarctica",
+    "Antigua and Barbuda",
+    "Argentina",
+];
+export const DIFFERENCE_OPTIONS = [
+    "-",
+    "+",
+    "+/-",
+];
+export const COUNT_OPTIONS = [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+];
+export const ENTITY_TYPE_OPTIONS = [
+    "Entity",
+    "Person",
+];
+export const GENDER_OPTIONS = [
+    "Female",
+    "Male",
+    "Not Applicable",
+];
+export const PEP_OPTIONS = [
+    "All PEP & RCA Lists",
+    "City Mayors",
+    "Embassy & Consular Staff",
+    "Heads & Deputies State/National Government",
+    "Heads & Deputy Heads of Regional Government",
+    "International Organisation Officials",
+    "International Sporting Organisation Officials",
+    "Local Public Officials",
+    "Members of the National Legislature",
+    "National Government Ministers",
+    "Other",
+    "Political Party Officials",
+    "Political Pressure and Labour Group Officials",
+    "Regional Government Ministers",
+    "Relative or Close Associate (RCA)",
+    "Religious Leaders",
+    "Senior Civil Servants-National Government",
+    "Senior Civil Servants-Regional Government",
+    "Senior Members of the Armed Forces",
+    "Senior Members of the Judiciary",
+    "Senior Members of the Police Services",
+    "Senior Members of the Secret Services",
+    "State Agency Officials",
+    "State Corporation Executives",
+];
+export const SPECIAL_INTEREST_OPTIONS = [
+    "All Special Interest Category Lists",
+    "Corruption (SIE)",
+    "Corruption (SIP)",
+    "Enhanced Country Risk (SIE)",
+    "Enhanced Country Risk (SIP)",
+    "Financial Crime (SIE)",
+    "Financial Crime (SIP)",
+    "Organised Crime (SIE)",
+    "Organised Crime (SIP)",
+    "Organised Crime Japan (SIE)",
+    "Organised Crime Japan (SIP)",
+    "Other Exclusion Lists (SIE)",
+    "Other Exclusion Lists (SIP)",
+    "Other Official Lists (SIE)",
+    "Other Official Lists (SIP)",
+    "Sanctions Control and Ownership (SIE)",
+    "Sanctions Lists (SIE)",
+    "Sanctions Lists (SIP)",
+    "Tax Crime (SIP)",
+    "Terror (SIE)",
+    "Terror (SIP)",
+    "Trafficking (SIE)",
+    "Trafficking (SIP)",
+    "War Crimes (SIE)",
+    "War Crimes (SIP)",
+];
+export const SANCTION_COUNTRY_OPTIONS = [
+    // Sample only: devtest lists 378 sanction lists, the real list comes from the API.
+    "ABE (France) Warnings (SIE)(Current)",
+    "ABE (France) Warnings (SIP)(Current)",
+    "ACF (Italy) Defaulting intermediaries (SIE)(Current)",
+    "ACF (Italy) Defaulting intermediaries (SIP)(Current)",
+    "Action Fraud (UK) News and Alerts (SIE)(Current)",
+    "Action Fraud (UK) News and Alerts (SIP)(Current)",
+    "AFM (Netherlands) Enforcement Orders (SIE)(Current)",
+    "AFM (Netherlands) Enforcement Orders (SIP)(Current)",
+    "African Development Bank Group (AFDB) List of Debarred Entities (SIE)(Current)",
+    "African Development Bank Group (AFDB) List of Debarred Entities (SIP)(Current)",
+    "AGCM (Italy) - Proceedings Related to Competition (SIE)(Current)",
+    "AGCM (Italy) - Proceedings Related to Competition (SIP)(Current)",
+];
+export const PURPOSE_OPTIONS = [
+    "Other",
+    "Remediation exercises",
+    "Update to policies",
+];
+export const SAMPLE_ATTACHMENTS = [
+    // Dummy files from the Figma frame.
+    "Attachment_Name_1.pdf",
+    "Attachment_NameName_2.pdf",
 ];

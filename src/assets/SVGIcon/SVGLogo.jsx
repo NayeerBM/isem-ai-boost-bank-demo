@@ -170,7 +170,6 @@ export function SettingConfigIcon({ width = 20, height = 20, color = "#161419", 
 }
 
 // Collapsed section toggle (ic:round-plus)
-// Not used yet: section expand waits for the V2.0 expanded frames.
 export function PlusIcon({ width = 14, height = 14, color = "#161419", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -240,6 +239,11 @@ export function ChevronRightIcon({ width = 24, height = 24, color = "#BFBFBF", .
 // Page size dropdown chevron-down (12px)
 export function SelectChevronIcon({ width = 12, height = 12, color = "#7F7F7F", ...props }) {
     return (
+        <svg width={width} height={height} viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M3 4.5L6 7.5L9 4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+        </svg>
+    );
+}
 
 // Document Type card: Company Profile (reicon:office)
 // Paths copied unchanged from the Figma section SVG; the viewBox points at the 24px icon frame.
@@ -289,8 +293,138 @@ export function EditIcon({ width = 20, height = 20, color = "#264886", ...props 
         </svg>
     );
 }
-        <svg width={width} height={height} viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
-            <path d="M3 4.5L6 7.5L9 4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+
+// Expanded section toggle (fluent:subtract-16-filled)
+// Drawn from the Figma CSS layer box (18.75% / 45.31% insets of the 16px glyph);
+// swap for the Copy-as-SVG paste if it differs.
+export function SubtractIcon({ width = 14, height = 14, color = "#161419", ...props }) {
+    return (
+        <svg width={width} height={height} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M3 8C3 7.586 3.336 7.25 3.75 7.25H12.25C12.664 7.25 13 7.586 13 8C13 8.414 12.664 8.75 12.25 8.75H3.75C3.336 8.75 3 8.414 3 8Z" fill={color} />
+        </svg>
+    );
+}
+
+// Section dropdown chevron-down (20px, stroke 1.5)
+// Same tabler chevron as SelectChevronIcon, sized from the Figma CSS layer box (25% / 37.5% insets).
+export function DropdownChevronIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
+    return (
+        <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M5 7.5L10 12.5L15 7.5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+        </svg>
+    );
+}
+
+// Date picker suffix (tabler calendar, 20px, stroke 1.3)
+// Drawn from the Figma CSS layer boxes; swap for the Copy-as-SVG paste if it differs.
+export function CalendarIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
+    return (
+        <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M3.333 5.833C3.333 4.913 4.08 4.167 5 4.167H15C15.92 4.167 16.667 4.913 16.667 5.833V15.833C16.667 16.754 15.92 17.5 15 17.5H5C4.08 17.5 3.333 16.754 3.333 15.833V5.833Z" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M13.333 2.5V5.833M6.667 2.5V5.833M3.333 9.167H16.667M9.167 12.5H10M10 12.5V15" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+        </svg>
+    );
+}
+
+// ID Reference info (tabler alert-circle turned upside down, 15px, stroke 1)
+// Drawn from the Figma CSS layer boxes; swap for the Copy-as-SVG paste if it differs.
+export function InfoCircleIcon({ width = 15, height = 15, color = "#7F7F7F", ...props }) {
+    return (
+        <svg width={width} height={height} viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M1.875 7.5C1.875 4.393 4.393 1.875 7.5 1.875C10.607 1.875 13.125 4.393 13.125 7.5C13.125 10.607 10.607 13.125 7.5 13.125C4.393 13.125 1.875 10.607 1.875 7.5Z" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M7.5 7.5V10M7.5 5H7.506" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+        </svg>
+    );
+}
+
+// Search Image upload illustration (pic, 64x70)
+// Paths copied unchanged from the Figma upload box SVG; the viewBox points at the pic frame.
+export function UploadPicIcon({ width = 64, height = 70, ...props }) {
+    return (
+        <svg width={width} height={height} viewBox="267 45 64 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M303.33 101.62C303.33 97.0625 307.815 92.8604 312.357 92.8604C313.053 92.8604 313.728 92.6843 314.375 92.8463C314.384 92.6473 314.389 91.4779 314.389 91.2771V45H275.073L267 53.3213V107.168H304.119C303.321 105.896 303.33 103.235 303.33 101.62Z" fill="url(#paint0_linear_7674_47226)" />
+            <path d="M302.749 102.584C302.749 96.9047 307.331 92.3002 312.983 92.3002C313.292 92.3002 313.596 92.3152 313.9 92.3415V68.4961H267.977V106.188H303.395C302.967 105.036 302.748 103.815 302.749 102.584Z" fill="#FAFAFA" />
+            <path d="M313.9 68.4962H267.488V53.2545L274.994 45.4893H313.9V68.4962V68.4962Z" fill="#FAFAFA" />
+            <rect x="298.266" y="50.3848" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect x="298.266" y="53.8115" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect x="298.266" y="57.2373" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect opacity="0.5" x="298.266" y="60.6641" width="12.7023" height="0.979021" fill="#BFCFEB" fillOpacity="0.2" />
+            <rect x="298.266" y="64.0908" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect x="298.266" y="67.5176" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect opacity="0.5" x="274.328" y="75.3496" width="12.7023" height="0.979021" fill="#BFCFEB" fillOpacity="0.2" />
+            <rect x="274.328" y="78.7764" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect opacity="0.5" x="274.328" y="77.3076" width="32.7327" height="0.979021" fill="#4ADE80" />
+            <rect opacity="0.5" x="274.328" y="84.6504" width="12.7023" height="0.979021" fill="#BFCFEB" fillOpacity="0.2" />
+            <rect x="274.328" y="88.0771" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect x="274.328" y="86.1191" width="32.7327" height="0.979021" fill="#E0E0E0" />
+            <rect opacity="0.5" x="274.328" y="93.4609" width="12.7023" height="0.979021" fill="#BFCFEB" fillOpacity="0.2" />
+            <rect x="274.328" y="97.3779" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect x="274.328" y="95.4199" width="26.8702" height="0.979021" fill="#E0E0E0" />
+            <path d="M294.36 69.965H271.398V49.8889L272.193 48.916H274.026H294.36V69.965V69.965Z" fill="#BFCFEB" fillOpacity="0.2" />
+            <path d="M267.488 53.8109H275.305V45.4893L267.488 53.8109V53.8109Z" fill="url(#paint1_linear_7674_47226)" />
+            <path d="M267.488 53.3214H274.817V45.4893L267.488 53.3214V53.3214Z" fill="#FAFAFA" />
+            <g opacity="0.5">
+                <path d="M322.208 115C327.065 115 331.002 111.055 331.002 106.189C331.002 101.323 327.065 97.3779 322.208 97.3779C317.351 97.3779 313.414 101.323 313.414 106.189C313.414 111.055 317.351 115 322.208 115Z" fill="url(#paint2_linear_7674_47226)" />
+            </g>
+            <path d="M322.208 114.021C326.795 114.021 330.513 110.405 330.513 105.944C330.513 101.483 326.795 97.8672 322.208 97.8672C317.621 97.8672 313.902 101.483 313.902 105.944C313.902 110.405 317.621 114.021 322.208 114.021Z" fill="#4ADE80" />
+            <g opacity="0.5">
+                <path d="M326.602 105.204H323.187V101.783H321.224V105.204H317.809V107.172H321.224V110.594H323.187V107.172H326.602V105.204V105.204Z" fill="url(#paint3_linear_7674_47226)" />
+            </g>
+            <rect x="321.23" y="102.272" width="1.95419" height="7.34265" fill="white" />
+            <path d="M325.855 105.21V106.896H318.298V105.21H325.855Z" fill="white" />
+            <path d="M312.611 105.536C312.611 100.978 317.096 96.7764 321.638 96.7764C322.334 96.7764 323.009 96.6003 323.656 96.7623C323.665 96.5633 323.67 95.3939 323.67 95.1932V48.916H284.355L276.281 57.2373V111.084H313.401C312.602 109.812 312.611 107.151 312.611 105.536Z" fill="url(#paint4_linear_7674_47226)" />
+            <path d="M311.542 106.501C311.542 100.822 316.124 96.2172 321.776 96.2172C322.085 96.2172 322.389 96.2322 322.693 96.2585V72.4131H276.77V110.105H312.188C311.76 108.953 311.541 107.732 311.542 106.501V106.501Z" fill="white" />
+            <path d="M323.182 72.4123H276.77V57.1705L284.275 49.4053H323.182V72.4123V72.4123Z" fill="white" />
+            <rect x="307.547" y="54.3008" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect x="307.547" y="57.7275" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect x="307.547" y="61.1543" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect opacity="0.5" x="307.547" y="64.5801" width="12.7023" height="0.979021" fill="#BFCFEB" fillOpacity="0.2" />
+            <rect x="307.547" y="68.0068" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect x="307.547" y="71.4336" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect opacity="0.5" x="283.609" y="79.2656" width="12.7023" height="0.979021" fill="#BFCFEB" fillOpacity="0.2" />
+            <rect x="283.609" y="83.1816" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect opacity="0.5" x="283.609" y="81.2236" width="32.7327" height="0.979021" fill="#4ADE80" />
+            <rect opacity="0.5" x="283.609" y="88.5664" width="12.7023" height="0.979021" fill="#BFCFEB" fillOpacity="0.2" />
+            <rect x="283.609" y="91.9932" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect x="283.609" y="90.5244" width="32.7327" height="0.979021" fill="#E0E0E0" />
+            <rect opacity="0.5" x="283.609" y="97.3779" width="12.7023" height="0.979021" fill="#BFCFEB" fillOpacity="0.2" />
+            <rect x="283.609" y="101.294" width="12.7023" height="0.979021" fill="#E0E0E0" />
+            <rect x="283.609" y="99.3359" width="26.8702" height="0.979021" fill="#E0E0E0" />
+            <path d="M303.641 73.881H280.68V53.8049L281.475 52.832H283.307H303.641V73.881V73.881Z" fill="#BFCFEB" fillOpacity="0.2" />
+            <path d="M276.77 57.7269H284.586V49.4053L276.77 57.7269V57.7269Z" fill="url(#paint5_linear_7674_47226)" />
+            <path d="M276.77 57.2374H284.098V49.4053L276.77 57.2374V57.2374Z" fill="#FAFAFA" />
+            <defs>
+                <linearGradient id="paint0_linear_7674_47226" x1="314.388" y1="107.168" x2="314.388" y2="45" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#B3B3B3" stopOpacity="0.25" />
+                    <stop offset="0.54" stopColor="#B3B3B3" stopOpacity="0.1" />
+                    <stop offset="1" stopColor="#B3B3B3" stopOpacity="0.05" />
+                </linearGradient>
+                <linearGradient id="paint1_linear_7674_47226" x1="275.305" y1="53.8109" x2="275.305" y2="45.4893" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#B3B3B3" stopOpacity="0.25" />
+                    <stop offset="0.54" stopColor="#B3B3B3" stopOpacity="0.1" />
+                    <stop offset="1" stopColor="#B3B3B3" stopOpacity="0.05" />
+                </linearGradient>
+                <linearGradient id="paint2_linear_7674_47226" x1="331.002" y1="115" x2="331.002" y2="97.3779" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#808080" stopOpacity="0.25" />
+                    <stop offset="0.54" stopColor="#808080" stopOpacity="0.12" />
+                    <stop offset="1" stopColor="#808080" stopOpacity="0.1" />
+                </linearGradient>
+                <linearGradient id="paint3_linear_7674_47226" x1="326.602" y1="110.594" x2="326.602" y2="101.783" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#808080" stopOpacity="0.25" />
+                    <stop offset="0.54" stopColor="#808080" stopOpacity="0.12" />
+                    <stop offset="1" stopColor="#808080" stopOpacity="0.1" />
+                </linearGradient>
+                <linearGradient id="paint4_linear_7674_47226" x1="323.669" y1="111.084" x2="323.669" y2="48.916" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#B3B3B3" stopOpacity="0.25" />
+                    <stop offset="0.54" stopColor="#B3B3B3" stopOpacity="0.1" />
+                    <stop offset="1" stopColor="#B3B3B3" stopOpacity="0.05" />
+                </linearGradient>
+                <linearGradient id="paint5_linear_7674_47226" x1="284.587" y1="57.7269" x2="284.587" y2="49.4053" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#B3B3B3" stopOpacity="0.25" />
+                    <stop offset="0.54" stopColor="#B3B3B3" stopOpacity="0.1" />
+                    <stop offset="1" stopColor="#B3B3B3" stopOpacity="0.05" />
+                </linearGradient>
+            </defs>
         </svg>
     );
 }
