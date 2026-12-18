@@ -4,6 +4,7 @@
 // callers may override width/height/color. Decorative (aria-hidden).
 
 // Sidebar Dashboard (vuesax/outline/home-2)
+// Not used yet: sidebar item shown like Figma, page not built.
 export function HomeIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -14,6 +15,7 @@ export function HomeIcon({ width = 20, height = 20, color = "#7F7F7F", ...props 
 }
 
 // Sidebar Portfolio (briefcase)
+// Not used yet: sidebar item shown like Figma, page not built.
 export function BriefcaseIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -23,6 +25,7 @@ export function BriefcaseIcon({ width = 20, height = 20, color = "#7F7F7F", ...p
 }
 
 // Sidebar Onboard (archive)
+// Not used yet: sidebar item shown like Figma, page not built.
 export function ArchiveIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -34,6 +37,7 @@ export function ArchiveIcon({ width = 20, height = 20, color = "#7F7F7F", ...pro
 }
 
 // Sidebar Client Profile (proicons:folder)
+// Not used yet: sidebar item shown like Figma, page not built.
 export function FolderIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -55,6 +59,7 @@ export function AlertCircleIcon({ width = 20, height = 20, color = "#AA263C", ..
 }
 
 // Sidebar Tx Monitoring (group)
+// Not used yet: sidebar item shown like Figma, page not built.
 export function TxMonitoringIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -69,6 +74,7 @@ export function TxMonitoringIcon({ width = 20, height = 20, color = "#7F7F7F", .
 }
 
 // Sidebar Tx Screening (card)
+// Not used yet: sidebar item shown like Figma, page not built.
 export function CardIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -81,6 +87,7 @@ export function CardIcon({ width = 20, height = 20, color = "#7F7F7F", ...props 
 }
 
 // Sidebar Fraud (eye)
+// Not used yet: sidebar item shown like Figma, page not built.
 export function EyeIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -91,6 +98,7 @@ export function EyeIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }
 }
 
 // Sidebar Reports (clipboard-list)
+// Not used yet: sidebar item shown like Figma, page not built.
 export function ClipboardListIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -100,6 +108,7 @@ export function ClipboardListIcon({ width = 20, height = 20, color = "#7F7F7F", 
 }
 
 // Sidebar item chevron-down (14px)
+// Not used yet: expand arrow only works for Watchlist; other items have no sub-menu yet.
 export function ChevronDownIcon({ width = 14, height = 14, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -109,6 +118,7 @@ export function ChevronDownIcon({ width = 14, height = 14, color = "#7F7F7F", ..
 }
 
 // Header notifications (bell)
+// Not used yet: header button has no Figma target, no action.
 export function BellIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -119,6 +129,7 @@ export function BellIcon({ width = 20, height = 20, color = "#7F7F7F", ...props 
 }
 
 // Header AI chat (message)
+// Not used yet: header button has no Figma target, no action.
 export function MessageIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -130,6 +141,7 @@ export function MessageIcon({ width = 20, height = 20, color = "#7F7F7F", ...pro
 }
 
 // Header more apps (grid)
+// Not used yet: header button has no Figma target, no action.
 export function AppsIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -139,6 +151,7 @@ export function AppsIcon({ width = 20, height = 20, color = "#7F7F7F", ...props 
 }
 
 // Header user pill chevron-down (12px)
+// Not used yet: header button has no Figma target, no action.
 export function UserMenuChevronIcon({ width = 12, height = 12, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -157,6 +170,7 @@ export function SettingConfigIcon({ width = 20, height = 20, color = "#161419", 
 }
 
 // Collapsed section toggle (ic:round-plus)
+// Not used yet: section expand waits for the V2.0 expanded frames.
 export function PlusIcon({ width = 14, height = 14, color = "#161419", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -175,6 +189,7 @@ export function SortIcon({ width = 18, height = 18, color = "#BFBFBF", ...props 
 }
 
 // Table action (eye, 18px)
+// Not used yet: History row view has no Figma target, no action.
 export function ViewIcon({ width = 18, height = 18, color = "#161419", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -185,6 +200,7 @@ export function ViewIcon({ width = 18, height = 18, color = "#161419", ...props 
 }
 
 // Table filter button (mynaui:filter)
+// Not used yet: History filter has no Figma target, no action.
 export function FilterIcon({ width = 20, height = 20, color = "#161419", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
