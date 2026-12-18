@@ -2,13 +2,14 @@ import { useState } from "react";
 import { Button, Popover } from "antd";
 import logo from "../assets/images/logo.png";
 import {
-    AppsIcon,
     BellIcon,
     ChevronDownIcon,
     MessageIcon,
     SidebarCollapseIcon,
-    UserMenuChevronIcon,
 } from "../assets/SVGIcon/SVGLogo";
+import { KYC_SCREENING_PATH } from "../routePaths";
+import MoreMenu from "./HeaderMenus/MoreMenu";
+import UserMenu from "./HeaderMenus/UserMenu";
 import { findGroup, MENU } from "./menuData";
 import "./AppLayout.scss";
 
@@ -150,7 +151,7 @@ function Sidebar({ currentPath, collapsed, onCollapsedChange }) {
     );
 }
 
-function Header({ homePath }) {
+function Header({ homePath, currentPath }) {
     return (
         <header className="app-header">
             <a className="app-header-logo" href={homePath} aria-label="iSEM.ai home">
@@ -167,13 +168,8 @@ function Header({ homePath }) {
                     <span className="header-ai">AI</span>
                     <span className="header-dot header-dot-chat" />
                 </Button>
-                <Button type="text" className="header-icon" aria-label="More apps">
-                    <AppsIcon />
-                </Button>
-                <Button type="text" className="header-user" aria-label="User menu">
-                    <span className="header-avatar">CO</span>
-                    <UserMenuChevronIcon />
-                </Button>
+                <MoreMenu currentPath={currentPath} />
+                <UserMenu />
             </div>
         </header>
     );
@@ -184,7 +180,7 @@ export default function AppLayout({ currentRoute, children }) {
 
     return (
         <div className="app-layout">
-            <Header homePath={currentRoute.menuPath} />
+            <Header homePath={KYC_SCREENING_PATH} currentPath={currentRoute.path} />
 
             <div className="app-layout-body">
                 <Sidebar

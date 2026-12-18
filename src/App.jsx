@@ -2,13 +2,19 @@ import { useEffect, useState } from "react";
 import AppLayout from "./AppLayout/AppLayout";
 import KycScreening from "./Watchlist/KycScreening/KycScreening";
 import UboMatchSelection from "./Watchlist/KycScreening/UboMatchSelection/UboMatchSelection";
+import LoginPage from "./LoginPage/LoginPage";
 import PendingPage from "./PendingPage/PendingPage";
 import { MENU } from "./AppLayout/menuData";
 import {
+    APP_CENTER_PATH,
+    GUIDEBOOK_PATH,
     KYC_SCREENING_PATH,
     KYC_SEARCH_RESULTS_PATH,
     UBO_MATCH_SELECTION_PATH,
     UBO_SEARCH_RESULTS_PATH,
+    LOGIN_PATH,
+    PEOPLE_PATH,
+    SETTINGS_PATH,
     UBO_VIEW_SAMPLE_PATH,
 } from "./routePaths";
 import { parseHash } from "./utils/hashRoute";
@@ -57,6 +63,15 @@ const ROUTES = [
         Page: PendingPage,
     },
     ...PENDING_MENU_ROUTES,
+    // Header "more menu" pages, not built yet.
+    ...[
+        [PEOPLE_PATH, "People"],
+        [APP_CENTER_PATH, "App Center"],
+        [SETTINGS_PATH, "Settings"],
+        [GUIDEBOOK_PATH, "Guidebook"],
+    ].map(([path, title]) => ({ path, menuPath: null, crumbs: [title], Page: PendingPage })),
+    // Log Out: devtest's login URL, shown without the header and sidebar.
+    { path: LOGIN_PATH, menuPath: null, crumbs: ["Login"], Page: LoginPage, bare: true },
 ];
 
 function findRoute(hash) {
@@ -79,6 +94,10 @@ export default function App() {
     useEffect(() => {
         document.title = `iSEM.ai - ${title}`;
     }, [title]);
+
+    if (route.bare) {
+        return <Page key={hash} />;
+    }
 
     return (
         <AppLayout currentRoute={route}>
