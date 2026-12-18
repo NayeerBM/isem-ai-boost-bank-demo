@@ -108,3 +108,63 @@ export const NAME_SETTINGS = [
     { key: "countryRisk", label: "Enable Country Risk Check" },
     { key: "adverseMedia", label: "Enable Adverse Media Screening" },
 ];
+
+// UBO Match Selection. Registered names of the dummy companies; the first
+// match is the searched company (Figma: Maybank -> Malayan Banking Sdn. Bhd.).
+const REGISTERED_NAMES = {
+    "Maybank": "Malayan Banking Sdn. Bhd.",
+    "CIMB Group": "CIMB Group Holdings Berhad",
+    "Public Bank": "Public Bank Berhad",
+    "RHB Bank": "RHB Bank Berhad",
+    "Hong Leong Bank": "Hong Leong Bank Berhad",
+    "AmBank": "AmBank (M) Berhad",
+    "Petronas": "Petroliam Nasional Berhad",
+    "Tenaga Nasional": "Tenaga Nasional Berhad",
+    "Axiata": "Axiata Group Berhad",
+    "Sime Darby": "Sime Darby Berhad",
+    "Genting": "Genting Berhad",
+    "IHH Healthcare": "IHH Healthcare Berhad",
+    "Maxis": "Maxis Berhad",
+    "Digi": "Digi.Com Berhad",
+    "Press Metal": "Press Metal Aluminium Holdings Berhad",
+};
+
+export const MATCH_SOURCE = "Infomina";
+
+// Two matches like Figma, or none (NO MATCH FOUND) for about one search in
+// four. The Figma search (Maybank, 00000000) always matches.
+export function findMatches(company, registrationNo) {
+    const name = REGISTERED_NAMES[company];
+    const seed = `${company}-${registrationNo}`;
+    const isFigmaSearch = company === "Maybank" && registrationNo === "00000000";
+    if (!name || (!isFigmaSearch && seededNumber(`${seed}-match`, 0, 3) === 0)) {
+        return [];
+    }
+    const otherNo = String(seededNumber(`${seed}-other`, 0, 99999999)).padStart(8, "0");
+    return [
+        { key: `${seed}-0`, source: MATCH_SOURCE, name, registrationNo },
+        { key: `${seed}-1`, source: MATCH_SOURCE, name: `${company} Holdings Sdn. Bhd.`, registrationNo: otherNo },
+    ];
+}
+
+// Document types. Shareholder Analysis is greyed out in Figma (no credit).
+export const DOCUMENT_TYPES = [
+    {
+        key: "companyProfile",
+        title: "Company Profile",
+        description: "Retrieve company's registered details, registration information, and corporate information.",
+        credit: 250,
+    },
+    {
+        key: "businessProfile",
+        title: "Business Profile",
+        description: "Retrieve company's operational background, industry classification and financial summary.",
+        credit: 300,
+    },
+    {
+        key: "shareholderAnalysis",
+        title: "Shareholder Analysis",
+        description: "Retrieve shareholder information and ownership analysis.",
+        disabled: true,
+    },
+];

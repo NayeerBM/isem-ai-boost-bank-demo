@@ -29,13 +29,13 @@ function findRoute(hash) {
 }
 
 export default function App() {
-    const [route, setRoute] = useState(() => findRoute(window.location.hash));
+    const [hash, setHash] = useState(window.location.hash);
+    const route = findRoute(hash);
     const { crumbs, Page } = route;
     const title = crumbs[crumbs.length - 1];
 
     useEffect(() => {
-        const handleHashChange = () =>
-            setRoute(findRoute(window.location.hash));
+        const handleHashChange = () => setHash(window.location.hash);
         window.addEventListener("hashchange", handleHashChange);
         return () => window.removeEventListener("hashchange", handleHashChange);
     }, []);
@@ -46,7 +46,8 @@ export default function App() {
 
     return (
         <AppLayout currentRoute={route}>
-            <Page />
+            {/* Keyed by the full hash, so new URL values reload the page. */}
+            <Page key={hash} />
         </AppLayout>
     );
 }

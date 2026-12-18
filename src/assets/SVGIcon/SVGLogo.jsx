@@ -240,6 +240,55 @@ export function ChevronRightIcon({ width = 24, height = 24, color = "#BFBFBF", .
 // Page size dropdown chevron-down (12px)
 export function SelectChevronIcon({ width = 12, height = 12, color = "#7F7F7F", ...props }) {
     return (
+
+// Document Type card: Company Profile (reicon:office)
+// Paths copied unchanged from the Figma section SVG; the viewBox points at the 24px icon frame.
+export function OfficeIcon({ width = 24, height = 24, color = "#264886", ...props }) {
+    return (
+        <svg width={width} height={height} viewBox="20.328 21 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M33.3272 42.0007H40.6602C41.3962 42.0007 41.9942 41.4037 41.9942 40.6677V30.0007C41.9942 29.2647 41.3962 28.6677 40.6602 28.6677H34.6602C33.9242 28.6677 33.3272 29.2647 33.3272 30.0007V42.0007ZM33.3272 42.0007H29.3272M29.3272 42.0007V34.0007C29.3272 33.2647 28.7302 32.6677 27.9942 32.6677H23.9942C23.2582 32.6677 22.6602 33.2647 22.6602 34.0007V40.6677C22.6604 41.0213 22.8011 41.3603 23.0512 41.6103C23.3014 41.8603 23.6405 42.0007 23.9942 42.0007H29.3272ZM26.6602 29.3337V26.9317C26.6602 26.3717 27.0102 25.8727 27.5352 25.6797L34.8682 22.9917C35.0696 22.9178 35.286 22.8936 35.4988 22.9213C35.7117 22.9489 35.9147 23.0275 36.0906 23.1504C36.2665 23.2733 36.4102 23.4369 36.5093 23.6273C36.6085 23.8176 36.6602 24.0291 36.6602 24.2437V25.3337M36.6602 32.6677H38.6602M36.6602 36.0007H38.6602" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+        </svg>
+    );
+}
+
+// Document Type card: Business Profile (file-text)
+// Paths copied unchanged from the Figma section SVG; the viewBox points at the 24px icon frame.
+export function FileTextIcon({ width = 24, height = 24, color = "#264886", ...props }) {
+    return (
+        <svg width={width} height={height} viewBox="294.328 21 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M308.328 24V28C308.328 28.2652 308.433 28.5196 308.621 28.7071C308.809 28.8946 309.063 29 309.328 29H313.328" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M311.328 42H301.328C300.798 42 300.289 41.7893 299.914 41.4142C299.539 41.0391 299.328 40.5304 299.328 40V26C299.328 25.4696 299.539 24.9609 299.914 24.5858C300.289 24.2107 300.798 24 301.328 24H308.328L313.328 29V40C313.328 40.5304 313.117 41.0391 312.742 41.4142C312.367 41.7893 311.859 42 311.328 42Z" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M303.328 30H304.328" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M303.328 34H309.328" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M303.328 38H309.328" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+        </svg>
+    );
+}
+
+// Document Type card: Shareholder Analysis (iconoven:org-chart), grey because the card is disabled
+// Paths copied unchanged from the Figma section SVG; the viewBox points at the 24px icon frame.
+export function OrgChartIcon({ width = 24, height = 24, color = "#7F7F7F", ...props }) {
+    return (
+        <svg width={width} height={height} viewBox="569.328 21 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M583.828 26.25C583.828 27.6307 582.709 28.75 581.328 28.75C579.947 28.75 578.828 27.6307 578.828 26.25C578.828 24.8693 579.947 23.75 581.328 23.75C582.709 23.75 583.828 24.8693 583.828 26.25Z" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M581.328 28.75V37.5M574.328 37.5V33.5C574.328 33.1022 574.486 32.7206 574.767 32.4393C575.049 32.158 575.43 32 575.828 32H586.828C587.226 32 587.607 32.158 587.889 32.4393C588.17 32.7206 588.328 33.1022 588.328 33.5V37.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M576.578 39.75C576.578 40.9926 575.571 42 574.328 42C573.085 42 572.078 40.9926 572.078 39.75C572.078 38.5074 573.085 37.5 574.328 37.5C575.571 37.5 576.578 38.5074 576.578 39.75Z" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M583.578 39.75C583.578 40.9926 582.571 42 581.328 42C580.085 42 579.078 40.9926 579.078 39.75C579.078 38.5074 580.085 37.5 581.328 37.5C582.571 37.5 583.578 38.5074 583.578 39.75Z" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M590.578 39.75C590.578 40.9926 589.571 42 588.328 42C587.085 42 586.078 40.9926 586.078 39.75C586.078 38.5074 587.085 37.5 588.328 37.5C589.571 37.5 590.578 38.5074 590.578 39.75Z" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+        </svg>
+    );
+}
+
+// Search chips Edit link (tabler:edit, 20px)
+export function EditIcon({ width = 20, height = 20, color = "#264886", ...props }) {
+    return (
+        <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M7.4987 5.83203H4.9987C4.55667 5.83203 4.13275 6.00763 3.82019 6.32019C3.50763 6.63275 3.33203 7.05667 3.33203 7.4987V14.9987C3.33203 15.4407 3.50763 15.8646 3.82019 16.1772C4.13275 16.4898 4.55667 16.6654 4.9987 16.6654H12.4987C12.9407 16.6654 13.3646 16.4898 13.6772 16.1772C13.9898 15.8646 14.1654 15.4407 14.1654 14.9987V12.4987" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M7.5 12.4995H10L17.0833 5.4162C17.4149 5.08468 17.6011 4.63505 17.6011 4.1662C17.6011 3.69736 17.4149 3.24772 17.0833 2.9162C16.7518 2.58468 16.3022 2.39844 15.8333 2.39844C15.3645 2.39844 14.9149 2.58468 14.5833 2.9162L7.5 9.99954V12.4995Z" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M13.332 4.16602L15.832 6.66602" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+        </svg>
+    );
+}
         <svg width={width} height={height} viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
             <path d="M3 4.5L6 7.5L9 4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
         </svg>
