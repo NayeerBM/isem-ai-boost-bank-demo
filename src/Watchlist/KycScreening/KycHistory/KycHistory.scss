@@ -179,6 +179,18 @@
         display: block;
         margin: 0 auto;
     }
+
+    // UBO eye: a button only as big as the 18px icon, so the row keeps its size.
+    .kyc-history-view.ant-btn {
+        display: block;
+        width: 18px;
+        height: 18px;
+        margin: 0 auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        line-height: 0;
+    }
 }
 
 .kyc-status.ant-tag {

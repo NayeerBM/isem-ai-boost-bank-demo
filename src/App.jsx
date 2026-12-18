@@ -1,25 +1,37 @@
 import { useEffect, useState } from "react";
 import AppLayout from "./AppLayout/AppLayout";
 import KycScreening from "./Watchlist/KycScreening/KycScreening";
+import UboMatchSelection from "./Watchlist/KycScreening/UboMatchSelection/UboMatchSelection";
+import { KYC_SCREENING_PATH, UBO_MATCH_SELECTION_PATH } from "./routePaths";
+import { parseHash } from "./utils/hashRoute";
 import "./App.scss";
 
 // Pages built so far. Sidebar entries without a route are display only.
+// menuPath: the sidebar item that stays active, also on a sub page.
 const ROUTES = [
     {
-        path: "#/kyc-screening",
-        title: "KYC Screening",
-        section: "Watchlist Monitoring",
+        path: KYC_SCREENING_PATH,
+        menuPath: KYC_SCREENING_PATH,
+        crumbs: ["Watchlist Monitoring", "KYC Screening"],
         Page: KycScreening,
+    },
+    {
+        path: UBO_MATCH_SELECTION_PATH,
+        menuPath: KYC_SCREENING_PATH,
+        crumbs: ["Watchlist Monitoring", "KYC Screening", "Match Selection"],
+        Page: UboMatchSelection,
     },
 ];
 
 function findRoute(hash) {
-    return ROUTES.find((route) => route.path === hash) ?? ROUTES[0];
+    const { path } = parseHash(hash);
+    return ROUTES.find((route) => route.path === path) ?? ROUTES[0];
 }
 
 export default function App() {
     const [route, setRoute] = useState(() => findRoute(window.location.hash));
-    const { title, Page } = route;
+    const { crumbs, Page } = route;
+    const title = crumbs[crumbs.length - 1];
 
     useEffect(() => {
         const handleHashChange = () =>

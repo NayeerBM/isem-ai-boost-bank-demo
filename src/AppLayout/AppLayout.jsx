@@ -17,6 +17,7 @@ import {
     TxMonitoringIcon,
     UserMenuChevronIcon,
 } from "../assets/SVGIcon/SVGLogo";
+import { KYC_SCREENING_PATH } from "../routePaths";
 import "./AppLayout.scss";
 
 // Sidebar entries in Figma order. Only entries with a `path` are built.
@@ -31,7 +32,7 @@ const MENU = [
         expandable: true,
         children: [
             { label: "Case Workflow" },
-            { label: "KYC Screening", path: "#/kyc-screening" },
+            { label: "KYC Screening", path: KYC_SCREENING_PATH },
             { label: "Internal Upload" },
             { label: "Batch Screening" },
             { label: "Questnet Screening" },
@@ -165,15 +166,15 @@ function Header({ homePath }) {
 export default function AppLayout({ currentRoute, children }) {
     return (
         <div className="app-layout">
-            <Header homePath={currentRoute.path} />
+            <Header homePath={currentRoute.menuPath} />
 
             <div className="app-layout-body">
-                <Sidebar currentPath={currentRoute.path} />
+                <Sidebar currentPath={currentRoute.menuPath} />
                 <main className="app-layout-content">
                     <nav className="breadcrumb" aria-label="Breadcrumb">
-                        {`${currentRoute.section} > `}
+                        {currentRoute.crumbs.slice(0, -1).map((crumb) => `${crumb} > `).join("")}
                         <span className="breadcrumb-current" aria-current="page">
-                            {currentRoute.title}
+                            {currentRoute.crumbs[currentRoute.crumbs.length - 1]}
                         </span>
                     </nav>
                     {children}

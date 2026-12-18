@@ -10,6 +10,8 @@ import {
     ViewIcon,
 } from "../../../assets/SVGIcon/SVGLogo";
 import { HISTORY_ROWS, HISTORY_TABS, PAGE_SIZE_OPTIONS } from "../kycScreeningData";
+import { UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
+import { buildHash, parseHash } from "../../../utils/hashRoute";
 import "./KycHistory.scss";
 
 function SortableTitle({ label }) {
@@ -20,6 +22,22 @@ function SortableTitle({ label }) {
         </span>
     );
 }
+
+// Opens Match Selection with the row's search values.
+function openMatchSelection(row) {
+    window.location.hash = buildHash(UBO_MATCH_SELECTION_PATH, {
+        company: row.company,
+        registrationNo: row.registrationNo,
+    });
+}
+
+const ACTION_COLUMN = {
+    key: "action",
+    title: "Action",
+    width: 90,
+    align: "center",
+    className: "kyc-history-action",
+};
 
 const COLUMNS = [
     {
@@ -53,16 +71,28 @@ const COLUMNS = [
             <Tag className={`kyc-status kyc-status-${status.toLowerCase()}`}>{status}</Tag>
         ),
     },
-    {
-        key: "action",
-        title: "Action",
-        width: 90,
-        align: "center",
-        className: "kyc-history-action",
-        // No Figma target for "view" yet, so the icon has no action.
-        render: () => <ViewIcon />,
-    },
 ];
+
+const ACTION_RENDER = {
+    ubo: (_, row) => (
+        <Button
+            type="text"
+            className="kyc-history-view"
+            aria-label={`View ${row.parameter}`}
+            onClick={() => openMatchSelection(row)}
+        >
+            <ViewIcon />
+        </Button>
+    ),
+    // No Figma target for "view" on Name Screening yet, so the icon has no action.
+    name: () => <ViewIcon />,
+};
+
+// "type=name" in the hash opens the Name Screening list; UBO otherwise.
+function initialHistoryTab() {
+    const type = parseHash().params.get("type");
+    return HISTORY_TABS.some((item) => item.key === type) ? type : HISTORY_TABS[0].key;
+}
 
 function renderPageItem(page, type, element) {
     if (type === "prev") {
@@ -78,7 +108,7 @@ function renderPageItem(page, type, element) {
 }
 
 export default function KycHistory() {
-    const [tab, setTab] = useState(HISTORY_TABS[0].key);
+    const [tab, setTab] = useState(initialHistoryTab);
     const [query, setQuery] = useState("");
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
@@ -89,6 +119,11 @@ export default function KycHistory() {
             [row.parameter, row.screenedDate, row.screenedBy, row.status]
                 .some((value) => value.toLowerCase().includes(text)));
     }, [tab, query]);
+
+    const columns = useMemo(
+        () => [...COLUMNS, { ...ACTION_COLUMN, render: ACTION_RENDER[tab] }],
+        [tab],
+    );
 
     const changeTab = (key) => {
         setTab(key);
@@ -135,7 +170,7 @@ export default function KycHistory() {
 
             <Table
                 className="kyc-history-table"
-                columns={COLUMNS}
+                columns={columns}
                 dataSource={rows}
                 tableLayout="fixed"
                 showSorterTooltip={false}

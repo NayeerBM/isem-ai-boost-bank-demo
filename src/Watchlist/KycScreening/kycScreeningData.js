@@ -56,15 +56,18 @@ function pick(list, seed) {
 function buildRows(tab) {
     return Array.from({ length: TOTAL_ROWS }, (_, index) => {
         const seed = `${tab}-${index}`;
-        const number = String(seededNumber(`${seed}-no`, 0, 99999999)).padStart(8, "0");
+        const company = pick(COMPANIES, `${seed}-name`);
+        const registrationNo = String(seededNumber(`${seed}-no`, 0, 99999999)).padStart(8, "0");
         const parameter = tab === "ubo"
-            ? `${pick(COMPANIES, `${seed}-name`)}, ${number}`
+            ? `${company}, ${registrationNo}`
             : pick(PEOPLE, `${seed}-name`);
         const date = LAST_DATE.clone().subtract(index * 3 + seededNumber(`${seed}-day`, 0, 2), "days");
 
         return {
             key: seed,
             parameter,
+            // UBO search values, filled into Match Selection.
+            ...(tab === "ubo" && { company, registrationNo }),
             screenedDate: date.format("DD-MM-YYYY"),
             screenedAt: date.valueOf(),
             screenedBy: pick(USERS, `${seed}-user`),
@@ -79,6 +82,8 @@ export const HISTORY_ROWS = {
         {
             key: "ubo-0",
             parameter: "Maybank, 00000000",
+            company: "Maybank",
+            registrationNo: "00000000",
             screenedDate: "24-11-2025",
             screenedAt: LAST_DATE.valueOf(),
             screenedBy: "abdullah",
