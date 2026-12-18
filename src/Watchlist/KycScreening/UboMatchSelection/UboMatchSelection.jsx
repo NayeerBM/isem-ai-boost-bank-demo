@@ -10,7 +10,7 @@ import {
     SortIcon,
 } from "../../../assets/SVGIcon/SVGLogo";
 import { DOCUMENT_TYPES, findMatches } from "../kycScreeningData";
-import { KYC_SCREENING_PATH } from "../../../routePaths";
+import { KYC_SCREENING_PATH, UBO_SEARCH_RESULTS_PATH, UBO_VIEW_SAMPLE_PATH } from "../../../routePaths";
 import { buildHash, parseHash } from "../../../utils/hashRoute";
 import UboConfirmModal from "./UboConfirmModal";
 import "./UboMatchSelection.scss";
@@ -62,7 +62,7 @@ const COLUMNS = [
 ];
 
 function DocumentTypeCard({ type, selected, onSelect }) {
-    const { key, title, description, credit, disabled } = type;
+    const { key, slug, title, description, credit, disabled } = type;
     const Icon = DOCUMENT_ICONS[key];
 
     return (
@@ -92,8 +92,13 @@ function DocumentTypeCard({ type, selected, onSelect }) {
                         <span className="ubo-document-card-price-label">Total Deductible Credit</span>
                         <span className="ubo-document-card-price-value">{credit}</span>
                     </div>
-                    {/* No Figma target for "View Sample" yet, so it has no action. */}
-                    <Button type="link" className="ubo-document-card-sample" onClick={(event) => event.stopPropagation()}>
+                    {/* The sample page is not built yet; the link already opens its URL. */}
+                    <Button
+                        type="link"
+                        className="ubo-document-card-sample"
+                        href={buildHash(UBO_VIEW_SAMPLE_PATH, { document: slug })}
+                        onClick={(event) => event.stopPropagation()}
+                    >
                         View Sample
                     </Button>
                 </>
@@ -213,8 +218,19 @@ export default function UboMatchSelection() {
                         )}
             </div>
 
-            {/* Proceed in the modal has no action yet: the next screen is not built. */}
-            <UboConfirmModal open={confirmOpen} onChange={() => setConfirmOpen(false)} onProceed={() => {}} />
+            {/* Proceed opens Search Results, which is an empty page until it is built. */}
+            <UboConfirmModal
+                open={confirmOpen}
+                onChange={() => setConfirmOpen(false)}
+                onProceed={() => {
+                    window.location.hash = buildHash(UBO_SEARCH_RESULTS_PATH, {
+                        company: search.company,
+                        registrationNo: search.registrationNo,
+                        match: selectedMatch,
+                        document: DOCUMENT_TYPES.find((type) => type.key === documentType).slug,
+                    });
+                }}
+            />
         </div>
     );
 }

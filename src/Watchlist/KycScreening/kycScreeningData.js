@@ -149,21 +149,25 @@ export function findMatches(company, registrationNo) {
 }
 
 // Document types. Shareholder Analysis is greyed out in Figma (no credit).
+// slug: the document value in the Search Results and View Sample URLs.
 export const DOCUMENT_TYPES = [
     {
         key: "companyProfile",
+        slug: "company-profile",
         title: "Company Profile",
         description: "Retrieve company's registered details, registration information, and corporate information.",
         credit: 250,
     },
     {
         key: "businessProfile",
+        slug: "business-profile",
         title: "Business Profile",
         description: "Retrieve company's operational background, industry classification and financial summary.",
         credit: 300,
     },
     {
         key: "shareholderAnalysis",
+        slug: "shareholder-analysis",
         title: "Shareholder Analysis",
         description: "Retrieve shareholder information and ownership analysis.",
         disabled: true,

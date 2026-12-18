@@ -10,7 +10,7 @@ const TABS = [
     { key: "history", label: "History", Panel: KycHistory },
 ];
 
-// "#/kyc-screening?tab=history&type=ubo" opens History > UBO (used by Back).
+// "#/watchlist/kyc-screening?tab=history&type=ubo" opens History > UBO (used by Back).
 function initialTab() {
     const tab = parseHash().params.get("tab");
     return TABS.some((item) => item.key === tab) ? tab : TABS[0].key;

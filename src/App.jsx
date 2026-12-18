@@ -2,7 +2,13 @@ import { useEffect, useState } from "react";
 import AppLayout from "./AppLayout/AppLayout";
 import KycScreening from "./Watchlist/KycScreening/KycScreening";
 import UboMatchSelection from "./Watchlist/KycScreening/UboMatchSelection/UboMatchSelection";
-import { KYC_SCREENING_PATH, UBO_MATCH_SELECTION_PATH } from "./routePaths";
+import UboPending from "./Watchlist/KycScreening/UboPending/UboPending";
+import {
+    KYC_SCREENING_PATH,
+    UBO_MATCH_SELECTION_PATH,
+    UBO_SEARCH_RESULTS_PATH,
+    UBO_VIEW_SAMPLE_PATH,
+} from "./routePaths";
 import { parseHash } from "./utils/hashRoute";
 import "./App.scss";
 
@@ -20,6 +26,18 @@ const ROUTES = [
         menuPath: KYC_SCREENING_PATH,
         crumbs: ["Watchlist Monitoring", "KYC Screening", "Match Selection"],
         Page: UboMatchSelection,
+    },
+    {
+        path: UBO_SEARCH_RESULTS_PATH,
+        menuPath: KYC_SCREENING_PATH,
+        crumbs: ["Watchlist Monitoring", "KYC Screening", "Search Results"],
+        Page: UboPending,
+    },
+    {
+        path: UBO_VIEW_SAMPLE_PATH,
+        menuPath: KYC_SCREENING_PATH,
+        crumbs: ["Watchlist Monitoring", "KYC Screening", "View Sample"],
+        Page: UboPending,
     },
 ];
 
