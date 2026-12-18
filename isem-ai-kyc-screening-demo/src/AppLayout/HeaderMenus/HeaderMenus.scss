@@ -1,0 +1,170 @@
+// Header popovers (portal): Figma card, 1px #D9D9D9 border inside, radius 16,
+// the popover shadow, 20px from the border to the content.
+.header-popover {
+    padding: 0;
+
+    .ant-popover-arrow {
+        display: none;
+    }
+
+    .ant-popover-inner {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-popover);
+    }
+
+    .ant-popover-inner-content {
+        padding: 19px;
+    }
+}
+
+// Figma "more menu": 128x160, tiles at x 20/72 and y 20/88, label 4px below.
+.more-menu {
+    display: grid;
+    grid-template-columns: 36px 36px;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-1);
+    }
+
+    &-tile.ant-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+
+        // Centred by flex: antd forces padding-top on link buttons.
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: var(--radius-chip);
+        background: var(--color-surface-muted);
+        box-shadow: none;
+
+        &:focus {
+            border-color: transparent;
+            background: var(--color-surface-muted);
+        }
+
+        &:hover,
+        &:focus-visible,
+        &.more-menu-tile-active {
+            border-color: var(--color-link);
+            background: var(--color-surface-muted);
+        }
+    }
+
+    &-label {
+        color: var(--color-text);
+        font-size: var(--font-size-tiny);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.4px;
+        white-space: nowrap;
+    }
+}
+
+// Figma "user menu": 197x224. 8px text, 12px icons, lines at y 66 and 154.
+.user-menu {
+    width: 157px;
+    color: var(--color-text);
+    font-size: var(--font-size-tiny);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+
+    &-profile {
+        display: flex;
+        gap: 10px;
+    }
+
+    &-avatar {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--color-brand);
+        color: var(--color-on-dark);
+        font-weight: 700;
+    }
+
+    &-names {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding-top: 1px;
+    }
+
+    &-email {
+        color: var(--color-text-secondary);
+    }
+
+    &-details {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: var(--space-4) 0 0;
+        padding: 15px 0 var(--space-4);
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+        list-style: none;
+
+        li {
+            display: flex;
+            gap: 10px;
+        }
+
+        // Icons sit 1px below the text top; relative, so rows stay 12px tall.
+        .user-menu-icon {
+            position: relative;
+            top: 1px;
+        }
+    }
+
+    &-icon {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    // Figma starts these two rows 2px further right (x 22).
+    &-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px 0 0 2px;
+    }
+
+    &-login {
+        margin: 0;
+
+        strong {
+            font-weight: 700;
+        }
+    }
+
+    &-logout {
+        display: flex;
+        gap: var(--space-2);
+        width: fit-content;
+        color: var(--color-link);
+        font-weight: 600;
+
+        span {
+            text-decoration: underline;
+        }
+
+        &:hover {
+            color: var(--color-link);
+        }
+    }
+}
