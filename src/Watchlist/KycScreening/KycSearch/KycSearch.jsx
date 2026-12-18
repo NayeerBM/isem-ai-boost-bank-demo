@@ -1,8 +1,8 @@
 import { Fragment, useState } from "react";
 import { Button, DatePicker, Input, Popover, Select, Switch, Upload } from "antd";
-import { DeleteFilled } from "@ant-design/icons";
 import {
     CalendarIcon,
+    DeleteIcon,
     DropdownChevronIcon,
     InfoCircleIcon,
     PlusIcon,
@@ -176,14 +176,13 @@ function SearchImageUpload() {
                 {files.map((name, index) => (
                     <li key={`${name}-${index}`}>
                         <span>{name}</span>
-                        {/* antd icon until the Figma delete SVG (7.2x8) is pasted. */}
                         <Button
                             type="text"
                             className="kyc-upload-delete"
                             aria-label={`Remove ${name}`}
                             onClick={() => setFiles((list) => list.filter((_, i) => i !== index))}
                         >
-                            <DeleteFilled />
+                            <DeleteIcon />
                         </Button>
                     </li>
                 ))}
