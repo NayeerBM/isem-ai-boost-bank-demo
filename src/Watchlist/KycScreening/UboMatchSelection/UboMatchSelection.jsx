@@ -3,7 +3,6 @@ import { Button, Empty, Input, Table } from "antd";
 import {
     EditIcon,
     FileTextIcon,
-    FilterIcon,
     OfficeIcon,
     OrgChartIcon,
     SearchIcon,
@@ -11,7 +10,9 @@ import {
 } from "../../../assets/SVGIcon/SVGLogo";
 import { DOCUMENT_TYPES, findMatches } from "../kycScreeningData";
 import { KYC_SCREENING_PATH, UBO_SEARCH_RESULTS_PATH, UBO_VIEW_SAMPLE_PATH } from "../../../routePaths";
+import { applyFilter } from "../../../utils/applyFilter";
 import { buildHash, parseHash } from "../../../utils/hashRoute";
+import FilterPopover from "../FilterPopover/FilterPopover";
 import UboConfirmModal from "./UboConfirmModal";
 import "./UboMatchSelection.scss";
 
@@ -120,6 +121,12 @@ export default function UboMatchSelection() {
         [search],
     );
     const [query, setQuery] = useState("");
+    const [hidden, setHidden] = useState({});
+    const filterGroups = useMemo(() => [{
+        key: "source",
+        label: "Info Source",
+        options: [...new Set(matches.map((row) => row.source))].sort(),
+    }], [matches]);
     const [selectedMatch, setSelectedMatch] = useState(matches[0]?.key);
     const [documentType, setDocumentType] = useState(DOCUMENT_TYPES[0].key);
     const [confirmOpen, setConfirmOpen] = useState(false);
@@ -127,10 +134,10 @@ export default function UboMatchSelection() {
 
     const rows = useMemo(() => {
         const text = query.trim().toLowerCase();
-        return matches.filter((row) =>
+        return applyFilter(matches, hidden).filter((row) =>
             [row.source, row.name, row.registrationNo]
                 .some((value) => value.toLowerCase().includes(text)));
-    }, [matches, query]);
+    }, [matches, query, hidden]);
 
     return (
         <div className="ubo-match">
@@ -158,10 +165,12 @@ export default function UboMatchSelection() {
                         value={query}
                         onChange={(event) => setQuery(event.target.value)}
                     />
-                    {/* No Figma target for the filter yet, so it has no action. */}
-                    <Button type="text" className="kyc-history-filter" aria-label="Filter match records">
-                        <FilterIcon />
-                    </Button>
+                    <FilterPopover
+                        label="Filter match records"
+                        groups={filterGroups}
+                        hidden={hidden}
+                        onChange={setHidden}
+                    />
                 </div>
             </div>
 

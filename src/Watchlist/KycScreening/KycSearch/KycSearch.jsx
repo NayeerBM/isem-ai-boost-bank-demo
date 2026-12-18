@@ -26,15 +26,17 @@ import {
     SANCTION_COUNTRY_OPTIONS,
     SPECIAL_INTEREST_OPTIONS,
 } from "../kycScreeningData";
+import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
+import { buildHash } from "../../../utils/hashRoute";
 import samplePassport from "../../../assets/images/sample-passport.png";
 import "./KycSearch.scss";
 
 // Label above a 46px control; children replace the default text input.
-function Field({ id, label, children }) {
+function Field({ id, label, children, ...inputProps }) {
     return (
         <div className="kyc-field">
             <label className="text-label" htmlFor={id}>{label}</label>
-            {children || <Input id={id} className="kyc-input" />}
+            {children || <Input id={id} className="kyc-input" {...inputProps} />}
         </div>
     );
 }
@@ -343,6 +345,22 @@ export default function KycSearch() {
         countryRisk: true,
         adverseMedia: true,
     });
+    const [search, setSearch] = useState({ company: "", registrationNo: "", name: "" });
+    const setValue = (key) => (event) => setSearch((values) => ({ ...values, [key]: event.target.value }));
+
+    // Like devtest, Search stays off until a switched-on card has a name to search.
+    const uboReady = uboEnabled && search.company.trim() !== "";
+    const nameReady = nameEnabled && search.name.trim() !== "";
+    const runSearch = () => {
+        // UBO opens Match Selection; Name opens devtest's KYC search results
+        // URL, an empty page until it is built.
+        window.location.hash = uboReady
+            ? buildHash(UBO_MATCH_SELECTION_PATH, {
+                    company: search.company.trim(),
+                    registrationNo: search.registrationNo.trim(),
+                })
+            : buildHash(KYC_SEARCH_RESULTS_PATH, { name: search.name.trim() });
+    };
 
     return (
         <div className="kyc-search">
@@ -357,8 +375,20 @@ export default function KycSearch() {
                     <div className="kyc-card-body kyc-ubo-body">
                         <h3 className="text-title">Search Name</h3>
                         <div className="kyc-fields">
-                            <Field id="kyc-company-name" label="Company Name" />
-                            <Field id="kyc-registration-no" label="Registration No." />
+                            <Field
+                                id="kyc-company-name"
+                                label="Company Name"
+                                value={search.company}
+                                onChange={setValue("company")}
+                                onPressEnter={() => uboReady && runSearch()}
+                            />
+                            <Field
+                                id="kyc-registration-no"
+                                label="Registration No."
+                                value={search.registrationNo}
+                                onChange={setValue("registrationNo")}
+                                onPressEnter={() => uboReady && runSearch()}
+                            />
                         </div>
                     </div>
                 )}
@@ -388,7 +418,13 @@ export default function KycSearch() {
                     <div className="kyc-card-body kyc-name-body">
                         <h3 className="text-title kyc-name-title">Search Name</h3>
                         <div className="kyc-fields">
-                            <Field id="kyc-name" label="Name" />
+                            <Field
+                                id="kyc-name"
+                                label="Name"
+                                value={search.name}
+                                onChange={setValue("name")}
+                                onPressEnter={() => (uboReady || nameReady) && runSearch()}
+                            />
                             <SwitchRow
                                 id="kyc-multiple-name"
                                 label="Multiple Name"
@@ -433,7 +469,12 @@ export default function KycSearch() {
             </section>
 
             <div className="kyc-search-actions">
-                <Button type="primary" className="kyc-primary-button">
+                <Button
+                    type="primary"
+                    className="kyc-primary-button"
+                    disabled={!uboReady && !nameReady}
+                    onClick={runSearch}
+                >
                     Search
                 </Button>
             </div>

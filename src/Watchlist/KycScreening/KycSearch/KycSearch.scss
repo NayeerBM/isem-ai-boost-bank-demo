@@ -543,3 +543,14 @@
         padding: 16px 19px 19px;
     }
 }
+
+// Off until there is something to search (devtest); Figma's "primary off" navy.
+.kyc-primary-button.ant-btn[disabled] {
+    &,
+    &:hover,
+    &:focus {
+        border: 0;
+        background: var(--color-primary-off);
+        color: var(--color-on-dark);
+    }
+}

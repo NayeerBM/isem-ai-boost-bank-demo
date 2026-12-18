@@ -3,14 +3,15 @@ import { Button, Input, Pagination, Select, Table, Tag } from "antd";
 import {
     ChevronLeftIcon,
     ChevronRightIcon,
-    FilterIcon,
     SearchIcon,
     SelectChevronIcon,
     SortIcon,
     ViewIcon,
 } from "../../../assets/SVGIcon/SVGLogo";
 import { HISTORY_ROWS, HISTORY_TABS, PAGE_SIZE_OPTIONS } from "../kycScreeningData";
-import { UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
+import FilterPopover from "../FilterPopover/FilterPopover";
+import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
+import { applyFilter } from "../../../utils/applyFilter";
 import { buildHash, parseHash } from "../../../utils/hashRoute";
 import "./KycHistory.scss";
 
@@ -84,8 +85,17 @@ const ACTION_RENDER = {
             <ViewIcon />
         </Button>
     ),
-    // No Figma target for "view" on Name Screening yet, so the icon has no action.
-    name: () => <ViewIcon />,
+    // Opens the Name search results URL (empty page until it is built).
+    name: (_, row) => (
+        <Button
+            type="text"
+            className="kyc-history-view"
+            aria-label={`View ${row.parameter}`}
+            href={buildHash(KYC_SEARCH_RESULTS_PATH, { name: row.parameter })}
+        >
+            <ViewIcon />
+        </Button>
+    ),
 };
 
 // "type=name" in the hash opens the Name Screening list; UBO otherwise.
@@ -112,13 +122,21 @@ export default function KycHistory() {
     const [query, setQuery] = useState("");
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
+    const [hidden, setHidden] = useState({});
+    const filterGroups = useMemo(() => [
+        { key: "status", label: "Document Status" },
+        { key: "screenedBy", label: "Screened by" },
+    ].map((group) => ({
+        ...group,
+        options: [...new Set(HISTORY_ROWS[tab].map((row) => row[group.key]))].sort(),
+    })), [tab]);
 
     const rows = useMemo(() => {
         const text = query.trim().toLowerCase();
-        return HISTORY_ROWS[tab].filter((row) =>
+        return applyFilter(HISTORY_ROWS[tab], hidden).filter((row) =>
             [row.parameter, row.screenedDate, row.screenedBy, row.status]
                 .some((value) => value.toLowerCase().includes(text)));
-    }, [tab, query]);
+    }, [tab, query, hidden]);
 
     const columns = useMemo(
         () => [...COLUMNS, { ...ACTION_COLUMN, render: ACTION_RENDER[tab] }],
@@ -127,6 +145,7 @@ export default function KycHistory() {
 
     const changeTab = (key) => {
         setTab(key);
+        setHidden({});
         setPage(1);
     };
 
@@ -162,10 +181,16 @@ export default function KycHistory() {
                         setPage(1);
                     }}
                 />
-                {/* No Figma target for the filter yet, so it has no action. */}
-                <Button type="text" className="kyc-history-filter" aria-label="Filter history">
-                    <FilterIcon />
-                </Button>
+
+                <FilterPopover
+                    label="Filter history"
+                    groups={filterGroups}
+                    hidden={hidden}
+                    onChange={(value) => {
+                        setHidden(value);
+                        setPage(1);
+                    }}
+                />
             </div>
 
             <Table
