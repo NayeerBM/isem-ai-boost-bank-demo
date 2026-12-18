@@ -61,3 +61,7 @@ src/
 - Red Flag Inflow vs Case Investigation Completion: Duration (default Weekly) with Year and Month; the points follow the chosen periods.
 - AML Investigation Backlogs and Top 10 Rules Generating Red Flags: Duration picks one period (shown in the badge next to the subtitle); the rules chart keeps the 10 rules with the most red flags.
 - Export (CSV download) is commented out for now; uncomment it in the page file to enable it again.
+
+## KYC Screening demo
+
+The KYC Screening pages live in [`isem-ai-kyc-screening-demo/`](isem-ai-kyc-screening-demo): a separate React app with its own `package.json` (run `npm ci` and `npm run dev` inside that folder).
