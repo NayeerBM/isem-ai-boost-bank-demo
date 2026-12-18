@@ -1,8 +1,3 @@
-// Icons copied from Figma (KYC Screening frames, Copy as SVG).
-// One component per icon, named after what it shows. Paths are unchanged,
-// only moved to the icon frame origin. Default size and colour are Figma's;
-// callers may override width/height/color. Decorative (aria-hidden).
-
 // Sidebar Dashboard (vuesax/outline/home-2)
 // Not used yet: sidebar item shown like Figma, page not built.
 export function HomeIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {

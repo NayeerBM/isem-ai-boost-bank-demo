@@ -90,8 +90,6 @@ body,
 .ant-pagination,
 .ant-tag {
     font-family: var(--font-family);
-
-    // antd turns on tabular digits ("tnum"); Figma uses Manrope's own widths.
     font-variant: normal;
     font-feature-settings: normal;
 }
@@ -105,8 +103,6 @@ body,
     }
 }
 
-// Figma draws strokes inside the frame, so bordered boxes use
-// 1px less padding (e.g. 19px instead of 20px) to match it.
 .card {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
