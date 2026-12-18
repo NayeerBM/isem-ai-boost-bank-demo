@@ -11,6 +11,12 @@
         flex: 1;
         min-width: 0;
         padding: var(--space-5);
+
+        // Figma "Navbar_Expand": the breadcrumb starts at x 80, 4px right of the
+        // 76px sidebar.
+        &-wide {
+            padding-left: var(--space-1);
+        }
     }
 }
 
@@ -128,12 +134,130 @@
 .sidebar {
     position: sticky;
     top: var(--header-height);
+    display: flex;
+    flex-direction: column;
     flex-shrink: 0;
     width: var(--sidebar-width);
     height: calc(100vh - var(--header-height));
     overflow-y: auto;
     padding: 10px var(--space-5);
     background: var(--color-surface-muted);
+
+    // Figma "navbar_collapsed": 76px, 20px icons at x 28 and 40px apart,
+    // the first one 20px below the header.
+    &-collapsed {
+        width: 76px;
+        padding: 12px var(--space-5) 10px;
+
+        .sidebar-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1);
+        }
+    }
+}
+
+.sidebar-icon-item.ant-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    box-shadow: none;
+
+    &:focus {
+        background: transparent;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &.ant-popover-open {
+        background: var(--color-surface-hover);
+    }
+}
+
+// Collapse (pill 99x36) and Expand (circle 36x36), 20px above the bottom.
+// Figma: they only appear while the pointer is on the sidebar.
+.sidebar-toggle.ant-btn {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-3);
+    width: 99px;
+    height: 36px;
+    margin-top: auto;
+    margin-bottom: 10px;
+    padding: var(--space-2);
+    border: 0;
+    border-radius: 18px;
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    box-shadow: none;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+
+    &:hover,
+    &:focus {
+        background: var(--color-surface-muted);
+        color: var(--color-text-muted);
+    }
+
+    .sidebar:hover &,
+    &:focus-visible {
+        opacity: 1;
+    }
+
+    .sidebar-collapsed & {
+        width: 36px;
+        border-radius: 50px;
+    }
+}
+
+// Expand uses the same icon flipped, as Figma does.
+.sidebar-collapsed .sidebar-toggle-icon {
+    transform: scaleX(-1);
+}
+
+.sidebar-flyout {
+    padding-left: var(--space-2);
+
+    .ant-popover-arrow {
+        display: none;
+    }
+
+    .ant-popover-inner {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-popover);
+    }
+
+    .ant-popover-inner-content {
+        padding: 9px;
+    }
+
+    &-title {
+        display: block;
+        padding: 10px;
+        color: var(--color-text-muted);
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+    }
+
+    &-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
 }
 
 .sidebar-list {
