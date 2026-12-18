@@ -306,7 +306,6 @@ export function SubtractIcon({ width = 14, height = 14, color = "#161419", ...pr
 }
 
 // Section dropdown chevron-down (20px, stroke 1.5)
-// Same tabler chevron as SelectChevronIcon, sized from the Figma CSS layer box (25% / 37.5% insets).
 export function DropdownChevronIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
