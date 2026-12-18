@@ -397,4 +397,13 @@ a.sidebar-subitem {
     &-current {
         color: var(--color-text);
     }
+
+    // Earlier pages link back, as in devtest.
+    &-link {
+        color: inherit;
+
+        &:hover {
+            color: var(--color-text);
+        }
+    }
 }

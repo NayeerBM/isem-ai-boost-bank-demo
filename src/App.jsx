@@ -20,13 +20,19 @@ import {
 import { parseHash } from "./utils/hashRoute";
 import "./App.scss";
 
+// Breadcrumb links back (devtest): every crumb but the last is {label, path}.
+// The module crumb opens the first page of its sidebar group.
+const WATCHLIST_GROUP = MENU.find((group) => group.crumb === "Watchlist Monitoring");
+const WATCHLIST_CRUMB = { label: WATCHLIST_GROUP.crumb, path: WATCHLIST_GROUP.children[0].path };
+const KYC_CRUMB = { label: "KYC Screening", path: KYC_SCREENING_PATH };
+
 // Sidebar pages that are not built yet: their devtest URL opens an empty page.
 const PENDING_MENU_ROUTES = MENU.flatMap((group) => group.children
     .filter((child) => child.path !== KYC_SCREENING_PATH)
     .map((child) => ({
         path: child.path,
         menuPath: child.path,
-        crumbs: [group.crumb, child.label],
+        crumbs: [{ label: group.crumb, path: group.children[0].path }, child.label],
         Page: PendingPage,
     })));
 
@@ -35,31 +41,31 @@ const ROUTES = [
     {
         path: KYC_SCREENING_PATH,
         menuPath: KYC_SCREENING_PATH,
-        crumbs: ["Watchlist Monitoring", "KYC Screening"],
+        crumbs: [WATCHLIST_CRUMB, "KYC Screening"],
         Page: KycScreening,
     },
     {
         path: UBO_MATCH_SELECTION_PATH,
         menuPath: KYC_SCREENING_PATH,
-        crumbs: ["Watchlist Monitoring", "KYC Screening", "Match Selection"],
+        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, "Match Selection"],
         Page: UboMatchSelection,
     },
     {
         path: KYC_SEARCH_RESULTS_PATH,
         menuPath: KYC_SCREENING_PATH,
-        crumbs: ["Watchlist Monitoring", "KYC Screening", "Search Results"],
+        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, "Search Results"],
         Page: PendingPage,
     },
     {
         path: UBO_SEARCH_RESULTS_PATH,
         menuPath: KYC_SCREENING_PATH,
-        crumbs: ["Watchlist Monitoring", "KYC Screening", "Search Results"],
+        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, "Search Results"],
         Page: PendingPage,
     },
     {
         path: UBO_VIEW_SAMPLE_PATH,
         menuPath: KYC_SCREENING_PATH,
-        crumbs: ["Watchlist Monitoring", "KYC Screening", "View Sample"],
+        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, "View Sample"],
         Page: PendingPage,
     },
     ...PENDING_MENU_ROUTES,

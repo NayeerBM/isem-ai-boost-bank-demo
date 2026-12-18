@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Button, Popover } from "antd";
 import logo from "../assets/images/logo.png";
 import {
@@ -204,7 +204,12 @@ export default function AppLayout({ currentRoute, children }) {
                 />
                 <main className={`app-layout-content${collapsed ? " app-layout-content-wide" : ""}`}>
                     <nav className="breadcrumb" aria-label="Breadcrumb">
-                        {currentRoute.crumbs.slice(0, -1).map((crumb) => `${crumb} > `).join("")}
+                        {currentRoute.crumbs.slice(0, -1).map(({ label, path }) => (
+                            <Fragment key={path}>
+                                <a className="breadcrumb-link" href={path}>{label}</a>
+                                {" > "}
+                            </Fragment>
+                        ))}
                         <span className="breadcrumb-current" aria-current="page">
                             {currentRoute.crumbs[currentRoute.crumbs.length - 1]}
                         </span>
