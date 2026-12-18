@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import { Button, DatePicker, Input, Popover, Select, Switch, Upload } from "antd";
+import { Button, DatePicker, Image, Input, Popover, Select, Switch, Upload } from "antd";
 import {
     CalendarIcon,
     CancelIcon,
@@ -26,6 +26,7 @@ import {
     SANCTION_COUNTRY_OPTIONS,
     SPECIAL_INTEREST_OPTIONS,
 } from "../kycScreeningData";
+import samplePassport from "../../../assets/images/sample-passport.png";
 import "./KycSearch.scss";
 
 // Label above a 46px control; children replace the default text input.
@@ -116,6 +117,7 @@ function MultipleNameFields() {
 // Field lists and options follow devtest; sizes follow the Figma Expanded frame.
 // One ID set; suffix keeps the field ids unique when Multiple ID shows two sets.
 function IdFields({ suffix = "" }) {
+    const [sampleOpen, setSampleOpen] = useState(false);
     return (
         <>
             <SelectField id={`kyc-id-type${suffix}`} label="ID Type" options={ID_TYPE_OPTIONS} defaultValue="New ID no." />
@@ -124,10 +126,26 @@ function IdFields({ suffix = "" }) {
                 label={(
                     <span className="kyc-label-info">
                         ID Reference
-                        {/* Devtest shows no tooltip text for this icon yet. */}
-                        <InfoCircleIcon />
+                        {/* Like devtest, the icon opens a sample passport that shows where each number is. */}
+                        <Button
+                            type="text"
+                            className="kyc-info-button"
+                            aria-label="Show sample passport"
+                            onClick={(event) => {
+                                event.preventDefault();
+                                setSampleOpen(true);
+                            }}
+                        >
+                            <InfoCircleIcon />
+                        </Button>
                     </span>
                 )}
+            />
+            <Image
+                className="kyc-sample-passport"
+                src={samplePassport}
+                alt="Sample passport"
+                preview={{ visible: sampleOpen, src: samplePassport, onVisibleChange: setSampleOpen }}
             />
             <Field id={`kyc-security-no${suffix}`} label="Security No." />
             <DateField id={`kyc-expiry-date${suffix}`} label="Expiry Date" placeholder="Please select" format="DD/MM/YYYY" />
@@ -249,11 +267,19 @@ function SearchImageUpload() {
 }
 
 function ScreeningPurposeFields() {
+    const [purpose, setPurpose] = useState("Other");
     return (
         <div className="kyc-fields">
-            <SelectField id="kyc-purpose" label="Purpose" options={PURPOSE_OPTIONS} defaultValue="Other" showSearch={false} />
-            {/* Figma shows a second box under Purpose with no label text; devtest has no such field. */}
-            <Field id="kyc-purpose-detail" label="" />
+            <SelectField
+                id="kyc-purpose"
+                label="Purpose"
+                options={PURPOSE_OPTIONS}
+                value={purpose}
+                onChange={setPurpose}
+                showSearch={false}
+            />
+            {/* As in devtest, "Specify Others" only shows while Purpose is Other. */}
+            {purpose === "Other" && <Field id="kyc-purpose-other" label="Specify Others" />}
         </div>
     );
 }

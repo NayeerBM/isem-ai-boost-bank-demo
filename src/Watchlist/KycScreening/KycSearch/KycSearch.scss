@@ -156,6 +156,29 @@
     gap: 4px;
 }
 
+// 15px icon button; the label keeps its 18px height.
+.kyc-info-button.ant-btn {
+    width: 15px;
+    height: 15px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    svg {
+        display: block;
+    }
+
+    &:hover,
+    &:focus {
+        background: transparent;
+    }
+}
+
+// Only the preview of the sample passport is shown, never its thumbnail.
+.ant-image:has(> .kyc-sample-passport) {
+    display: none;
+}
+
 // Category Filter switch sits 21px below the last field (16px elsewhere).
 .kyc-switch-row-loose {
     margin-top: 5px;
