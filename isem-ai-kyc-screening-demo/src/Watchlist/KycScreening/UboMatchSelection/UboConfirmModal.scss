@@ -1,0 +1,58 @@
+// Confirmation modal (portal), 500x300 with a 1px #D9D9D9 inside stroke.
+// Figma: title top 16, divider top 52, text top 107 (368 wide), buttons top 200.
+.ubo-confirm-modal {
+    .ant-modal {
+        padding-bottom: 0;
+    }
+
+    .ant-modal-content {
+        box-sizing: border-box;
+        height: 300px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-popover);
+    }
+
+    // Title 16px from the top (15 + 1px stroke), divider line at 52.
+    .ant-modal-header {
+        padding: 15px 19px 16px;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: var(--radius-card) var(--radius-card) 0 0;
+    }
+
+    .ant-modal-title {
+        color: var(--color-text);
+        font-size: var(--font-size-title);
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+    }
+
+    // Body starts at 53, so 54px puts the text at 107.
+    .ant-modal-body {
+        padding: 54px 0 0;
+    }
+}
+
+.ubo-confirm-modal-text {
+    width: 368px;
+    margin: 0 auto;
+    color: var(--color-text);
+    font-size: var(--font-size-title);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    text-align: center;
+
+    strong {
+        font-weight: 700;
+    }
+}
+
+// Text ends at 170, buttons start at 200.
+.ubo-confirm-modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}

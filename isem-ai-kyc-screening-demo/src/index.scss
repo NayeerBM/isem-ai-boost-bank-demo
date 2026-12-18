@@ -1,0 +1,135 @@
+// Manrope from Google Fonts (latin-ext + latin), with one change: Chrome rounds
+// Manrope's descent (0.3em) up to 4px at 12px, which puts 12px/18px text 1px
+// higher than Figma. A 28% descent rounds to 3px at 12px and keeps 14px as is.
+@font-face {
+    font-family: Manrope;
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    descent-override: 28%;
+    src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggmxSuXd.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: Manrope;
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+    descent-override: 28%;
+    src: url("https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+// Design tokens from the Figma KYC Screening frames (iSEM.ai V2.0).
+:root {
+    --font-family:
+        "Manrope",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    --font-size-tiny: 8px;
+    --font-size-body: 12px;
+    --font-size-title: 14px;
+    --color-text: #161419;
+    --color-text-secondary: #7F7F7F;
+    --color-text-placeholder: #BFBFBF;
+    --color-text-muted: #979797;
+    --color-border: #D9D9D9;
+    --color-surface: #FFF;
+    --color-surface-muted: #FAFAFA;
+    --color-surface-hover: #F0F0F0;
+    --color-primary: #09285F;
+    --color-primary-off: rgb(9 40 95 / 30%);
+    --color-link: #264886;
+    --color-brand: #AA263C;
+    --color-brand-navy: #00205C;
+    --color-danger: #E53935;
+    --color-success: #1A7D71;
+    --color-on-dark: #FFF;
+    --sidebar-width: 242px;
+    --header-height: 70px;
+    --radius-card: 16px;
+    --radius-control: 12px;
+    --radius-chip: 8px;
+    --radius-pill: 32px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --shadow-popover: -25px 25px 50px 0 rgb(93 106 131 / 4%);
+    --transition-fast: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+}
+
+body,
+.ant-input,
+.ant-select,
+.ant-select-dropdown,
+.ant-btn,
+.ant-dropdown,
+.ant-table,
+.ant-popover,
+.ant-tooltip,
+.ant-pagination,
+.ant-tag {
+    font-family: var(--font-family);
+    font-variant: normal;
+    font-feature-settings: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+.card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+}
+
+.text-title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-title);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+}
+
+.text-body {
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+}
+
+.text-label {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+}

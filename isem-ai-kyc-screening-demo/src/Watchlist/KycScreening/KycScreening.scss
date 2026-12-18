@@ -1,0 +1,23 @@
+.kyc-screening {
+    margin-top: var(--space-4);
+
+    &-tab.ant-btn {
+        font-size: var(--font-size-title);
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 0.2px;
+    }
+
+    // Figma rounds these hug widths up to whole pixels.
+    &-tab-search.ant-btn {
+        min-width: 81px;
+    }
+
+    &-tab-history.ant-btn {
+        min-width: 82px;
+    }
+
+    &-panel {
+        margin-top: var(--space-4);
+    }
+}
