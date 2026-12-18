@@ -546,3 +546,32 @@ export function LogOutIcon(props) {
         </svg>
     );
 }
+
+// chatbot header: Figma SVG, unchanged (viewBox crops the exported frame)
+export function ChatbotIcon(props) {
+    return (
+        <svg width="20" height="20" viewBox="1146 56.5 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M1164.96 66.5003C1164.96 71.4479 1160.95 75.4587 1156 75.4587C1151.05 75.4587 1147.04 71.4479 1147.04 66.5003C1147.04 61.5528 1151.05 57.542 1156 57.542C1160.95 57.542 1164.96 61.5528 1164.96 66.5003Z" strokeLinecap="round" strokeLinejoin="round" stroke="#8EABE0" />
+            <path d="M1162.53 66.5002C1162.53 70.1036 1159.6 73.0248 1156 73.0248C1152.4 73.0248 1149.48 70.1036 1149.48 66.5002C1149.48 62.8967 1152.4 59.9756 1156 59.9756C1159.6 59.9756 1162.53 62.8967 1162.53 66.5002Z" strokeLinecap="round" strokeLinejoin="round" stroke="#BFCFEB" />
+            <path d="M1160.11 66.4998C1160.11 68.7676 1158.27 70.6061 1156 70.6061C1153.73 70.6061 1151.89 68.7676 1151.89 66.4998C1151.89 64.232 1153.73 62.3936 1156 62.3936C1158.27 62.3936 1160.11 64.232 1160.11 66.4998Z" strokeLinecap="round" strokeLinejoin="round" stroke="#D5E4FF" />
+        </svg>
+    );
+}
+
+// chatbot header: refresh: Figma SVG, unchanged (viewBox crops the exported frame)
+export function ChatRefreshIcon(props) {
+    return (
+        <svg width="14" height="14" viewBox="1563 59 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M1573.3 62.7041C1572.81 62.2108 1572.21 61.8335 1571.56 61.6003C1570.91 61.3671 1570.21 61.2838 1569.52 61.3566C1567.38 61.5724 1565.61 63.3108 1565.38 65.4516C1565.05 68.2808 1567.24 70.6666 1570 70.6666C1570.88 70.6666 1571.74 70.4167 1572.49 69.9458C1573.23 69.4749 1573.83 68.8025 1574.21 68.0066C1574.39 67.6158 1574.11 67.1666 1573.68 67.1666C1573.47 67.1666 1573.26 67.2833 1573.17 67.4758C1572.83 68.2044 1572.25 68.7941 1571.53 69.1457C1570.81 69.4974 1569.98 69.5895 1569.2 69.4066C1567.91 69.1208 1566.86 68.0649 1566.59 66.7699C1566.47 66.2579 1566.47 65.7265 1566.59 65.2151C1566.71 64.7037 1566.94 64.2253 1567.27 63.8153C1567.6 63.4053 1568.01 63.0742 1568.49 62.8466C1568.96 62.6189 1569.48 62.5004 1570 62.4999C1570.97 62.4999 1571.83 62.9024 1572.46 63.5383L1571.58 64.4191C1571.21 64.7866 1571.47 65.4166 1571.99 65.4166H1574.08C1574.41 65.4166 1574.67 65.1541 1574.67 64.8333V62.7391C1574.67 62.2199 1574.04 61.9574 1573.67 62.3249L1573.3 62.7041Z" fill="#09285F" />
+        </svg>
+    );
+}
+
+// chatbot header: minimise: Figma SVG, unchanged (viewBox crops the exported frame)
+export function ChatMinusIcon(props) {
+    return (
+        <svg width="14" height="14" viewBox="1593 59 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M1595.92 66H1604.08" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke="#09285F" />
+        </svg>
+    );
+}

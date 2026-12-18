@@ -8,6 +8,7 @@ import {
     SidebarCollapseIcon,
 } from "../assets/SVGIcon/SVGLogo";
 import { KYC_SCREENING_PATH } from "../routePaths";
+import Chatbot from "./Chatbot/Chatbot";
 import MoreMenu from "./HeaderMenus/MoreMenu";
 import UserMenu from "./HeaderMenus/UserMenu";
 import { findGroup, MENU } from "./menuData";
@@ -151,7 +152,7 @@ function Sidebar({ currentPath, collapsed, onCollapsedChange }) {
     );
 }
 
-function Header({ homePath, currentPath }) {
+function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
     return (
         <header className="app-header">
             <a className="app-header-logo" href={homePath} aria-label="iSEM.ai home">
@@ -163,7 +164,13 @@ function Header({ homePath, currentPath }) {
                     <BellIcon />
                     <span className="header-dot" />
                 </Button>
-                <Button type="text" className="header-icon" aria-label="AI chat">
+                <Button
+                    type="text"
+                    className="header-icon"
+                    aria-label="AI chat"
+                    aria-expanded={chatOpen}
+                    onClick={onChatToggle}
+                >
                     <MessageIcon />
                     <span className="header-ai">AI</span>
                     <span className="header-dot header-dot-chat" />
@@ -177,10 +184,17 @@ function Header({ homePath, currentPath }) {
 
 export default function AppLayout({ currentRoute, children }) {
     const [collapsed, setCollapsed] = useState(false);
+    const [chatOpen, setChatOpen] = useState(false);
 
     return (
         <div className="app-layout">
-            <Header homePath={KYC_SCREENING_PATH} currentPath={currentRoute.path} />
+            <Header
+                homePath={KYC_SCREENING_PATH}
+                currentPath={currentRoute.path}
+                chatOpen={chatOpen}
+                onChatToggle={() => setChatOpen((open) => !open)}
+            />
+            {chatOpen && <Chatbot onClose={() => setChatOpen(false)} />}
 
             <div className="app-layout-body">
                 <Sidebar
