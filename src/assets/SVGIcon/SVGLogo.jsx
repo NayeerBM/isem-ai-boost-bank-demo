@@ -329,13 +329,14 @@ export function CalendarIcon({ width = 20, height = 20, color = "#7F7F7F", ...pr
     );
 }
 
-// ID Reference info (tabler alert-circle turned upside down, 15px, stroke 1)
-// Drawn from the Figma CSS layer boxes; swap for the Copy-as-SVG paste if it differs.
+// ID Reference info (alert-circle turned upside down, 15px)
 export function InfoCircleIcon({ width = 15, height = 15, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
-            <path d="M1.875 7.5C1.875 4.393 4.393 1.875 7.5 1.875C10.607 1.875 13.125 4.393 13.125 7.5C13.125 10.607 10.607 13.125 7.5 13.125C4.393 13.125 1.875 10.607 1.875 7.5Z" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
-            <path d="M7.5 7.5V10M7.5 5H7.506" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M1.875 7.5C1.875 4.3934 4.3934 1.875 7.5 1.875C10.6066 1.875 13.125 4.3934 13.125 7.5C13.125 10.6066 10.6066 13.125 7.5 13.125C4.3934 13.125 1.875 10.6066 1.875 7.5Z" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M7.5 10L7.5 7.5" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
+            <path d="M7.5 5L7.49375 5Z" fill={color} />
+            <path d="M7.5 5L7.49375 5" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
         </svg>
     );
 }
