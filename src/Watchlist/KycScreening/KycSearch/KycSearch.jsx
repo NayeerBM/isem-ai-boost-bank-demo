@@ -120,7 +120,7 @@ function IdFields({ suffix = "" }) {
     const [sampleOpen, setSampleOpen] = useState(false);
     return (
         <>
-            <SelectField id={`kyc-id-type${suffix}`} label="ID Type" options={ID_TYPE_OPTIONS} defaultValue="New ID no." />
+            <SelectField id={`kyc-id-type${suffix}`} label="ID Type" options={ID_TYPE_OPTIONS} defaultValue="Identity Number" />
             <Field
                 id={`kyc-id-reference${suffix}`}
                 label={(
@@ -267,7 +267,7 @@ function SearchImageUpload() {
 }
 
 function ScreeningPurposeFields() {
-    const [purpose, setPurpose] = useState("Other");
+    const [purpose, setPurpose] = useState("Others");
     return (
         <div className="kyc-fields">
             <SelectField
@@ -278,8 +278,8 @@ function ScreeningPurposeFields() {
                 onChange={setPurpose}
                 showSearch={false}
             />
-            {/* As in devtest, "Specify Others" only shows while Purpose is Other. */}
-            {purpose === "Other" && <Field id="kyc-purpose-other" label="Specify Others" />}
+            {/* As in devtest, "Specify Others" only shows while Purpose is Others. */}
+            {purpose === "Others" && <Field id="kyc-purpose-other" label="Specify Others" />}
         </div>
     );
 }

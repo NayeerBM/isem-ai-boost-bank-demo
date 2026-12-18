@@ -175,8 +175,9 @@ export const DOCUMENT_TYPES = [
 ];
 
 // Name Screening section options, copied from devtest on 2026-12-18.
+// Values Figma shows (Identity Number, Others) replace the devtest wording.
 export const ID_TYPE_OPTIONS = [
-    "New ID no.",
+    "Identity Number",
     "Old ID no.",
     "Passport no.",
     "Social ID",
@@ -289,7 +290,7 @@ export const SANCTION_COUNTRY_OPTIONS = [
     "AGCM (Italy) - Proceedings Related to Competition (SIP)(Current)",
 ];
 export const PURPOSE_OPTIONS = [
-    "Other",
+    "Others",
     "Remediation exercises",
     "Update to policies",
 ];
