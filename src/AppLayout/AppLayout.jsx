@@ -2,94 +2,57 @@ import { useState } from "react";
 import { Button } from "antd";
 import logo from "../assets/images/logo.png";
 import {
-    AlertCircleIcon,
     AppsIcon,
-    ArchiveIcon,
     BellIcon,
-    BriefcaseIcon,
-    CardIcon,
     ChevronDownIcon,
-    ClipboardListIcon,
-    EyeIcon,
-    FolderIcon,
-    HomeIcon,
     MessageIcon,
-    TxMonitoringIcon,
     UserMenuChevronIcon,
 } from "../assets/SVGIcon/SVGLogo";
-import { KYC_SCREENING_PATH } from "../routePaths";
+import { findGroup, MENU } from "./menuData";
 import "./AppLayout.scss";
 
-// Sidebar entries in Figma order. Only entries with a `path` are built.
-const MENU = [
-    { label: "Dashboard", Icon: HomeIcon },
-    { label: "Portfolio", Icon: BriefcaseIcon, expandable: true },
-    { label: "Onboard", Icon: ArchiveIcon, expandable: true },
-    { label: "Client Profile", Icon: FolderIcon, expandable: true },
-    {
-        label: "Watchlist",
-        Icon: AlertCircleIcon,
-        expandable: true,
-        children: [
-            { label: "Case Workflow" },
-            { label: "KYC Screening", path: KYC_SCREENING_PATH },
-            { label: "Internal Upload" },
-            { label: "Batch Screening" },
-            { label: "Questnet Screening" },
-            { label: "Maintenance" },
-        ],
-    },
-    { label: "Tx Monitoring", Icon: TxMonitoringIcon, expandable: true },
-    { label: "Tx Screening", Icon: CardIcon, expandable: true },
-    { label: "Fraud", Icon: EyeIcon, expandable: true },
-    { label: "Reports", Icon: ClipboardListIcon, expandable: true },
-];
+// Active group (holds the current page): dark row, red icon, as in Figma.
+const ICON_COLOR = "#7F7F7F";
+const ACTIVE_ICON_COLOR = "#AA263C";
 
-function SidebarGroup({ item, currentPath }) {
-    const { label, Icon, children } = item;
-    const [open, setOpen] = useState(true);
-    const listId = `sidebar-${label.toLowerCase()}`;
+function SidebarGroup({ group, active, open, currentPath, onToggle }) {
+    const { label, Icon, children, chevron = true } = group;
+    const listId = `sidebar-${label.toLowerCase().replace(/\s+/g, "-")}`;
 
     return (
         <li>
             <Button
                 type="text"
-                className="sidebar-item sidebar-item-active"
+                className={`sidebar-item${active ? " sidebar-item-active" : ""}`}
                 aria-expanded={open}
                 aria-controls={listId}
-                onClick={() => setOpen((value) => !value)}
+                onClick={onToggle}
             >
                 <span className="sidebar-item-label">
-                    <Icon />
+                    <Icon color={active ? ACTIVE_ICON_COLOR : ICON_COLOR} />
                     {label}
                 </span>
-                <ChevronDownIcon
-                    color="#FFFFFF"
-                    className={`sidebar-chevron${open ? " sidebar-chevron-open" : ""}`}
-                />
+                {chevron && (
+                    <ChevronDownIcon
+                        color={active ? "#FFFFFF" : ICON_COLOR}
+                        className={`sidebar-chevron${open ? " sidebar-chevron-open" : ""}`}
+                    />
+                )}
             </Button>
 
             {open && (
                 <ul id={listId} className="sidebar-sublist">
                     {children.map((child) => {
-                        const active = child.path === currentPath;
+                        const current = child.path === currentPath;
                         return (
-                            <li key={child.label}>
-                                {child.path
-                                    ? (
-                                            <a
-                                                href={child.path}
-                                                className={`sidebar-subitem${active ? " sidebar-subitem-active" : ""}`}
-                                                aria-current={active ? "page" : undefined}
-                                            >
-                                                {child.label}
-                                            </a>
-                                        )
-                                    : (
-                                            <span className="sidebar-subitem">
-                                                {child.label}
-                                            </span>
-                                        )}
+                            <li key={child.path}>
+                                <a
+                                    href={child.path}
+                                    className={`sidebar-subitem${current ? " sidebar-subitem-active" : ""}`}
+                                    aria-current={current ? "page" : undefined}
+                                >
+                                    {child.label}
+                                </a>
                             </li>
                         );
                     })}
@@ -99,34 +62,27 @@ function SidebarGroup({ item, currentPath }) {
     );
 }
 
+// Like devtest, one group is open at a time: opening a group closes the other,
+// and moving to another page opens that page's group again.
 function Sidebar({ currentPath }) {
+    const activeGroup = findGroup(currentPath)?.label ?? null;
+    const [toggled, setToggled] = useState({ path: currentPath, group: activeGroup });
+    const openGroup = toggled.path === currentPath ? toggled.group : activeGroup;
+
     return (
         <nav className="sidebar" aria-label="Main navigation">
             <ul className="sidebar-list">
-                {MENU.map((item) => {
-                    if (item.children?.some((child) => child.path === currentPath)) {
-                        return (
-                            <SidebarGroup
-                                key={item.label}
-                                item={item}
-                                currentPath={currentPath}
-                            />
-                        );
-                    }
-                    const { label, Icon, expandable } = item;
-                    // Not built yet: shown like Figma, not clickable.
+                {MENU.map((group) => {
+                    const open = group.label === openGroup;
                     return (
-                        <li key={label}>
-                            <div className="sidebar-item">
-                                <span className="sidebar-item-label">
-                                    <Icon />
-                                    {label}
-                                </span>
-                                {expandable && (
-                                    <ChevronDownIcon className="sidebar-chevron" />
-                                )}
-                            </div>
-                        </li>
+                        <SidebarGroup
+                            key={group.label}
+                            group={group}
+                            active={group.label === activeGroup}
+                            open={open}
+                            currentPath={currentPath}
+                            onToggle={() => setToggled({ path: currentPath, group: open ? null : group.label })}
+                        />
                     );
                 })}
             </ul>

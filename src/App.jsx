@@ -3,6 +3,7 @@ import AppLayout from "./AppLayout/AppLayout";
 import KycScreening from "./Watchlist/KycScreening/KycScreening";
 import UboMatchSelection from "./Watchlist/KycScreening/UboMatchSelection/UboMatchSelection";
 import PendingPage from "./PendingPage/PendingPage";
+import { MENU } from "./AppLayout/menuData";
 import {
     KYC_SCREENING_PATH,
     KYC_SEARCH_RESULTS_PATH,
@@ -13,7 +14,16 @@ import {
 import { parseHash } from "./utils/hashRoute";
 import "./App.scss";
 
-// Pages built so far. Sidebar entries without a route are display only.
+// Sidebar pages that are not built yet: their devtest URL opens an empty page.
+const PENDING_MENU_ROUTES = MENU.flatMap((group) => group.children
+    .filter((child) => child.path !== KYC_SCREENING_PATH)
+    .map((child) => ({
+        path: child.path,
+        menuPath: child.path,
+        crumbs: [group.crumb, child.label],
+        Page: PendingPage,
+    })));
+
 // menuPath: the sidebar item that stays active, also on a sub page.
 const ROUTES = [
     {
@@ -46,6 +56,7 @@ const ROUTES = [
         crumbs: ["Watchlist Monitoring", "KYC Screening", "View Sample"],
         Page: PendingPage,
     },
+    ...PENDING_MENU_ROUTES,
 ];
 
 function findRoute(hash) {

@@ -162,6 +162,23 @@
     box-shadow: none;
 }
 
+// Groups open on click (devtest); the hover colour is the sub item's.
+.sidebar-item.ant-btn:not(.sidebar-item-active) {
+    cursor: pointer;
+
+    // antd keeps focus after a click; only keyboard focus keeps the grey.
+    &:focus {
+        background: transparent;
+        color: var(--color-text-secondary);
+    }
+
+    &:hover,
+    &:focus-visible {
+        background: var(--color-surface-hover);
+        color: var(--color-text-secondary);
+    }
+}
+
 .sidebar-item-active.ant-btn {
     background: var(--color-text);
     color: var(--color-on-dark);
