@@ -115,7 +115,6 @@ function DetailTable({ name, table, rows }) {
                 dataSource={shown}
                 tableLayout="fixed"
                 pagination={false}
-                locale={{ emptyText: <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="No record" /> }}
             />
         </section>
     );
