@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Button, Modal } from "antd";
+import { Button, Modal, Tooltip } from "antd";
 import {
     PreviewCloseIcon,
     // PreviewDeleteIcon,
@@ -57,12 +57,17 @@ export default function FilePreview({ tab, row, onClose }) {
                     <header className="file-preview-bar">
                         <h2 className="file-preview-title">{`${row.fileName} · Page 1/1`}</h2>
                         <div className="file-preview-tools">
-                            <Button type="text" className="file-preview-tool" aria-label="Print" title="Print" onClick={() => window.print()}>
-                                <PreviewPrintIcon />
-                            </Button>
-                            <Button type="text" className="file-preview-tool" aria-label="Download" title="Download" onClick={download}>
-                                <PreviewDownloadIcon />
-                            </Button>
+                            {/* antd tooltips under the dark bar (devtest style). */}
+                            <Tooltip title="Print" placement="bottom">
+                                <Button type="text" className="file-preview-tool" aria-label="Print" onClick={() => window.print()}>
+                                    <PreviewPrintIcon />
+                                </Button>
+                            </Tooltip>
+                            <Tooltip title="Download" placement="bottom">
+                                <Button type="text" className="file-preview-tool" aria-label="Download" onClick={download}>
+                                    <PreviewDownloadIcon />
+                                </Button>
+                            </Tooltip>
                             {/* Delete: no Batch Screening behaviour defined yet (Figma shows the icon on Case Workflow).
                             <Button type="text" className="file-preview-tool" aria-label="Delete" title="Delete">
                                 <PreviewDeleteIcon />

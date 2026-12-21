@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button, Input, Pagination, Select, Table, Tag } from "antd";
+import { Button, Input, Pagination, Select, Table, Tag, Tooltip } from "antd";
 import { useSearchParams } from "react-router-dom";
 import {
     BatchArchiveToolIcon,
@@ -91,13 +91,15 @@ function pick(value, allowed) {
     return allowed.includes(value) ? value : allowed[0];
 }
 
-// Row icon button; with "to" it is a router link.
-function ActionButton({ label, children, to, ...props }) {
+// Row icon button with an antd tooltip on top (devtest); with "to" it is a router link.
+function ActionButton({ label, tip, children, to, ...props }) {
     const Component = to ? LinkButton : Button;
     return (
-        <Component type="text" className="batch-action" aria-label={label} title={label} to={to} {...props}>
-            {children}
-        </Component>
+        <Tooltip title={tip}>
+            <Component type="text" className="batch-action" aria-label={label} to={to} {...props}>
+                {children}
+            </Component>
+        </Tooltip>
     );
 }
 
@@ -158,7 +160,7 @@ export default function BatchScreening() {
     const renderAction = (_, row) => {
         if (archived) {
             return (
-                <ActionButton label={`Unarchive ${row.fileName}`} onClick={() => setConfirm({ action: "unarchive", row })}>
+                <ActionButton label={`Unarchive ${row.fileName}`} tip="Unarchive" onClick={() => setConfirm({ action: "unarchive", row })}>
                     <RowArchiveIcon />
                 </ActionButton>
             );
@@ -169,10 +171,10 @@ export default function BatchScreening() {
         if (row.status === BATCH_STATUS.completed) {
             return (
                 <>
-                    <ActionButton label={`Download ${row.fileName} result`} onClick={() => downloadResult(row)}>
+                    <ActionButton label={`Download ${row.fileName} result`} tip="Download Result" onClick={() => downloadResult(row)}>
                         <FileDownloadIcon />
                     </ActionButton>
-                    <ActionButton label={`Archive ${row.fileName}`} onClick={() => setConfirm({ action: "archive", row })}>
+                    <ActionButton label={`Archive ${row.fileName}`} tip="Archive" onClick={() => setConfirm({ action: "archive", row })}>
                         <RowArchiveIcon />
                     </ActionButton>
                 </>
@@ -180,7 +182,7 @@ export default function BatchScreening() {
         }
         // Pending / Error: view the uploaded file.
         return (
-            <ActionButton label={`View ${row.fileName}`} onClick={() => setPreview(row)}>
+            <ActionButton label={`View ${row.fileName}`} tip="View File" onClick={() => setPreview(row)}>
                 <FileScanIcon />
             </ActionButton>
         );
@@ -260,25 +262,28 @@ export default function BatchScreening() {
                     }}
                 />
                 {/* Figma "Batch Screening > Archived": the icon turns red on a pink pill. */}
-                <Button
-                    type="text"
-                    className={`kyc-history-filter batch-tool${archived ? " batch-tool-active" : ""}`}
-                    aria-label={archived ? "Back to batch list" : "Show archived batches"}
-                    aria-pressed={archived}
-                    title="Archived"
-                    onClick={toggleArchived}
-                >
-                    <BatchArchiveToolIcon />
-                </Button>
-                <Button
-                    type="text"
-                    className="kyc-history-filter batch-tool"
-                    aria-label="Download template"
-                    title="Download template"
-                    onClick={() => downloadFile(`batch_${tab}_screening_template.csv`, `${TEMPLATE_HEADER[tab]}\n`)}
-                >
-                    <TemplateDocumentIcon />
-                </Button>
+                {/* Tooltips on top, with devtest's wording. */}
+                <Tooltip title={archived ? "Hide Archived" : "Show Archived"}>
+                    <Button
+                        type="text"
+                        className={`kyc-history-filter batch-tool${archived ? " batch-tool-active" : ""}`}
+                        aria-label={archived ? "Back to batch list" : "Show archived batches"}
+                        aria-pressed={archived}
+                        onClick={toggleArchived}
+                    >
+                        <BatchArchiveToolIcon />
+                    </Button>
+                </Tooltip>
+                <Tooltip title="Download Template">
+                    <Button
+                        type="text"
+                        className="kyc-history-filter batch-tool"
+                        aria-label="Download template"
+                        onClick={() => downloadFile(`batch_${tab}_screening_template.csv`, `${TEMPLATE_HEADER[tab]}\n`)}
+                    >
+                        <TemplateDocumentIcon />
+                    </Button>
+                </Tooltip>
                 <LinkButton type="text" className="batch-upload-button" to={withQuery(BATCH_UPLOAD_PATH, { tab })}>
                     <BatchUploadIcon />
                     <span>Upload</span>

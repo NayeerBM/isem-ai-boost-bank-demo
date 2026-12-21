@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button, Input, Pagination, Select, Table, Tag } from "antd";
+import { Button, Input, Pagination, Select, Table, Tag, Tooltip } from "antd";
 import {
     SearchIcon,
     ViewIcon,
@@ -63,25 +63,29 @@ const COLUMNS = [
 const ACTION_RENDER = {
     // Opens Match Selection with the row's search values.
     ubo: (_, row) => (
-        <LinkButton
-            type="text"
-            className="kyc-history-view"
-            aria-label={`View ${row.parameter}`}
-            to={withQuery(UBO_MATCH_SELECTION_PATH, { company: row.company, registrationNo: row.registrationNo })}
-        >
-            <ViewIcon />
-        </LinkButton>
+        <Tooltip title="View">
+            <LinkButton
+                type="text"
+                className="kyc-history-view"
+                aria-label={`View ${row.parameter}`}
+                to={withQuery(UBO_MATCH_SELECTION_PATH, { company: row.company, registrationNo: row.registrationNo })}
+            >
+                <ViewIcon />
+            </LinkButton>
+        </Tooltip>
     ),
     // Opens the Name search results URL (empty page until it is built).
     name: (_, row) => (
-        <LinkButton
-            type="text"
-            className="kyc-history-view"
-            aria-label={`View ${row.parameter}`}
-            to={withQuery(KYC_SEARCH_RESULTS_PATH, { name: row.parameter })}
-        >
-            <ViewIcon />
-        </LinkButton>
+        <Tooltip title="View">
+            <LinkButton
+                type="text"
+                className="kyc-history-view"
+                aria-label={`View ${row.parameter}`}
+                to={withQuery(KYC_SEARCH_RESULTS_PATH, { name: row.parameter })}
+            >
+                <ViewIcon />
+            </LinkButton>
+        </Tooltip>
     ),
 };
 

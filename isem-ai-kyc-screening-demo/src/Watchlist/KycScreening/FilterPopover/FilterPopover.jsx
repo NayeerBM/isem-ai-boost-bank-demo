@@ -1,4 +1,4 @@
-import { Button, Popover, Switch } from "antd";
+import { Button, Popover, Switch, Tooltip } from "antd";
 import { FilterIcon } from "../../../assets/SVGIcon/SVGLogo";
 import "./FilterPopover.scss";
 
@@ -49,9 +49,12 @@ export default function FilterPopover({ label, groups, hidden, onChange }) {
             overlayClassName="kyc-settings-popover kyc-filter-popover"
             content={content}
         >
-            <Button type="text" className="kyc-history-filter" aria-label={label}>
-                <FilterIcon />
-            </Button>
+            {/* devtest names the icon in a tooltip on top. */}
+            <Tooltip title="Filter">
+                <Button type="text" className="kyc-history-filter" aria-label={label}>
+                    <FilterIcon />
+                </Button>
+            </Tooltip>
         </Popover>
     );
 }
