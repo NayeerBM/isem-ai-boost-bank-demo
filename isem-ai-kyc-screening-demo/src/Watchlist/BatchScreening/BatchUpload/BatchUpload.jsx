@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Table, Tooltip, Upload } from "antd";
+import { Button, message, Table, Tooltip, Upload } from "antd";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
 import {
@@ -12,6 +12,7 @@ import {
 } from "../../../assets/SVGIcon/SVGLogo";
 import { BATCH_SCREENING_PATH } from "../../../routePaths";
 import { withQuery } from "../../../utils/withQuery";
+import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { addUploadedBatch, BATCH_TABS } from "../batchScreeningData";
 import "../../KycScreening/KycSearch/KycSearch.scss";
 import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
@@ -121,8 +122,16 @@ export default function BatchUpload() {
     const [outputType, setOutputType] = useState(OUTPUT_TYPES[0]);
     const [files, setFiles] = useState([]);
     const [errors, setErrors] = useState([]);
+    const [saving, setSaving] = useState(false);
 
+    // Like devtest, Save spins while the file is checked, then shows the result.
     const save = () => {
+        setSaving(true);
+        setTimeout(validate, ACTION_DELAY);
+    };
+
+    const validate = () => {
+        setSaving(false);
         const found = files
             .filter((file) => file.name.toLowerCase().includes("error"))
             .flatMap((file) => ERROR_MESSAGES.map((message, index) => ({ key: `${file.uid}-${index}`, fileName: file.name, message })));
@@ -132,6 +141,7 @@ export default function BatchUpload() {
 
     const backToMain = () => {
         addUploadedBatch(tab, files.map((file) => ({ name: file.name, size: file.size, source: outputType })));
+        message.success("Successfully added.");
         navigate(listPath);
     };
 
@@ -227,7 +237,7 @@ export default function BatchUpload() {
                     </Section>
                     <div className="batch-upload-buttons">
                         <Button className="kyc-secondary-button" onClick={() => setStep(0)}>Back</Button>
-                        <Button type="primary" className="kyc-primary-button" disabled={!files.length} onClick={save}>Save</Button>
+                        <Button type="primary" className="kyc-primary-button" disabled={!files.length} loading={saving} onClick={save}>Save</Button>
                     </div>
                 </>
             )}

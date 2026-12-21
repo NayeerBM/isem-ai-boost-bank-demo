@@ -15,6 +15,7 @@ import LinkButton from "../../../components/LinkButton";
 import { withQuery } from "../../../utils/withQuery";
 import FilterPopover from "../FilterPopover/FilterPopover";
 import UboConfirmModal from "./UboConfirmModal";
+import useLoading from "../../../hooks/useLoading";
 import "./UboMatchSelection.scss";
 
 // UBO Match Selection (Figma "UBO Screening > Match Selection"): pick one
@@ -101,6 +102,8 @@ function DocumentTypeCard({ type, selected, onSelect }) {
 }
 
 export default function UboMatchSelection() {
+    // antd Spin over the table while the matches "load" (devtest).
+    const loading = useLoading("matches");
     const navigate = useNavigate();
     const [params] = useSearchParams();
     const [search] = useState(() => {
@@ -169,6 +172,7 @@ export default function UboMatchSelection() {
 
             <Table
                 className={`ubo-match-table${found ? "" : " ubo-match-table-empty"}`}
+                loading={loading}
                 columns={COLUMNS}
                 dataSource={rows}
                 tableLayout="fixed"

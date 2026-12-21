@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { Button, Input, Pagination, Select, Table, Tag, Tooltip } from "antd";
+import { Button, Input, message, Pagination, Select, Table, Tag, Tooltip } from "antd";
 import { useSearchParams } from "react-router-dom";
+import useLoading from "../../hooks/useLoading";
 import {
     BatchArchiveToolIcon,
     BatchUploadIcon,
@@ -119,6 +120,8 @@ export default function BatchScreening() {
     // Bumped after archive / unarchive so the rows are read again.
     const [version, setVersion] = useState(0);
     const archived = view === "archived";
+    // antd Spin over the table while the list "loads" (devtest).
+    const loading = useLoading(`${tab}-${view}-${version}`);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
     const source = useMemo(() => getBatches(tab, view), [tab, view, version]);
@@ -215,6 +218,8 @@ export default function BatchScreening() {
             if (action === "archive") archiveBatch(tab, row.key);
             else unarchiveBatch(tab, row.key);
             setVersion((value) => value + 1);
+            // antd message at the top centre, like devtest's "Updated successfully.".
+            message.success(action === "archive" ? "Archived successfully." : "Unarchived successfully.");
         }
         setConfirm(null);
     };
@@ -292,6 +297,7 @@ export default function BatchScreening() {
 
             <Table
                 className="kyc-history-table batch-table"
+                loading={loading}
                 columns={columns}
                 dataSource={rows}
                 tableLayout="fixed"

@@ -26,6 +26,7 @@ import {
 } from "../kycScreeningData";
 import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
 import { useNavigate } from "react-router-dom";
+import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { withQuery } from "../../../utils/withQuery";
 import samplePassport from "../../../assets/images/sample-passport.png";
 import "./KycSearch.scss";
@@ -349,7 +350,13 @@ export default function KycSearch() {
     // Like devtest, Search stays off until a switched-on card has a name to search.
     const uboReady = uboEnabled && search.company.trim() !== "";
     const nameReady = nameEnabled && search.name.trim() !== "";
+    // Like devtest, Search spins while the search runs, then opens the results.
+    const [searching, setSearching] = useState(false);
     const runSearch = () => {
+        setSearching(true);
+        setTimeout(openResults, ACTION_DELAY);
+    };
+    const openResults = () => {
         // UBO opens Match Selection; Name opens devtest's KYC search results
         // URL, an empty page until it is built.
         navigate(uboReady
@@ -471,6 +478,7 @@ export default function KycSearch() {
                     type="primary"
                     className="kyc-primary-button"
                     disabled={!uboReady && !nameReady}
+                    loading={searching}
                     onClick={runSearch}
                 >
                     Search

@@ -11,6 +11,7 @@ import { applyFilter } from "../../../utils/applyFilter";
 import { useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
 import { withQuery } from "../../../utils/withQuery";
+import useLoading from "../../../hooks/useLoading";
 import "./KycHistory.scss";
 
 const ACTION_COLUMN = {
@@ -101,6 +102,8 @@ export default function KycHistory() {
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
     const [hidden, setHidden] = useState({});
+    // antd Spin over the table while a tab "loads" (devtest).
+    const loading = useLoading(tab);
     const filterGroups = useMemo(() => [
         { key: "status", label: "Document Status" },
         { key: "screenedBy", label: "Screened by" },
@@ -174,6 +177,7 @@ export default function KycHistory() {
 
             <Table
                 className="kyc-history-table"
+                loading={loading}
                 columns={columns}
                 dataSource={rows}
                 tableLayout="fixed"
