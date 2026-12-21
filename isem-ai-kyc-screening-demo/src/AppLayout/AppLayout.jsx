@@ -1,5 +1,5 @@
-import { Fragment, useState } from "react";
-import { Button, Layout, Menu, Tooltip } from "antd";
+import { useState } from "react";
+import { Breadcrumb, Button, Layout, Menu, Tooltip } from "antd";
 import { Link } from "react-router-dom";
 import logo from "../assets/images/logo.png";
 import {
@@ -145,17 +145,18 @@ export default function AppLayout({ currentRoute, children }) {
                     onCollapsedChange={setCollapsed}
                 />
                 <main className={`app-layout-content${collapsed ? " app-layout-content-wide" : ""}`}>
-                    <nav className="breadcrumb" aria-label="Breadcrumb">
+                    <Breadcrumb className="breadcrumb" separator=" > ">
                         {currentRoute.crumbs.slice(0, -1).map(({ label, path }) => (
-                            <Fragment key={path}>
+                            <Breadcrumb.Item key={path}>
                                 <Link className="breadcrumb-link" to={path}>{label}</Link>
-                                {" > "}
-                            </Fragment>
+                            </Breadcrumb.Item>
                         ))}
-                        <span className="breadcrumb-current" aria-current="page">
-                            {currentRoute.crumbs[currentRoute.crumbs.length - 1]}
-                        </span>
-                    </nav>
+                        <Breadcrumb.Item>
+                            <span className="breadcrumb-current" aria-current="page">
+                                {currentRoute.crumbs[currentRoute.crumbs.length - 1]}
+                            </span>
+                        </Breadcrumb.Item>
+                    </Breadcrumb>
                     {children}
                 </main>
             </div>

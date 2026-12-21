@@ -373,7 +373,8 @@
     }
 }
 
-.breadcrumb {
+// antd Breadcrumb (devtest) on the Figma pill; " > " between crumbs.
+.breadcrumb.ant-breadcrumb {
     display: inline-block;
     padding: 6px var(--space-3);
     border-radius: var(--radius-card);
@@ -384,14 +385,28 @@
     line-height: 1.5;
     letter-spacing: 0.4px;
 
-    &-current {
+    ol {
+        flex-wrap: nowrap;
+    }
+
+    .ant-breadcrumb-separator {
+        margin: 0;
+        color: inherit;
+        white-space: pre;
+    }
+
+    .breadcrumb-current {
         color: var(--color-text);
     }
 
-    &-link {
+    .breadcrumb-link {
+        height: auto;
+        margin: 0;
+        padding: 0;
         color: inherit;
 
         &:hover {
+            background: transparent;
             color: var(--color-text);
         }
     }
