@@ -14,3 +14,6 @@ export const BATCH_SCREENING_PATH = "/watchlist/batch-screening";
 export const BATCH_UPLOAD_PATH = `${BATCH_SCREENING_PATH}/upload`;
 // The file preview is now an overlay on the list (FilePreview), not a page.
 // export const BATCH_FILE_PREVIEW_PATH = `${BATCH_SCREENING_PATH}/file-preview`;
+export const QUESTNET_SCREENING_PATH = "/watchlist/questnet-screening";
+export const QUESTNET_NEW_SCREENING_PATH = `${QUESTNET_SCREENING_PATH}/new-screening`;
+export const QUESTNET_SCREENING_DETAIL_PATH = `${QUESTNET_SCREENING_PATH}/screening-detail`;

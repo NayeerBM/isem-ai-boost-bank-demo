@@ -6,9 +6,15 @@ import BatchScreening from "./Watchlist/BatchScreening/BatchScreening";
 import BatchUpload from "./Watchlist/BatchScreening/BatchUpload/BatchUpload";
 import UboMatchSelection from "./Watchlist/KycScreening/UboMatchSelection/UboMatchSelection";
 import LoginPage from "./LoginPage/LoginPage";
+import QuestnetScreening from "./Watchlist/QuestnetScreening/QuestnetScreening";
+import NewScreening from "./Watchlist/QuestnetScreening/NewScreening/NewScreening";
+import ScreeningDetail from "./Watchlist/QuestnetScreening/ScreeningDetail/ScreeningDetail";
 import PendingPage from "./PendingPage/PendingPage";
 import { MENU } from "./AppLayout/menuData";
 import {
+    QUESTNET_SCREENING_PATH,
+    QUESTNET_NEW_SCREENING_PATH,
+    QUESTNET_SCREENING_DETAIL_PATH,
     APP_CENTER_PATH,
     BATCH_SCREENING_PATH,
     BATCH_UPLOAD_PATH,
@@ -30,8 +36,9 @@ const WATCHLIST_GROUP = MENU.find((group) => group.crumb === "Watchlist Monitori
 const WATCHLIST_CRUMB = { label: WATCHLIST_GROUP.crumb, path: WATCHLIST_GROUP.children[0].path };
 const KYC_CRUMB = { label: "KYC Screening", path: KYC_SCREENING_PATH };
 const BATCH_CRUMB = { label: "Batch Screening", path: BATCH_SCREENING_PATH };
+const QUESTNET_CRUMB = { label: "Questnet Screening", path: QUESTNET_SCREENING_PATH };
 // Pages built in this project; the other sidebar pages are empty for now.
-const BUILT_PAGES = [KYC_SCREENING_PATH, BATCH_SCREENING_PATH];
+const BUILT_PAGES = [KYC_SCREENING_PATH, BATCH_SCREENING_PATH, QUESTNET_SCREENING_PATH];
 
 // Sidebar pages that are not built yet: their devtest URL opens an empty page.
 const PENDING_MENU_ROUTES = MENU.flatMap((group) => group.children
@@ -94,6 +101,24 @@ const ROUTES = [
     //     crumbs: [WATCHLIST_CRUMB, BATCH_CRUMB, "File Preview"],
     //     Page: PendingPage,
     // },
+    {
+        path: QUESTNET_SCREENING_PATH,
+        menuPath: QUESTNET_SCREENING_PATH,
+        crumbs: [WATCHLIST_CRUMB, "Questnet Screening"],
+        Page: QuestnetScreening,
+    },
+    {
+        path: QUESTNET_NEW_SCREENING_PATH,
+        menuPath: QUESTNET_SCREENING_PATH,
+        crumbs: [WATCHLIST_CRUMB, QUESTNET_CRUMB, "New Screening"],
+        Page: NewScreening,
+    },
+    {
+        path: QUESTNET_SCREENING_DETAIL_PATH,
+        menuPath: QUESTNET_SCREENING_PATH,
+        crumbs: [WATCHLIST_CRUMB, QUESTNET_CRUMB, "Screening Detail"],
+        Page: ScreeningDetail,
+    },
     ...PENDING_MENU_ROUTES,
     // Header "more menu" pages, not built yet.
     ...[
