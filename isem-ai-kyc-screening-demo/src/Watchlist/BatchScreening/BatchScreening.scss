@@ -146,7 +146,9 @@
         animation: batch-spin 1.2s linear infinite;
     }
 
-    .ant-table-cell-ellipsis {
+    // 12px before the next column when text is cut with "..."; scoped like
+    // KycHistory's cell padding so it wins over it.
+    .ant-table-tbody > tr > td.ant-table-cell-ellipsis:not(:first-child) {
         padding-right: var(--space-3);
     }
 }
