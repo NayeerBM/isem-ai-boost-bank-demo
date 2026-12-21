@@ -16,6 +16,7 @@ import {
 } from "../questnetScreeningData";
 import "../../KycScreening/KycHistory/KycHistory.scss";
 import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
+import SegmentTabs from "../../../components/SegmentTabs";
 import "./ScreeningDetail.scss";
 
 const DATE = /^(\d{2})-(\d{2})-(\d{4})$/;
@@ -64,28 +65,6 @@ const TABLES = {
         ],
     },
 };
-
-function SegmentTabs({ label, items, value, onChange, className }) {
-    return (
-        <div className={`kyc-segment ${className}`} role="tablist" aria-label={label}>
-            {items.map((item) => {
-                const active = item.key === value;
-                return (
-                    <Button
-                        key={item.key}
-                        type="text"
-                        role="tab"
-                        aria-selected={active}
-                        className={`kyc-segment-item${active ? " kyc-segment-item-active" : ""}`}
-                        onClick={() => onChange(item.key)}
-                    >
-                        {item.label}
-                    </Button>
-                );
-            })}
-        </div>
-    );
-}
 
 function DetailTable({ name, table, rows }) {
     const [query, setQuery] = useState("");
@@ -239,6 +218,7 @@ export default function ScreeningDetail() {
             {(tab === "more" || tab === "related") && (
                 <SegmentTabs
                     label={tab === "more" ? "More details" : "Related entities"}
+                    size="body"
                     className={`questnet-subtabs questnet-subtabs-${tab}`}
                     items={subTabs}
                     value={sub}

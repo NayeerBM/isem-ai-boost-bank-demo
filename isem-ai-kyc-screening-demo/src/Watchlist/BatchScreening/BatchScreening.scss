@@ -2,18 +2,11 @@
     margin-top: var(--space-4);
 }
 
-.batch-tab.ant-btn {
-    font-size: var(--font-size-title);
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.2px;
-}
-
-.batch-tab-ubo.ant-btn {
+.batch-tab-ubo {
     min-width: 135px;
 }
 
-.batch-tab-name.ant-btn {
+.batch-tab-name {
     min-width: 145px;
 }
 

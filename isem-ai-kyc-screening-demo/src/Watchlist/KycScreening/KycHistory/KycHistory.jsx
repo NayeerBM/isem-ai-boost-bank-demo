@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button, Input, Pagination, Select, Table, Tag, Tooltip } from "antd";
+import { Input, Pagination, Select, Table, Tag, Tooltip } from "antd";
 import {
     SearchIcon,
     ViewIcon,
@@ -12,6 +12,7 @@ import { useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
 import { withQuery } from "../../../utils/withQuery";
 import useLoading from "../../../hooks/useLoading";
+import SegmentTabs from "../../../components/SegmentTabs";
 import "./KycHistory.scss";
 
 const ACTION_COLUMN = {
@@ -126,23 +127,13 @@ export default function KycHistory() {
 
     return (
         <div className="kyc-history">
-            <div className="kyc-segment" role="tablist" aria-label="Screening type">
-                {HISTORY_TABS.map((item) => {
-                    const active = item.key === tab;
-                    return (
-                        <Button
-                            key={item.key}
-                            type="text"
-                            role="tab"
-                            aria-selected={active}
-                            className={`kyc-segment-item kyc-history-tab kyc-history-tab-${item.key}${active ? " kyc-segment-item-active" : ""}`}
-                            onClick={() => changeTab(item.key)}
-                        >
-                            {item.label}
-                        </Button>
-                    );
-                })}
-            </div>
+            <SegmentTabs
+                label="Screening type"
+                size="body"
+                items={HISTORY_TABS.map((item) => ({ ...item, className: `kyc-history-tab-${item.key}` }))}
+                value={tab}
+                onChange={changeTab}
+            />
 
             <div className="kyc-history-actions">
                 <Input

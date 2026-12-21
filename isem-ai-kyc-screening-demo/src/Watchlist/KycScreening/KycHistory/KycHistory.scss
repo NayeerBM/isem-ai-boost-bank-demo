@@ -1,16 +1,9 @@
 .kyc-history {
-    &-tab.ant-btn {
-        font-size: var(--font-size-body);
-        font-weight: 500;
-        line-height: 1.5;
-        letter-spacing: 0.4px;
-    }
-
-    &-tab-ubo.ant-btn {
+    &-tab-ubo {
         min-width: 122px;
     }
 
-    &-tab-name.ant-btn {
+    &-tab-name {
         min-width: 130px;
     }
 

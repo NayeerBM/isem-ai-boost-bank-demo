@@ -125,32 +125,15 @@
     }
 }
 
-.questnet-tabs {
-    margin-top: var(--space-4);
-
-    .kyc-segment-item.ant-btn {
-        font-size: var(--font-size-title);
-        font-weight: 600;
-        line-height: 1.4;
-        letter-spacing: 0.2px;
-    }
-}
-
+.questnet-tabs,
 .questnet-subtabs {
     margin-top: var(--space-4);
+}
 
-    .kyc-segment-item.ant-btn {
-        font-size: var(--font-size-body);
-        font-weight: 500;
-        line-height: 1.5;
-        letter-spacing: 0.4px;
-    }
-
-    &-more .kyc-segment-item-active.ant-btn {
-        &,
-        &:hover,
-        &:focus {
-            background: var(--color-brand);
-        }
+// Figma colours More Details' open sub tab red, Related Entities' navy.
+.questnet-subtabs-more.ant-segmented {
+    .ant-segmented-item-selected,
+    .ant-segmented-thumb {
+        background: var(--color-brand);
     }
 }

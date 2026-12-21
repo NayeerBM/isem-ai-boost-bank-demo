@@ -30,6 +30,7 @@ import {
     unarchiveBatch,
 } from "./batchScreeningData";
 import "../KycScreening/KycHistory/KycHistory.scss";
+import SegmentTabs from "../../components/SegmentTabs";
 import "./BatchScreening.scss";
 
 const TABLE_WIDTH = 1158;
@@ -133,6 +134,9 @@ export default function BatchScreening() {
     }, [source, query, hidden]);
 
     const show = (nextTab, nextView) => {
+        setQuery("");
+        setHidden({});
+        setPage(1);
         const next = {};
         if (nextTab !== TAB_KEYS[0]) next.tab = nextTab;
         if (nextView !== VIEWS[0]) next.view = nextView;
@@ -232,23 +236,12 @@ export default function BatchScreening() {
 
     return (
         <div className="batch-screening">
-            <div className="kyc-segment" role="tablist" aria-label="Screening type">
-                {BATCH_TABS.map((item) => {
-                    const active = item.key === tab;
-                    return (
-                        <Button
-                            key={item.key}
-                            type="text"
-                            role="tab"
-                            aria-selected={active}
-                            className={`kyc-segment-item batch-tab batch-tab-${item.key}${active ? " kyc-segment-item-active" : ""}`}
-                            onClick={() => changeTab(item.key)}
-                        >
-                            {item.label}
-                        </Button>
-                    );
-                })}
-            </div>
+            <SegmentTabs
+                label="Screening type"
+                items={BATCH_TABS.map((item) => ({ ...item, className: `batch-tab-${item.key}` }))}
+                value={tab}
+                onChange={changeTab}
+            />
 
             <div className="kyc-history-actions batch-toolbar">
                 <Input

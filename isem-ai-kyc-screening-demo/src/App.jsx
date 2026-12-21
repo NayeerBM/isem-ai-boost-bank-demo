@@ -79,6 +79,7 @@ const ROUTES = [
     },
     {
         path: BATCH_SCREENING_PATH,
+        tabsInSearch: true,
         menuPath: BATCH_SCREENING_PATH,
         crumbs: [WATCHLIST_CRUMB, "Batch Screening"],
         Page: BatchScreening,
@@ -109,6 +110,7 @@ const ROUTES = [
     },
     {
         path: QUESTNET_SCREENING_DETAIL_PATH,
+        tabsInSearch: true,
         menuPath: QUESTNET_SCREENING_PATH,
         crumbs: [WATCHLIST_CRUMB, QUESTNET_CRUMB, "Screening Detail"],
         Page: ScreeningDetail,
@@ -132,7 +134,8 @@ function RoutePage({ route }) {
         document.title = `iSEM.ai - ${title}`;
     }, [title]);
 
-    const page = <Page key={pathname + search} />;
+    // Pages with tabs in the URL stay mounted, so the tab strip can slide.
+    const page = <Page key={route.tabsInSearch ? pathname : pathname + search} />;
     return route.bare ? page : <AppLayout currentRoute={route}>{page}</AppLayout>;
 }
 

@@ -1,18 +1,11 @@
 .kyc-screening {
     margin-top: var(--space-4);
 
-    &-tab.ant-btn {
-        font-size: var(--font-size-title);
-        font-weight: 600;
-        line-height: 1.4;
-        letter-spacing: 0.2px;
-    }
-
-    &-tab-search.ant-btn {
+    &-tab-search {
         min-width: 81px;
     }
 
-    &-tab-history.ant-btn {
+    &-tab-history {
         min-width: 82px;
     }
 

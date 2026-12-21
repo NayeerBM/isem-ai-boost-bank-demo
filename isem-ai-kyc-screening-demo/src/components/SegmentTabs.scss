@@ -1,0 +1,56 @@
+// Figma tab strip: 40px grey bar, 2px inside, 36px tabs 10px apart, radius 12,
+// selected tab navy with white text.
+.segment-tabs.ant-segmented {
+    display: flex;
+    height: 40px;
+    padding: 2px;
+    border-radius: var(--radius-control);
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+
+    .ant-segmented-group {
+        gap: 10px;
+    }
+
+    .ant-segmented-item {
+        flex: none;
+        border-radius: var(--radius-control);
+        color: var(--color-text);
+
+        &:hover:not(.ant-segmented-item-selected, .ant-segmented-item-disabled) {
+            color: var(--color-text);
+        }
+
+        &::after {
+            display: none;
+        }
+    }
+
+    .ant-segmented-item-label {
+        min-height: 36px;
+        padding: 8px 16px;
+        text-align: center;
+    }
+
+    .ant-segmented-item-selected,
+    .ant-segmented-thumb {
+        border-radius: var(--radius-control);
+        background: var(--color-primary);
+        box-shadow: none;
+        color: var(--color-on-dark);
+    }
+}
+
+.segment-tabs-title .ant-segmented-item-label {
+    font-size: var(--font-size-title);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+}
+
+.segment-tabs-body .ant-segmented-item-label {
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+}

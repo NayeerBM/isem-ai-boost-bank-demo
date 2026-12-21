@@ -35,37 +35,3 @@
     }
 }
 
-.kyc-segment {
-    display: flex;
-    gap: 10px;
-    height: 40px;
-    padding: 2px;
-    border-radius: var(--radius-control);
-    background: var(--color-surface-muted);
-
-    &-item.ant-btn {
-        position: static;
-        height: 36px;
-        padding: 8px 16px;
-        border: 0;
-        border-radius: var(--radius-control);
-        background: transparent;
-        color: var(--color-text);
-        box-shadow: none;
-
-        &:hover,
-        &:focus {
-            background: var(--color-surface-hover);
-            color: var(--color-text);
-        }
-    }
-
-    &-item-active.ant-btn {
-        &,
-        &:hover,
-        &:focus {
-            background: var(--color-primary);
-            color: var(--color-on-dark);
-        }
-    }
-}
