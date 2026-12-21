@@ -439,9 +439,10 @@
     letter-spacing: 0.2px;
     box-shadow: none;
 
+    // devtest keeps the navy on hover.
     &:hover,
     &:focus {
-        background: #133B82;
+        background: var(--color-primary);
         color: var(--color-on-dark);
     }
 }

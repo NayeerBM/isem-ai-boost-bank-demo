@@ -40,8 +40,10 @@
             }
         }
 
+        // devtest: no hover or focus ring on the search box.
+        &:hover,
         &:focus-within {
-            box-shadow: 0 0 0 2px var(--color-primary-off);
+            box-shadow: none;
         }
     }
 
@@ -56,9 +58,11 @@
         border-radius: var(--radius-pill);
         background: var(--color-surface-muted);
 
+        // devtest: the pill stays #FAFAFA on hover.
         &:hover,
         &:focus {
-            background: var(--color-surface-hover);
+            background: var(--color-surface-muted);
+            color: var(--color-text);
         }
     }
 

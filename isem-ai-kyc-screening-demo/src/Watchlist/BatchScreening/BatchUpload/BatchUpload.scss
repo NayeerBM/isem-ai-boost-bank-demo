@@ -165,9 +165,11 @@
             display: none;
         }
 
+        // devtest: grey box, blue text and border on hover.
         &:hover {
             border-color: var(--color-link);
-            color: var(--color-text);
+            background: var(--color-border);
+            color: var(--color-link);
         }
     }
 

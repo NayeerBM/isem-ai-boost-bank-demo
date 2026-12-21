@@ -395,10 +395,11 @@
     letter-spacing: 0.2px;
     box-shadow: none;
 
+    // devtest: only the text darkens on hover.
     &:hover,
     &:focus {
         border-color: var(--color-primary);
-        background: var(--color-surface-muted);
-        color: var(--color-primary);
+        background: var(--color-surface);
+        color: var(--color-text);
     }
 }
