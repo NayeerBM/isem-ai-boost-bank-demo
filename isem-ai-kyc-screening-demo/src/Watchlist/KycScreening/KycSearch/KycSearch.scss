@@ -79,13 +79,14 @@
     font-weight: 500;
     letter-spacing: 0.2px;
 
+    // devtest: antd's blue on hover and focus.
     &:hover,
     &:focus {
-        border-color: var(--color-primary);
+        border-color: #40A9FF;
     }
 
     &:focus {
-        box-shadow: 0 0 0 2px var(--color-primary-off);
+        box-shadow: 0 0 0 2px rgb(24 144 255 / 20%);
     }
 }
 
@@ -239,13 +240,14 @@
         margin-top: 0;
     }
 
-    &:not(.ant-select-disabled):hover .ant-select-selector,
-    &.ant-select-focused:not(.ant-select-disabled) .ant-select-selector {
-        border-color: var(--color-primary);
+    // devtest: no change on hover, antd's blue when focused.
+    &:not(.ant-select-disabled):hover .ant-select-selector {
+        border-color: var(--color-border);
     }
 
     &.ant-select-focused:not(.ant-select-disabled) .ant-select-selector {
-        box-shadow: 0 0 0 2px var(--color-primary-off);
+        border-color: #40A9FF;
+        box-shadow: 0 0 0 2px rgb(24 144 255 / 20%);
     }
 }
 
@@ -273,13 +275,14 @@
         font-size: 12px;
     }
 
-    &:hover,
-    &.ant-picker-focused {
-        border-color: var(--color-primary);
+    // devtest: no change on hover, antd's blue when focused.
+    &:hover {
+        border-color: var(--color-border);
     }
 
     &.ant-picker-focused {
-        box-shadow: 0 0 0 2px var(--color-primary-off);
+        border-color: #40A9FF;
+        box-shadow: 0 0 0 2px rgb(24 144 255 / 20%);
     }
 }
 
