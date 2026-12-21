@@ -15,8 +15,6 @@ import {
 } from "../../routePaths";
 import "./HeaderMenus.scss";
 
-// Figma Components > header > "more menu" (128x160): four 36px tiles, the
-// one in use outlined in #264886 ("More" icon when sub-menu is selected).
 const ITEMS = [
     { label: "People", Icon: PeopleIcon, path: PEOPLE_PATH },
     { label: "App Center", Icon: AppCenterIcon, path: APP_CENTER_PATH },
@@ -49,12 +47,10 @@ export default function MoreMenu({ currentPath }) {
 
     return (
         <Popover
-            // Like devtest: opens on hover after 0.1s (click works too).
             trigger={["hover", "click"]}
             mouseEnterDelay={0.1}
             mouseLeaveDelay={0.1}
             placement="bottom"
-            // Same top as the user menu (53px); Figma does not place this one.
             align={{ offset: [0, 8] }}
             overlayClassName="header-popover"
             content={content}

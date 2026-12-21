@@ -2,8 +2,6 @@ import { Button, Modal } from "antd";
 import "../KycScreening/UboMatchSelection/UboConfirmModal.scss";
 import "./BatchConfirmModal.scss";
 
-// Figma V2.0.1 "Archive" / "Unarchive" (500x260): "Are you sure you want to
-// archive [File Name]?" with No / Yes. action: "archive" | "unarchive".
 export default function BatchConfirmModal({ action, fileName, onNo, onYes }) {
     const title = action === "archive" ? "Archive" : "Unarchive";
 

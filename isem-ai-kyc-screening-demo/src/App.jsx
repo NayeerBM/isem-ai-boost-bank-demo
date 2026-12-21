@@ -30,17 +30,13 @@ import {
 } from "./routePaths";
 import "./App.scss";
 
-// Breadcrumb links back (devtest): every crumb but the last is {label, path}.
-// The module crumb opens the first page of its sidebar group.
 const WATCHLIST_GROUP = MENU.find((group) => group.crumb === "Watchlist Monitoring");
 const WATCHLIST_CRUMB = { label: WATCHLIST_GROUP.crumb, path: WATCHLIST_GROUP.children[0].path };
 const KYC_CRUMB = { label: "KYC Screening", path: KYC_SCREENING_PATH };
 const BATCH_CRUMB = { label: "Batch Screening", path: BATCH_SCREENING_PATH };
 const QUESTNET_CRUMB = { label: "Questnet Screening", path: QUESTNET_SCREENING_PATH };
-// Pages built in this project; the other sidebar pages are empty for now.
 const BUILT_PAGES = [KYC_SCREENING_PATH, BATCH_SCREENING_PATH, QUESTNET_SCREENING_PATH];
 
-// Sidebar pages that are not built yet: their devtest URL opens an empty page.
 const PENDING_MENU_ROUTES = MENU.flatMap((group) => group.children
     .filter((child) => !BUILT_PAGES.includes(child.path))
     .map((child) => ({
@@ -50,7 +46,6 @@ const PENDING_MENU_ROUTES = MENU.flatMap((group) => group.children
         Page: PendingPage,
     })));
 
-// menuPath: the sidebar item that stays active, also on a sub page.
 const ROUTES = [
     {
         path: KYC_SCREENING_PATH,
@@ -94,7 +89,6 @@ const ROUTES = [
         crumbs: [WATCHLIST_CRUMB, BATCH_CRUMB, "Upload"],
         Page: BatchUpload,
     },
-    // File preview is an overlay on the list now (see BatchScreening).
     // {
     //     path: BATCH_FILE_PREVIEW_PATH,
     //     menuPath: BATCH_SCREENING_PATH,
@@ -120,18 +114,15 @@ const ROUTES = [
         Page: ScreeningDetail,
     },
     ...PENDING_MENU_ROUTES,
-    // Header "more menu" pages, not built yet.
     ...[
         [PEOPLE_PATH, "People"],
         [APP_CENTER_PATH, "App Center"],
         [SETTINGS_PATH, "Settings"],
         [GUIDEBOOK_PATH, "Guidebook"],
     ].map(([path, title]) => ({ path, menuPath: null, crumbs: [title], Page: PendingPage })),
-    // Log Out: devtest's login URL, shown without the header and sidebar.
     { path: LOGIN_PATH, menuPath: null, crumbs: ["Login"], Page: LoginPage, bare: true },
 ];
 
-// One route's page inside the app shell (or alone for Login).
 function RoutePage({ route }) {
     const { pathname, search } = useLocation();
     const { crumbs, Page } = route;
@@ -141,7 +132,6 @@ function RoutePage({ route }) {
         document.title = `iSEM.ai - ${title}`;
     }, [title]);
 
-    // Keyed by the URL, so new query values (e.g. another name) reload the page.
     const page = <Page key={pathname + search} />;
     return route.bare ? page : <AppLayout currentRoute={route}>{page}</AppLayout>;
 }
@@ -152,7 +142,6 @@ export default function App() {
             {ROUTES.map((route) => (
                 <Route key={route.path} path={route.path} element={<RoutePage route={route} />} />
             ))}
-            {/* Unknown URLs (and "#/") open KYC Screening, as before. */}
             <Route path="*" element={<Navigate to={KYC_SCREENING_PATH} replace />} />
         </Routes>
     );

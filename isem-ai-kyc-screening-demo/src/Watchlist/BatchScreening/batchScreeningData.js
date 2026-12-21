@@ -1,9 +1,5 @@
 import { seededNumber } from "../../utils/seededRandom";
 
-// Batch Screening sample data. Figma shows "Value" placeholders; these values
-// follow its columns (Batch ID, File Name, Total Hits, File Size (Bytes),
-// Uploaded Date, Uploaded by, Status) and the order of its status chips.
-
 export const BATCH_TABS = [
     { key: "ubo", label: "UBO Screening" },
     { key: "name", label: "Name Screening" },
@@ -17,7 +13,6 @@ export const BATCH_STATUS = {
     archived: "Archived",
 };
 
-// Figma list order: 2 Pending, 2 In Progress, 4 Completed, 2 Error, then more.
 const STATUS_ORDER = [
     BATCH_STATUS.pending,
     BATCH_STATUS.pending,
@@ -32,9 +27,7 @@ const STATUS_ORDER = [
 ];
 
 const UPLOADERS = ["abdullah", "hafiz", "kumar", "aisyah"];
-// "Source" in the Archived list: Figma Upload Type > Output Type values.
 const SOURCES = ["File", "System", "Both"];
-// Figma pagination shows 10 pages of 10.
 const ROWS_PER_TAB = 100;
 const ARCHIVED_PER_TAB = 12;
 const DAY = 24 * 60 * 60 * 1000;
@@ -73,8 +66,6 @@ function makeRows(tab, count, archived) {
     return Array.from({ length: count }, (_, index) => makeRow(tab, index, archived));
 }
 
-// Kept for the whole visit, so uploads and archive changes stay when the user
-// moves between the list and the upload pages.
 const store = Object.fromEntries(BATCH_TABS.map(({ key }) => [key, {
     list: makeRows(key, ROWS_PER_TAB, false),
     archived: makeRows(key, ARCHIVED_PER_TAB, true),
@@ -85,7 +76,6 @@ export function getBatches(tab, view) {
     return store[tab][view];
 }
 
-// Completed batch -> Archived list (and back with its result kept).
 export function archiveBatch(tab, key) {
     const row = store[tab].list.find((item) => item.key === key);
     store[tab].list = store[tab].list.filter((item) => item.key !== key);
@@ -98,12 +88,10 @@ export function unarchiveBatch(tab, key) {
     store[tab].list = [{ ...row, status: row.previous ?? BATCH_STATUS.completed }, ...store[tab].list];
 }
 
-// Ingest (devtest): Pending -> In Progress -> Completed.
 export function setBatchStatus(tab, key, status) {
     store[tab].list = store[tab].list.map((item) => (item.key === key ? { ...item, status } : item));
 }
 
-// A submitted upload starts as Pending at the top of its list.
 export function addUploadedBatch(tab, files) {
     uploads += 1;
     const now = Date.now();

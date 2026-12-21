@@ -1,8 +1,5 @@
 import { seededNumber } from "../../utils/seededRandom";
 
-// Questnet Screening sample data. Figma shows "Value" placeholders; the values
-// follow its columns and the two companies on the Screening Detail frame.
-
 const ENTITIES = [
     { name: "ASIA GENERAL HOLDINGS LIMITED", number: "197100176E" },
     { name: "TOKIO MARINE INSURANCE SINGAPORE LTD.", number: "192300014M" },
@@ -38,7 +35,6 @@ function makeRow(index) {
     const requestedAt = LATEST - index * DAY;
     const entity = ENTITIES[seededNumber(`${seed}-entity`, 0, ENTITIES.length - 1)];
     const requester = REQUESTERS[seededNumber(`${seed}-by`, 0, REQUESTERS.length - 1)];
-    // Every 5th order asks for two companies (Figma frame with two search records).
     const extra = index % 5 === 0 ? [ENTITIES[(ENTITIES.indexOf(entity) + 1) % ENTITIES.length]] : [];
     return {
         key: seed,
@@ -55,7 +51,6 @@ function makeRow(index) {
     };
 }
 
-// Kept for the whole visit, so a new screening stays in the list.
 let store = Array.from({ length: ROWS }, (_, index) => makeRow(index));
 let added = 0;
 
@@ -67,7 +62,6 @@ export function findScreening(orderId) {
     return store.find((row) => row.orderId === orderId);
 }
 
-// New Screening: the searched company becomes the newest order.
 export function addScreening({ rocNo, companyName, policyNo }) {
     added += 1;
     const now = Date.now();
@@ -95,8 +89,6 @@ export function addScreening({ rocNo, companyName, policyNo }) {
     return row;
 }
 
-// Screening Detail -----------------------------------------------------------
-
 const COUNTRIES = ["Singapore", "Malaysia", "Hong Kong"];
 const COMPANY_TYPES = ["Private Company Limited by Shares", "Public Company Limited by Shares"];
 const STREETS = ["Raffles Place", "Robinson Road", "Cecil Street", "Shenton Way", "Anson Road"];
@@ -118,7 +110,6 @@ function rowsOf(seed, count, make) {
     return Array.from({ length: count }, (_, index) => ({ key: `${seed}-${index}`, ...make(`${seed}-${index}`, index) }));
 }
 
-// One company's Questnet record, seeded by its entity number.
 export function getCompanyRecord(entity) {
     const seed = `company-${entity.number}`;
     const status = pickFrom(["Live Company", "Live Company", "Struck Off"], `${seed}-status`);
@@ -180,7 +171,6 @@ export function getCompanyRecord(entity) {
     };
 }
 
-// Figma tab names on the Screening Detail frames.
 export const DETAIL_TABS = [
     { key: "more", label: "More Details" },
     { key: "capital", label: "Capital Structure & Charges" },

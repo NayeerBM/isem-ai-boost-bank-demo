@@ -1,7 +1,5 @@
 import { seededNumber } from "../../../utils/seededRandom";
 
-// Sample content of an uploaded batch file: the template's columns, 10 rows
-// seeded by the batch, so a file always shows the same records.
 const COMPANIES = ["Maybank", "CIMB Group", "Public Bank", "RHB Bank", "Petronas", "Genting", "Digi", "Maxis", "Axiata", "Sime Darby"];
 const NAMES = ["Ahmad Ali", "Tan Wei Ming", "Siti Aminah", "Rajesh Kumar", "Lim Mei Ling", "Nur Aisyah", "Wong Kar Hoe", "Farah Hani", "Muthu Raman", "Chong Li Na"];
 const ROWS = 10;

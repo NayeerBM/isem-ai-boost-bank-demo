@@ -1,5 +1,3 @@
-// Page frame: header 70px, sidebar 242px, content padding 20px.
-
 .app-layout {
     min-height: 100vh;
 
@@ -12,15 +10,11 @@
         min-width: 0;
         padding: var(--space-5);
 
-        // Figma "Navbar_Expand": the breadcrumb starts at x 80, 4px right of the
-        // 76px sidebar.
         &-wide {
             padding-left: var(--space-1);
         }
     }
 }
-
-// Header
 
 .app-header {
     position: sticky;
@@ -30,9 +24,6 @@
     align-items: center;
     justify-content: space-between;
     height: var(--header-height);
-
-    // 1px top padding centres the content in 70px (the 1px bottom border
-    // is inside); Figma's user pill sticks out 1px past the 20px margin.
     padding: 1px 19px 0 var(--space-5);
     border-bottom: 1px solid var(--color-border);
     background: var(--color-surface-muted);
@@ -128,8 +119,6 @@
     letter-spacing: 0.4px;
 }
 
-// Sidebar
-
 .sidebar {
     position: sticky;
     top: var(--header-height);
@@ -141,13 +130,9 @@
     overflow: hidden auto;
     padding: 10px var(--space-5);
     background: var(--color-surface-muted);
-
-    // devtest: the width eases over 0.2s when it collapses or expands.
     white-space: nowrap;
     transition: width 0.2s;
 
-    // Figma "navbar_collapsed": 76px, 20px icons at x 28 and 40px apart,
-    // the first one 20px below the header.
     &-collapsed {
         width: 76px;
         padding: 12px var(--space-5) 10px;
@@ -183,8 +168,6 @@
     }
 }
 
-// Collapse (pill 99x36) and Expand (circle 36x36), 20px above the bottom.
-// Figma: they only appear while the pointer is on the sidebar.
 .sidebar-toggle.ant-btn {
     display: flex;
     flex-shrink: 0;
@@ -224,7 +207,6 @@
     }
 }
 
-// Expand uses the same icon flipped, as Figma does.
 .sidebar-collapsed .sidebar-toggle-icon {
     transform: scaleX(-1);
 }
@@ -289,7 +271,6 @@
     box-shadow: none;
 }
 
-// Groups open on click (devtest). Hover only darkens the text, as devtest does.
 .sidebar-item.ant-btn:not(.sidebar-item-active) {
     transition: color var(--transition-fast);
     cursor: pointer;
@@ -335,7 +316,6 @@
 .sidebar-chevron {
     transition: transform var(--transition-fast);
 
-    // Figma flips the chevron vertically on the open group.
     &-open {
         transform: scaleY(-1);
     }
@@ -391,8 +371,6 @@ a.sidebar-subitem {
     }
 }
 
-// Breadcrumb
-
 .breadcrumb {
     display: inline-block;
     padding: 6px var(--space-3);
@@ -408,7 +386,6 @@ a.sidebar-subitem {
         color: var(--color-text);
     }
 
-    // Earlier pages link back, as in devtest.
     &-link {
         color: inherit;
 

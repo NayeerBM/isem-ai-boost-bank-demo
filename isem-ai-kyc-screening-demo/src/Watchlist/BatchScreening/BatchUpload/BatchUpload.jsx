@@ -19,15 +19,10 @@ import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
 import "../../KycScreening/KycHistory/KycHistory.scss";
 import "./BatchUpload.scss";
 
-// Figma "Batch Screening > Upload" (87940:153754 / 153796 / 153884): Upload
-// Type -> Upload File -> Validation. The error result uses Figma's "Internal
-// Upload > Upload > Error" template, since Batch Screening has none.
 const STEPS = ["Upload Type", "Upload File", "Validation"];
 const SCREEN_TYPES = ["Company", "Watchlist", "No Screening"];
 const OUTPUT_TYPES = ["File", "System", "Both"];
 const TEMPLATE_NOTE = "Template file is downloadable on the overview page.";
-// No validation service here: a file whose name has "error" in it fails, so
-// both results can be shown.
 const ERROR_MESSAGES = [
     "ADD_DEL_MODE is required.",
     "ADD_DEL_MODE expected values are 'ADD', 'DEL' or 'UPDATE'.",
@@ -49,7 +44,6 @@ function Progress({ step }) {
     );
 }
 
-// Three 150x46 choices, the chosen one filled #264886.
 function ChoiceGroup({ id, label, info, options, value, onChange }) {
     return (
         <div className="batch-choice">
@@ -110,7 +104,6 @@ const ERROR_COLUMNS = [
 ];
 
 export default function BatchUpload() {
-    // "?tab=name" uploads to Name Screening; Cancel and Back to Main return there.
     const navigate = useNavigate();
     const [params] = useSearchParams();
     const tabParam = params.get("tab");
@@ -124,7 +117,6 @@ export default function BatchUpload() {
     const [errors, setErrors] = useState([]);
     const [saving, setSaving] = useState(false);
 
-    // Like devtest, Save spins while the file is checked, then shows the result.
     const save = () => {
         setSaving(true);
         setTimeout(validate, ACTION_DELAY);
@@ -201,7 +193,6 @@ export default function BatchUpload() {
                                 accept=".xlsx"
                                 multiple
                                 showUploadList={false}
-                                // Files stay in the browser; only .xlsx is taken, as Figma says.
                                 beforeUpload={(file) => {
                                     if (file.name.toLowerCase().endsWith(".xlsx")) {
                                         setFiles((list) => [...list, file]);

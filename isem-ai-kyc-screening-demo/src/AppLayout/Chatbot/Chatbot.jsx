@@ -3,8 +3,6 @@ import { Button, Input } from "antd";
 import { ChatbotIcon, ChatMinusIcon, ChatRefreshIcon } from "../../assets/SVGIcon/SVGLogo";
 import "./Chatbot.scss";
 
-// AI chat panel, Figma "Expand Panel, Chatbot" (500x450). There is no chat
-// API here: like devtest's AIDA, every question gets the same reply.
 const WELCOME = { from: "bot", text: "Welcome to AI Chatbot. How can I assist you today?" };
 const REPLY = "I'm only able to assist with data and report-related requests. Try prompts "
     + "such as 'Show me the list of staff in PDF' or 'Give me the customer account report "
@@ -18,7 +16,6 @@ export default function Chatbot({ onClose }) {
     const replyTimer = useRef();
     const canSend = draft.trim() !== "";
 
-    // Keep the newest message in view.
     useEffect(() => {
         const list = listRef.current;
         list.scrollTop = list.scrollHeight;
@@ -60,7 +57,6 @@ export default function Chatbot({ onClose }) {
             <ol ref={listRef} className="chatbot-messages" aria-live="polite">
                 {messages.map((message, index) => (
                     <li
-                        // The list only grows or restarts, so the index is stable.
                         key={index}
                         className={`chatbot-message chatbot-message-${message.from}`}
                     >

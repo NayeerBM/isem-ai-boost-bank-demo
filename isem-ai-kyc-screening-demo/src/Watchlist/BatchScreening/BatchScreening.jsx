@@ -32,10 +32,7 @@ import {
 import "../KycScreening/KycHistory/KycHistory.scss";
 import "./BatchScreening.scss";
 
-// Figma table width (1158): below it the table scrolls and Action stays pinned.
 const TABLE_WIDTH = 1158;
-// Columns of the upload template (assumption: Figma only says the template is
-// downloadable from this page).
 const TEMPLATE_HEADER = {
     ubo: "Company Name,Registration No.",
     name: "Name,ID Type,ID Number,Date of Birth,Nationality",
@@ -62,8 +59,6 @@ const COLUMN_DEFS = {
     },
 };
 
-// Figma: 7 columns of 152/153px in the list, 8 of 133/134px in Archived (the
-// first one also holds the 1px card border).
 const VIEW_COLUMNS = {
     list: [
         ["batchId", 152],
@@ -87,7 +82,6 @@ const VIEW_COLUMNS = {
 };
 
 const TAB_KEYS = BATCH_TABS.map((item) => item.key);
-// How long an ingested batch stays In Progress.
 const INGEST_TIME = 4000;
 const VIEWS = ["list", "archived"];
 
@@ -95,7 +89,6 @@ function pick(value, allowed) {
     return allowed.includes(value) ? value : allowed[0];
 }
 
-// Row icon button with an antd tooltip on top (devtest); with "to" it is a router link.
 function ActionButton({ label, tip, children, to, ...props }) {
     const Component = to ? LinkButton : Button;
     return (
@@ -108,9 +101,6 @@ function ActionButton({ label, tip, children, to, ...props }) {
 }
 
 export default function BatchScreening() {
-    // "?tab=name" opens Name Screening, "?view=archived" the Archived list. The
-    // page is keyed by its URL, so a new tab / view also clears search,
-    // filters and paging.
     const [params, setParams] = useSearchParams();
     const tab = pick(params.get("tab"), TAB_KEYS);
     const view = pick(params.get("view"), VIEWS);
@@ -120,10 +110,8 @@ export default function BatchScreening() {
     const [hidden, setHidden] = useState({});
     const [confirm, setConfirm] = useState(null);
     const [preview, setPreview] = useState(null);
-    // Bumped after archive / unarchive so the rows are read again.
     const [version, setVersion] = useState(0);
     const archived = view === "archived";
-    // antd Spin over the table while the list "loads" (devtest).
     const loading = useLoading(`${tab}-${view}-${version}`);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -144,7 +132,6 @@ export default function BatchScreening() {
                 .some((value) => value.toLowerCase().includes(search)));
     }, [source, query, hidden]);
 
-    // Tab and view live in the URL, so Back from Upload returns to them.
     const show = (nextTab, nextView) => {
         const next = {};
         if (nextTab !== TAB_KEYS[0]) next.tab = nextTab;
@@ -163,8 +150,6 @@ export default function BatchScreening() {
         downloadFile(`${row.batchId}_result.csv`, lines.join("\n"));
     };
 
-    // devtest "Ingest": starts screening a Pending file. With no server here,
-    // the batch finishes after a few seconds.
     const ingest = (row) => {
         setBatchStatus(tab, row.key, BATCH_STATUS.inProgress);
         setVersion((value) => value + 1);
@@ -206,7 +191,6 @@ export default function BatchScreening() {
                 </ActionButton>
             );
         }
-        // Error: view the uploaded file.
         return (
             <ActionButton label={`View ${row.fileName}`} tip="View File" onClick={() => setPreview(row)}>
                 <FileScanIcon />
@@ -241,7 +225,6 @@ export default function BatchScreening() {
             if (action === "archive") archiveBatch(tab, row.key);
             else unarchiveBatch(tab, row.key);
             setVersion((value) => value + 1);
-            // antd message at the top centre, like devtest's "Updated successfully.".
             message.success(action === "archive" ? "Archived successfully." : "Unarchived successfully.");
         }
         setConfirm(null);
@@ -289,8 +272,6 @@ export default function BatchScreening() {
                         setPage(1);
                     }}
                 />
-                {/* Figma "Batch Screening > Archived": the icon turns red on a pink pill. */}
-                {/* Tooltips on top, with devtest's wording. */}
                 <Tooltip title={archived ? "Hide Archived" : "Show Archived"}>
                     <Button
                         type="text"

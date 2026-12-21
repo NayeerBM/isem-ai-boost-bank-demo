@@ -1,12 +1,7 @@
-// Batch Screening > Upload (Figma 87940:153754 / 153796 / 153884).
-
 .batch-upload {
-    // Steps 30px under the breadcrumb (y 150), the form 30px under them (y 213).
     padding-top: 30px;
 }
 
-// Steps: 12px dots 172px apart, joined by 160px lines; labels 6px below.
-// Figma centres the bar 4px right of the content centre.
 .batch-progress {
     position: relative;
     left: 4px;
@@ -24,7 +19,6 @@
         gap: 6px;
         width: 172px;
 
-        // Line to the next dot.
         &:not(:last-child)::after {
             position: absolute;
             top: 5.5px;
@@ -47,7 +41,6 @@
         background: var(--color-border);
     }
 
-    // Current: #264886 ring around a white centre, with Figma's Highlight glow.
     &-current &-dot {
         border: 2px solid var(--color-link);
         background: var(--color-surface);
@@ -69,13 +62,11 @@
         color: var(--color-link);
     }
 
-    // Figma bolds the current label on Upload Type (500 on the other frames).
     &-current &-label {
         font-weight: 700;
     }
 }
 
-// Title + note on the left (250 wide), the form from x 592 (330 in).
 .batch-upload-section {
     display: flex;
     gap: 80px;
@@ -134,7 +125,6 @@
         gap: 10px;
     }
 
-    // 150x46, 1px #D9D9D9 inside stroke; chosen = #264886 fill, white 600.
     &-option.ant-btn {
         width: 150px;
         height: 46px;
@@ -168,12 +158,10 @@
     }
 }
 
-// Upload File: 828 wide drop zone, the KYC upload component.
 .batch-upload-files {
     width: 100%;
 }
 
-// Cancel/Back + Next/Save: 100x46, 10px apart, 20px under the form, right.
 .batch-upload-buttons {
     display: flex;
     justify-content: flex-end;
@@ -187,8 +175,6 @@
     }
 }
 
-// Result card: 1158 wide, 1px border, radius 16. Icon 80px at y 45, title
-// at 134.5, text at 167.5, then the button 20px below.
 .batch-result {
     display: flex;
     flex-direction: column;
@@ -227,7 +213,6 @@
     }
 }
 
-// Error table: 1078 wide (40px in from the card), File Name 205px.
 .batch-error-table {
     width: 1078px;
     max-width: 100%;

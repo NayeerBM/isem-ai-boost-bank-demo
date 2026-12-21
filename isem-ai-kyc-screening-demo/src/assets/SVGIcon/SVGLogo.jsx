@@ -1,5 +1,3 @@
-// Sidebar Dashboard (vuesax/outline/home-2)
-// Not used yet: sidebar item shown like Figma, page not built.
 export function HomeIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -9,8 +7,6 @@ export function HomeIcon({ width = 20, height = 20, color = "#7F7F7F", ...props 
     );
 }
 
-// Sidebar Portfolio (briefcase)
-// Not used yet: sidebar item shown like Figma, page not built.
 export function BriefcaseIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -19,8 +15,6 @@ export function BriefcaseIcon({ width = 20, height = 20, color = "#7F7F7F", ...p
     );
 }
 
-// Sidebar Onboard (archive)
-// Not used yet: sidebar item shown like Figma, page not built.
 export function ArchiveIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -31,8 +25,6 @@ export function ArchiveIcon({ width = 20, height = 20, color = "#7F7F7F", ...pro
     );
 }
 
-// Sidebar Client Profile (proicons:folder)
-// Not used yet: sidebar item shown like Figma, page not built.
 export function FolderIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -41,7 +33,6 @@ export function FolderIcon({ width = 20, height = 20, color = "#7F7F7F", ...prop
     );
 }
 
-// Sidebar Watchlist (alert-circle)
 export function AlertCircleIcon({ width = 20, height = 20, color = "#AA263C", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -53,8 +44,6 @@ export function AlertCircleIcon({ width = 20, height = 20, color = "#AA263C", ..
     );
 }
 
-// Sidebar Tx Monitoring (group)
-// Not used yet: sidebar item shown like Figma, page not built.
 export function TxMonitoringIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -68,8 +57,6 @@ export function TxMonitoringIcon({ width = 20, height = 20, color = "#7F7F7F", .
     );
 }
 
-// Sidebar Tx Screening (card)
-// Not used yet: sidebar item shown like Figma, page not built.
 export function CardIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -81,8 +68,6 @@ export function CardIcon({ width = 20, height = 20, color = "#7F7F7F", ...props 
     );
 }
 
-// Sidebar Fraud (eye)
-// Not used yet: sidebar item shown like Figma, page not built.
 export function EyeIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -92,8 +77,6 @@ export function EyeIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }
     );
 }
 
-// Sidebar Reports (clipboard-list)
-// Not used yet: sidebar item shown like Figma, page not built.
 export function ClipboardListIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -102,8 +85,6 @@ export function ClipboardListIcon({ width = 20, height = 20, color = "#7F7F7F", 
     );
 }
 
-// Sidebar item chevron-down (14px)
-// Not used yet: expand arrow only works for Watchlist; other items have no sub-menu yet.
 export function ChevronDownIcon({ width = 14, height = 14, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -112,8 +93,6 @@ export function ChevronDownIcon({ width = 14, height = 14, color = "#7F7F7F", ..
     );
 }
 
-// Header notifications (bell)
-// Not used yet: header button has no Figma target, no action.
 export function BellIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -123,8 +102,6 @@ export function BellIcon({ width = 20, height = 20, color = "#7F7F7F", ...props 
     );
 }
 
-// Header AI chat (message)
-// Not used yet: header button has no Figma target, no action.
 export function MessageIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -135,8 +112,6 @@ export function MessageIcon({ width = 20, height = 20, color = "#7F7F7F", ...pro
     );
 }
 
-// Header more apps (grid)
-// Not used yet: header button has no Figma target, no action.
 export function AppsIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -145,8 +120,6 @@ export function AppsIcon({ width = 20, height = 20, color = "#7F7F7F", ...props 
     );
 }
 
-// Header user pill chevron-down (12px)
-// Not used yet: header button has no Figma target, no action.
 export function UserMenuChevronIcon({ width = 12, height = 12, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -155,7 +128,6 @@ export function UserMenuChevronIcon({ width = 12, height = 12, color = "#7F7F7F"
     );
 }
 
-// Name Screening settings (icon-park-outline:setting-config)
 export function SettingConfigIcon({ width = 20, height = 20, color = "#161419", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -164,7 +136,6 @@ export function SettingConfigIcon({ width = 20, height = 20, color = "#161419", 
     );
 }
 
-// Collapsed section toggle (ic:round-plus)
 export function PlusIcon({ width = 14, height = 14, color = "#161419", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -173,7 +144,6 @@ export function PlusIcon({ width = 14, height = 14, color = "#161419", ...props 
     );
 }
 
-// Table header sort (mynaui:chevron-up-down-solid)
 export function SortIcon({ width = 18, height = 18, color = "#BFBFBF", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -182,8 +152,6 @@ export function SortIcon({ width = 18, height = 18, color = "#BFBFBF", ...props 
     );
 }
 
-// Table action (eye, 18px)
-// Not used yet: History row view has no Figma target, no action.
 export function ViewIcon({ width = 18, height = 18, color = "#161419", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -193,8 +161,6 @@ export function ViewIcon({ width = 18, height = 18, color = "#161419", ...props 
     );
 }
 
-// Table filter button (mynaui:filter)
-// Not used yet: History filter has no Figma target, no action.
 export function FilterIcon({ width = 20, height = 20, color = "#161419", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -203,7 +169,6 @@ export function FilterIcon({ width = 20, height = 20, color = "#161419", ...prop
     );
 }
 
-// Table search box (search)
 export function SearchIcon({ width = 20, height = 20, color = "#161419", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -213,7 +178,6 @@ export function SearchIcon({ width = 20, height = 20, color = "#161419", ...prop
     );
 }
 
-// Pagination previous (ic_Chevron Left)
 export function ChevronLeftIcon({ width = 24, height = 24, color = "#D9D9D9", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -222,7 +186,6 @@ export function ChevronLeftIcon({ width = 24, height = 24, color = "#D9D9D9", ..
     );
 }
 
-// Pagination next (ic_Chevron Right)
 export function ChevronRightIcon({ width = 24, height = 24, color = "#BFBFBF", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -231,7 +194,6 @@ export function ChevronRightIcon({ width = 24, height = 24, color = "#BFBFBF", .
     );
 }
 
-// Page size dropdown chevron-down (12px)
 export function SelectChevronIcon({ width = 12, height = 12, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -240,8 +202,6 @@ export function SelectChevronIcon({ width = 12, height = 12, color = "#7F7F7F", 
     );
 }
 
-// Document Type card: Company Profile (reicon:office)
-// Paths copied unchanged from the Figma section SVG; the viewBox points at the 24px icon frame.
 export function OfficeIcon({ width = 24, height = 24, color = "#264886", ...props }) {
     return (
         <svg width={width} height={height} viewBox="20.328 21 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -250,8 +210,6 @@ export function OfficeIcon({ width = 24, height = 24, color = "#264886", ...prop
     );
 }
 
-// Document Type card: Business Profile (file-text)
-// Paths copied unchanged from the Figma section SVG; the viewBox points at the 24px icon frame.
 export function FileTextIcon({ width = 24, height = 24, color = "#264886", ...props }) {
     return (
         <svg width={width} height={height} viewBox="294.328 21 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -264,8 +222,6 @@ export function FileTextIcon({ width = 24, height = 24, color = "#264886", ...pr
     );
 }
 
-// Document Type card: Shareholder Analysis (iconoven:org-chart), grey because the card is disabled
-// Paths copied unchanged from the Figma section SVG; the viewBox points at the 24px icon frame.
 export function OrgChartIcon({ width = 24, height = 24, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="569.328 21 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -278,7 +234,6 @@ export function OrgChartIcon({ width = 24, height = 24, color = "#7F7F7F", ...pr
     );
 }
 
-// Search chips Edit link (tabler:edit, 20px)
 export function EditIcon({ width = 20, height = 20, color = "#264886", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -289,9 +244,6 @@ export function EditIcon({ width = 20, height = 20, color = "#264886", ...props 
     );
 }
 
-// Expanded section toggle (fluent:subtract-16-filled)
-// Path copied unchanged from the Figma 24px button SVG; the viewBox points at the 14px icon frame
-// (the button draws the #FAFAFA circle).
 export function SubtractIcon({ width = 14, height = 14, color = "#161419", ...props }) {
     return (
         <svg width={width} height={height} viewBox="5 5 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -300,7 +252,6 @@ export function SubtractIcon({ width = 14, height = 14, color = "#161419", ...pr
     );
 }
 
-// Section dropdown chevron-down (20px, stroke 1.5)
 export function DropdownChevronIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -309,7 +260,6 @@ export function DropdownChevronIcon({ width = 20, height = 20, color = "#7F7F7F"
     );
 }
 
-// Date picker suffix (tabler calendar, 20px)
 export function CalendarIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -323,7 +273,6 @@ export function CalendarIcon({ width = 20, height = 20, color = "#7F7F7F", ...pr
     );
 }
 
-// ID Reference info (alert-circle turned upside down, 15px)
 export function InfoCircleIcon({ width = 15, height = 15, color = "#7F7F7F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -335,8 +284,6 @@ export function InfoCircleIcon({ width = 15, height = 15, color = "#7F7F7F", ...
     );
 }
 
-// Search Image upload illustration (pic, 64x70)
-// Paths copied unchanged from the Figma upload box SVG; the viewBox points at the pic frame.
 export function UploadPicIcon({ width = 64, height = 70, ...props }) {
     return (
         <svg width={width} height={height} viewBox="267 45 64 70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -427,7 +374,6 @@ export function UploadPicIcon({ width = 64, height = 70, ...props }) {
     );
 }
 
-// Search Image attached file remove (delete, 7.2x8 clipped in an 8px box)
 export function DeleteIcon({ width = 8, height = 8, color = "#161419", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -443,8 +389,6 @@ export function DeleteIcon({ width = 8, height = 8, color = "#161419", ...props 
     );
 }
 
-// Multiple Name row remove (cancel, 20px white circle with a 1px #09285F cross)
-// Paths copied unchanged from the Figma frame SVG; the viewBox points at the 20px button.
 export function CancelIcon({ width = 20, height = 20, color = "#09285F", ...props }) {
     return (
         <svg width={width} height={height} viewBox="1401 348 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -455,7 +399,6 @@ export function CancelIcon({ width = 20, height = 20, color = "#09285F", ...prop
     );
 }
 
-// sidebar Collapse / Expand button: Figma SVG, unchanged (viewBox crops the exported frame)
 export function SidebarCollapseIcon(props) {
     return (
         <svg width="20" height="20" viewBox="28 912 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -465,7 +408,6 @@ export function SidebarCollapseIcon(props) {
     );
 }
 
-// more menu: People: Figma SVG, unchanged (viewBox crops the exported frame)
 export function PeopleIcon(props) {
     return (
         <svg width="20" height="20" viewBox="103 53 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -475,7 +417,6 @@ export function PeopleIcon(props) {
     );
 }
 
-// more menu: App Center: Figma SVG, unchanged (viewBox crops the exported frame)
 export function AppCenterIcon(props) {
     return (
         <svg width="20" height="20" viewBox="155 53 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -484,7 +425,6 @@ export function AppCenterIcon(props) {
     );
 }
 
-// more menu: Settings: Figma SVG, unchanged (viewBox crops the exported frame)
 export function SettingsIcon(props) {
     return (
         <svg width="20" height="20" viewBox="103 121 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -494,7 +434,6 @@ export function SettingsIcon(props) {
     );
 }
 
-// more menu: Guidebook: Figma SVG, unchanged (viewBox crops the exported frame)
 export function GuidebookIcon(props) {
     return (
         <svg width="20" height="20" viewBox="155 121 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -504,7 +443,6 @@ export function GuidebookIcon(props) {
     );
 }
 
-// user menu: user id row: Figma SVG, unchanged (viewBox crops the exported frame)
 export function UserMenuUserIcon(props) {
     return (
         <svg width="12" height="12" viewBox="1320 197 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -514,7 +452,6 @@ export function UserMenuUserIcon(props) {
     );
 }
 
-// user menu: department row: Figma SVG, unchanged (viewBox crops the exported frame)
 export function UserMenuBriefcaseIcon(props) {
     return (
         <svg width="12" height="12" viewBox="1320 219 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -523,7 +460,6 @@ export function UserMenuBriefcaseIcon(props) {
     );
 }
 
-// user menu: branch row: Figma SVG, unchanged (viewBox crops the exported frame)
 export function UserMenuMapPinIcon(props) {
     return (
         <svg width="12" height="12" viewBox="1320 241 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -533,7 +469,6 @@ export function UserMenuMapPinIcon(props) {
     );
 }
 
-// user menu: Log Out: Figma SVG, unchanged (viewBox crops the exported frame)
 export function LogOutIcon(props) {
     return (
         <svg width="12" height="12" viewBox="1322 306 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -542,7 +477,6 @@ export function LogOutIcon(props) {
     );
 }
 
-// chatbot header: Figma SVG, unchanged (viewBox crops the exported frame)
 export function ChatbotIcon(props) {
     return (
         <svg width="20" height="20" viewBox="1146 56.5 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -553,7 +487,6 @@ export function ChatbotIcon(props) {
     );
 }
 
-// chatbot header: refresh: Figma SVG, unchanged (viewBox crops the exported frame)
 export function ChatRefreshIcon(props) {
     return (
         <svg width="14" height="14" viewBox="1563 59 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -562,7 +495,6 @@ export function ChatRefreshIcon(props) {
     );
 }
 
-// chatbot header: minimise: Figma SVG, unchanged (viewBox crops the exported frame)
 export function ChatMinusIcon(props) {
     return (
         <svg width="14" height="14" viewBox="1593 59 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -571,7 +503,6 @@ export function ChatMinusIcon(props) {
     );
 }
 
-// Batch Screening toolbar: Upload (mynaui:upload): Figma SVG, unchanged (viewBox crops the exported frame)
 export function BatchUploadIcon(props) {
     return (
         <svg width="20" height="20" viewBox="1349 197 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -580,7 +511,6 @@ export function BatchUploadIcon(props) {
     );
 }
 
-// Batch Screening toolbar: template (proicons:document): Figma SVG, unchanged (viewBox crops the exported frame)
 export function TemplateDocumentIcon(props) {
     return (
         <svg width="20" height="20" viewBox="1315 197 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -590,7 +520,6 @@ export function TemplateDocumentIcon(props) {
     );
 }
 
-// Batch Screening toolbar: Archive: Figma SVG, unchanged (viewBox crops the exported frame)
 export function BatchArchiveToolIcon(props) {
     return (
         <svg width="20" height="20" viewBox="1281 197 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -601,7 +530,6 @@ export function BatchArchiveToolIcon(props) {
     );
 }
 
-// Batch row action: view file (lucide:file-scan): Figma SVG, unchanged (viewBox crops the exported frame)
 export function FileScanIcon(props) {
     return (
         <svg width="18" height="18" viewBox="1366 306 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -611,7 +539,6 @@ export function FileScanIcon(props) {
     );
 }
 
-// Batch row action: in progress (icon-park-outline:loading-one): Figma SVG, unchanged (viewBox crops the exported frame; gradient id renamed)
 export function LoadingIcon(props) {
     return (
         <svg width="18" height="18" viewBox="1366 438 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -626,7 +553,6 @@ export function LoadingIcon(props) {
     );
 }
 
-// Batch row action: download (file-download): Figma SVG, unchanged (viewBox crops the exported frame)
 export function FileDownloadIcon(props) {
     return (
         <svg width="18" height="18" viewBox="1353.5 570 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -638,7 +564,6 @@ export function FileDownloadIcon(props) {
     );
 }
 
-// Batch row action: archive: Figma SVG, unchanged (viewBox crops the exported frame)
 export function RowArchiveIcon(props) {
     return (
         <svg width="18" height="18" viewBox="1378.5 570 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -649,7 +574,6 @@ export function RowArchiveIcon(props) {
     );
 }
 
-// Batch upload: All Done (Color/Tick): Figma SVG, unchanged (viewBox crops the exported frame)
 export function UploadDoneIcon(props) {
     return (
         <svg width="80" height="80" viewBox="801 257.74 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -660,7 +584,6 @@ export function UploadDoneIcon(props) {
     );
 }
 
-// Upload validation: Error Found (Color/Exclamation point, Internal Upload template): Figma SVG, unchanged (viewBox crops the exported frame)
 export function UploadErrorIcon(props) {
     return (
         <svg width="80" height="80" viewBox="801 258 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -671,7 +594,6 @@ export function UploadErrorIcon(props) {
     );
 }
 
-// Upload steps: finished step (tick + charm:tick): Figma SVG, unchanged (viewBox crops the exported frame)
 export function StepDoneIcon(props) {
     return (
         <svg width="12" height="12" viewBox="667 150 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -681,7 +603,6 @@ export function StepDoneIcon(props) {
     );
 }
 
-// File preview header: Print (flowbite:printer-outline): Figma "Case Workflow > File Preview" SVG, unchanged (viewBox crops the exported frame)
 export function PreviewPrintIcon(props) {
     return (
         <svg width="28" height="28" viewBox="667 21 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -690,7 +611,6 @@ export function PreviewPrintIcon(props) {
     );
 }
 
-// File preview header: Download: Figma "Case Workflow > File Preview" SVG, unchanged (viewBox crops the exported frame)
 export function PreviewDownloadIcon(props) {
     return (
         <svg width="20" height="20" viewBox="715 25 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -699,7 +619,6 @@ export function PreviewDownloadIcon(props) {
     );
 }
 
-// File preview header: Delete: Figma "Case Workflow > File Preview" SVG, unchanged (viewBox crops the exported frame)
 export function PreviewDeleteIcon(props) {
     return (
         <svg width="18.2" height="20" viewBox="754.9 25 18.2 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -708,7 +627,6 @@ export function PreviewDeleteIcon(props) {
     );
 }
 
-// File preview header: close (cancel): Figma "Case Workflow > File Preview" SVG, unchanged (viewBox crops the exported frame)
 export function PreviewCloseIcon(props) {
     return (
         <svg width="30" height="30" viewBox="1390 19 30 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -718,7 +636,6 @@ export function PreviewCloseIcon(props) {
     );
 }
 
-// File preview: zoom in (plus): Figma "Case Workflow > File Preview" SVG, unchanged (viewBox crops the exported frame)
 export function ZoomInIcon(props) {
     return (
         <svg width="40" height="40" viewBox="1370 813 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -728,7 +645,6 @@ export function ZoomInIcon(props) {
     );
 }
 
-// File preview: zoom out (minus): Figma "Case Workflow > File Preview" SVG, unchanged (viewBox crops the exported frame)
 export function ZoomOutIcon(props) {
     return (
         <svg width="40" height="40" viewBox="1370 863 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>

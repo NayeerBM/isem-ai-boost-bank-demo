@@ -15,14 +15,10 @@ import "../KycScreening/KycHistory/KycHistory.scss";
 import "../BatchScreening/BatchScreening.scss";
 import "./QuestnetScreening.scss";
 
-// Questnet Screening list (Figma V2.1.0 "Questnet Screening", 83247:266381):
-// toolbar (search, filter, New Screening), table 1158 wide, pagination.
-
 const TABLE_WIDTH = 1158;
 
 const byText = (key) => (a, b) => String(a[key]).localeCompare(String(b[key]));
 
-// Figma column widths; the first one also holds the 1px card border.
 const COLUMNS = [
     ["orderId", "Order ID", 100],
     ["requestedDate", "Requested Date", 130, (a, b) => a.requestedAt - b.requestedAt],
@@ -36,7 +32,6 @@ const COLUMNS = [
 
 const SEARCH_KEYS = COLUMNS.map(([key]) => key);
 
-// Row icon button with an antd tooltip on top (devtest); with "to" it is a router link.
 function ActionButton({ label, tip, children, to, ...props }) {
     const Component = to ? LinkButton : Button;
     return (
@@ -53,7 +48,6 @@ export default function QuestnetScreening() {
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
     const [hidden, setHidden] = useState({});
-    // antd Spin over the table while the list "loads" (devtest).
     const loading = useLoading("questnet");
     const source = getScreenings();
 
@@ -79,7 +73,6 @@ export default function QuestnetScreening() {
             width,
             sorter: sorter ?? byText(key),
             ellipsis: { showTitle: false },
-            // Long names are cut with "..." and shown in full in a tooltip.
             render: (value) => <Tooltip title={value} placement="topLeft">{value}</Tooltip>,
         })),
         {

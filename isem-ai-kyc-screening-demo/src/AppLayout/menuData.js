@@ -11,10 +11,6 @@ import {
 } from "../assets/SVGIcon/SVGLogo";
 import { BATCH_SCREENING_PATH, KYC_SCREENING_PATH, QUESTNET_SCREENING_PATH } from "../routePaths";
 
-// Sidebar in Figma order. Sub pages and their URLs are devtest's (main.js
-// menu, 2026-12-18); only KYC Screening is built, the others open an empty
-// page. crumb: the first breadcrumb on their pages, as devtest names the module.
-// Figma draws Dashboard without a chevron, so it has none (it still opens).
 export const MENU = [
     {
         label: "Dashboard",
@@ -65,7 +61,6 @@ export const MENU = [
         label: "Watchlist",
         crumb: "Watchlist Monitoring",
         Icon: AlertCircleIcon,
-        // Figma's list; Questnet Screening is not in devtest, its URL follows the others.
         children: [
             { label: "Case Workflow", path: "/watchlist/case-workflow" },
             { label: "KYC Screening", path: KYC_SCREENING_PATH },
@@ -99,8 +94,6 @@ export const MENU = [
         label: "Fraud",
         crumb: "Fraud Monitoring",
         Icon: EyeIcon,
-        // Fraud is only in Figma; devtest has just its settings
-        // ("/settings/fraud-monitoring/..."), so this URL follows that name.
         children: [
             { label: "Case Workflow", path: "/fraud-monitoring/case-workflow" },
         ],
@@ -117,7 +110,6 @@ export const MENU = [
     },
 ];
 
-// Group that holds a page, by the page's sidebar path.
 export function findGroup(path) {
     return MENU.find((group) => group.children.some((child) => child.path === path));
 }

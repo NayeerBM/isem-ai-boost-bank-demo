@@ -18,9 +18,6 @@ import UboConfirmModal from "./UboConfirmModal";
 import useLoading from "../../../hooks/useLoading";
 import "./UboMatchSelection.scss";
 
-// UBO Match Selection (Figma "UBO Screening > Match Selection"): pick one
-// match record and one document type. Opened from History > UBO (eye icon).
-
 const BACK_PATH = withQuery(KYC_SCREENING_PATH, { tab: "history", type: "ubo" });
 const NEW_SEARCH_PATH = withQuery(KYC_SCREENING_PATH, { tab: "search" });
 
@@ -86,7 +83,6 @@ function DocumentTypeCard({ type, selected, onSelect }) {
                         <span className="ubo-document-card-price-label">Total Deductible Credit</span>
                         <span className="ubo-document-card-price-value">{credit}</span>
                     </div>
-                    {/* The sample page is not built yet; the link already opens its URL. */}
                     <LinkButton
                         type="link"
                         className="ubo-document-card-sample"
@@ -102,7 +98,6 @@ function DocumentTypeCard({ type, selected, onSelect }) {
 }
 
 export default function UboMatchSelection() {
-    // antd Spin over the table while the matches "load" (devtest).
     const loading = useLoading("matches");
     const navigate = useNavigate();
     const [params] = useSearchParams();
@@ -223,7 +218,6 @@ export default function UboMatchSelection() {
                         )}
             </div>
 
-            {/* Proceed opens Search Results, which is an empty page until it is built. */}
             <UboConfirmModal
                 open={confirmOpen}
                 onChange={() => setConfirmOpen(false)}

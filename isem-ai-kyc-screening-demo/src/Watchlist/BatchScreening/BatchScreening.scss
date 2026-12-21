@@ -1,11 +1,7 @@
-// Batch Screening list (Figma "Batch Screening", 87940:153194): tabs, toolbar
-// (search, filter, archive, template, Upload), table 1158 wide, pagination.
-
 .batch-screening {
     margin-top: var(--space-4);
 }
 
-// Tabs: 14px/600, padding 8px 16px; Figma hug widths 135 and 145.
 .batch-tab.ant-btn {
     font-size: var(--font-size-title);
     font-weight: 600;
@@ -21,7 +17,6 @@
     min-width: 145px;
 }
 
-// Archive and template buttons: 30px pills like Filter.
 .batch-tool.ant-btn {
     &.batch-tool-active,
     &.batch-tool-active:hover,
@@ -34,8 +29,6 @@
     }
 }
 
-// Upload: 76x30 pill, 20px icon + 12px label 4px apart. antd styles link
-// buttons as inline-block with their own padding, hence the toolbar scope.
 .batch-toolbar .batch-upload-button.ant-btn {
     display: inline-flex;
     width: 76px;
@@ -68,7 +61,6 @@
     }
 }
 
-// Status chips: 4px 8px, radius 8, 12px/500 white.
 .batch-status.ant-tag {
     margin: 0;
     padding: 4px 8px;
@@ -102,7 +94,6 @@
 }
 
 .batch-table {
-    // Action: 18px icons, 7px apart, centred in the 90px column.
     td.batch-action-cell {
         .ant-table-cell-content,
         & {
@@ -146,8 +137,7 @@
         animation: batch-spin 1.2s linear infinite;
     }
 
-    // 12px before the next column when text is cut with "..."; scoped like
-    // KycHistory's cell padding so it wins over it.
+    // Scoped like KycHistory's cell padding so it wins over it.
     .ant-table-tbody > tr > td.ant-table-cell-ellipsis:not(:first-child) {
         padding-right: var(--space-3);
     }

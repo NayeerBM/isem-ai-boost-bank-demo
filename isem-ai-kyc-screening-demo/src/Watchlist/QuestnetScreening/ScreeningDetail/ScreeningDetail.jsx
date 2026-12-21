@@ -18,13 +18,8 @@ import "../../KycScreening/KycHistory/KycHistory.scss";
 import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
 import "./ScreeningDetail.scss";
 
-// Screening Detail (Figma V2.1.0, four frames 83247:267224 / 267334 / 267446 /
-// 267619): search record chips, Company Details card, four tabs, then the
-// tables of the open tab, each with its own search and filter.
-
 const DATE = /^(\d{2})-(\d{2})-(\d{4})$/;
 
-// Sorts dd-mm-yyyy dates by date, "1,234" amounts by value, the rest as text.
 function compare(a = "", b = "") {
     const [da, db] = [DATE.exec(a), DATE.exec(b)];
     if (da && db) return `${da[3]}${da[2]}${da[1]}`.localeCompare(`${db[3]}${db[2]}${db[1]}`);
@@ -33,8 +28,6 @@ function compare(a = "", b = "") {
     return String(a).localeCompare(String(b));
 }
 
-// Columns as [key, title, width]. Figma only draws Former Name and Auditor of
-// the two-column sub tabs; the others use the same layout with their own titles.
 const TWO = (first, second) => [[first[0], first[1], 579], [second[0], second[1], 579]];
 const TABLES = {
     formerName: { columns: TWO(["name", "Former Name"], ["date", "Effective Date"]) },
@@ -72,7 +65,6 @@ const TABLES = {
     },
 };
 
-// A Figma tab bar: the grey 40px strip with 36px chips (kyc-segment).
 function SegmentTabs({ label, items, value, onChange, className }) {
     return (
         <div className={`kyc-segment ${className}`} role="tablist" aria-label={label}>
@@ -95,11 +87,9 @@ function SegmentTabs({ label, items, value, onChange, className }) {
     );
 }
 
-// Search + filter (right aligned), then the table; no pagination in Figma.
 function DetailTable({ name, table, rows }) {
     const [query, setQuery] = useState("");
     const [hidden, setHidden] = useState({});
-    // antd Spin while the tab's rows "load" (devtest).
     const loading = useLoading(name);
     const keys = table.columns.map(([key]) => key);
 
@@ -157,8 +147,6 @@ function pick(value, items) {
 }
 
 export default function ScreeningDetail() {
-    // ?orderId=…&entity=1&tab=related&sub=officer: tabs live in the URL, so
-    // Back and a copied link keep them.
     const [params, setParams] = useSearchParams();
     const order = findScreening(params.get("orderId"));
     const entityIndex = Math.min(Number(params.get("entity")) || 0, (order?.entities.length ?? 1) - 1);
@@ -166,7 +154,6 @@ export default function ScreeningDetail() {
     const subTabs = tab === "more" ? MORE_TABS : RELATED_TABS;
     const sub = pick(params.get("sub"), subTabs);
     const entity = order?.entities[entityIndex];
-    // Seeded, so building it on each render gives the same record.
     const record = entity ? getCompanyRecord(entity) : null;
 
     if (!order) {
@@ -204,7 +191,6 @@ export default function ScreeningDetail() {
                 <h3 className="text-title questnet-record-title">Search Record</h3>
                 <div className="questnet-record-rows">
                     {order.entities.map((item, index) => {
-                        // With two companies, the chips pick whose details are shown.
                         const several = order.entities.length > 1;
                         const active = index === entityIndex;
                         return (

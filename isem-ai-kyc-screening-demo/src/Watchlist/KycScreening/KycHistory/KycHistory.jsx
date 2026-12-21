@@ -19,12 +19,10 @@ const ACTION_COLUMN = {
     title: "Action",
     width: 90,
     align: "center",
-    // Stays in view when the table scrolls sideways (zoomed in, narrow window).
     fixed: "right",
     className: "kyc-history-action",
 };
 
-// Figma table width (1158): below it the table scrolls and Action stays pinned.
 const TABLE_WIDTH = 1158;
 
 const COLUMNS = [
@@ -62,7 +60,6 @@ const COLUMNS = [
 ];
 
 const ACTION_RENDER = {
-    // Opens Match Selection with the row's search values.
     ubo: (_, row) => (
         <Tooltip title="View">
             <LinkButton
@@ -75,7 +72,6 @@ const ACTION_RENDER = {
             </LinkButton>
         </Tooltip>
     ),
-    // Opens the Name search results URL (empty page until it is built).
     name: (_, row) => (
         <Tooltip title="View">
             <LinkButton
@@ -90,7 +86,6 @@ const ACTION_RENDER = {
     ),
 };
 
-// "type=name" in the URL opens the Name Screening list; UBO otherwise.
 function pickHistoryTab(type) {
     return HISTORY_TABS.some((item) => item.key === type) ? type : HISTORY_TABS[0].key;
 }
@@ -102,7 +97,6 @@ export default function KycHistory() {
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
     const [hidden, setHidden] = useState({});
-    // antd Spin over the table while a tab "loads" (devtest).
     const loading = useLoading(tab);
     const filterGroups = useMemo(() => [
         { key: "status", label: "Document Status" },
@@ -181,7 +175,6 @@ export default function KycHistory() {
                 columns={columns}
                 dataSource={rows}
                 tableLayout="fixed"
-                // antd's sorter tooltip stays on (devtest: "Click to sort ascending").
                 scroll={{ x: TABLE_WIDTH }}
                 pagination={{ current: page, pageSize, position: ["none"] }}
                 onChange={(_, __, ___, extra) => {

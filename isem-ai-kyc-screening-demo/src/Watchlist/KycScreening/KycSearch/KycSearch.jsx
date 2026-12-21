@@ -31,7 +31,6 @@ import { withQuery } from "../../../utils/withQuery";
 import samplePassport from "../../../assets/images/sample-passport.png";
 import "./KycSearch.scss";
 
-// Label above a 46px control; children replace the default text input.
 function Field({ id, label, children, ...inputProps }) {
     return (
         <div className="kyc-field">
@@ -82,9 +81,6 @@ function SwitchRow({ id, label, checked, onChange, className = "" }) {
     );
 }
 
-// Figma "Multiple Name": two numbered name rows, each removable, plus an add link.
-// Devtest has no multiple name yet, so the behaviour follows Figma. The switch stays
-// 16px below Name as in "Search > Name" (the older "Multiple Name" frame has 17px).
 function MultipleNameFields() {
     const [rows, setRows] = useState([1, 2]);
     const [nextId, setNextId] = useState(3);
@@ -114,8 +110,6 @@ function MultipleNameFields() {
     );
 }
 
-// Field lists and options follow devtest; sizes follow the Figma Expanded frame.
-// One ID set; suffix keeps the field ids unique when Multiple ID shows two sets.
 function IdFields({ suffix = "" }) {
     const [sampleOpen, setSampleOpen] = useState(false);
     return (
@@ -126,7 +120,6 @@ function IdFields({ suffix = "" }) {
                 label={(
                     <span className="kyc-label-info">
                         ID Reference
-                        {/* Like devtest, the icon opens a sample passport that shows where each number is. */}
                         <Button
                             type="text"
                             className="kyc-info-button"
@@ -154,8 +147,6 @@ function IdFields({ suffix = "" }) {
     );
 }
 
-// Figma "Multiple ID": the switch turns the ID set into two "Identification" cards.
-// Figma has no way to add a third card, so there are two.
 const IDENTIFICATIONS = [1, 2];
 
 function SearchIdFields() {
@@ -200,7 +191,6 @@ function SearchFilterFields() {
 }
 
 function CategoryFilterFields() {
-    // Figma draws the switch on; devtest starts it off, which is the behaviour we keep.
     const [suspended, setSuspended] = useState(false);
     return (
         <div className="kyc-fields">
@@ -232,7 +222,6 @@ function SearchImageUpload() {
                 accept=".jpg,.jpeg,.png"
                 multiple
                 showUploadList={false}
-                // Files stay in the browser until the search API exists.
                 beforeUpload={(file) => {
                     setFiles((list) => [...list, file.name]);
                     return false;
@@ -278,7 +267,6 @@ function ScreeningPurposeFields() {
                 onChange={setPurpose}
                 showSearch={false}
             />
-            {/* As in devtest, "Specify Others" only shows while Purpose is Others. */}
             {purpose === "Others" && <Field id="kyc-purpose-other" label="Specify Others" />}
         </div>
     );
@@ -331,7 +319,6 @@ function NameSettings({ settings, onChange }) {
 
 export default function KycSearch() {
     const navigate = useNavigate();
-    // The UBO and Name cards are switched on and off independently.
     const [uboEnabled, setUboEnabled] = useState(true);
     const [nameEnabled, setNameEnabled] = useState(false);
     const [multipleName, setMultipleName] = useState(false);
@@ -347,18 +334,14 @@ export default function KycSearch() {
     const [search, setSearch] = useState({ company: "", registrationNo: "", name: "" });
     const setValue = (key) => (event) => setSearch((values) => ({ ...values, [key]: event.target.value }));
 
-    // Like devtest, Search stays off until a switched-on card has a name to search.
     const uboReady = uboEnabled && search.company.trim() !== "";
     const nameReady = nameEnabled && search.name.trim() !== "";
-    // Like devtest, Search spins while the search runs, then opens the results.
     const [searching, setSearching] = useState(false);
     const runSearch = () => {
         setSearching(true);
         setTimeout(openResults, ACTION_DELAY);
     };
     const openResults = () => {
-        // UBO opens Match Selection; Name opens devtest's KYC search results
-        // URL, an empty page until it is built.
         navigate(uboReady
             ? withQuery(UBO_MATCH_SELECTION_PATH, {
                     company: search.company.trim(),
@@ -439,7 +422,6 @@ export default function KycSearch() {
                             {multipleName && <MultipleNameFields />}
                         </div>
 
-                        {/* Several sections can be open at once, like devtest. */}
                         <div className="kyc-sections">
                             {NAME_SECTIONS.map((section) => {
                                 const open = openSections.includes(section.key);

@@ -10,7 +10,6 @@ import {
 import { LOGIN_PATH } from "../../routePaths";
 import "./HeaderMenus.scss";
 
-// Signed-in user, sample values from Figma Components > header > "user menu".
 const USER = {
     initials: "CO",
     name: "Compliance Officer",
@@ -52,7 +51,6 @@ export default function UserMenu() {
                     <strong>Last Login</strong>
                     {`: ${USER.lastLogin}`}
                 </p>
-                {/* Like devtest, Log Out leaves for the login URL (not built yet). */}
                 <Link className="user-menu-logout" to={LOGIN_PATH}>
                     <LogOutIcon className="user-menu-icon" />
                     <span>Log Out</span>
@@ -63,12 +61,10 @@ export default function UserMenu() {
 
     return (
         <Popover
-            // Like devtest: opens on hover after 0.1s (click works too).
             trigger={["hover", "click"]}
             mouseEnterDelay={0.1}
             mouseLeaveDelay={0.1}
             placement="bottomRight"
-            // Figma: 3px below the avatar pill, 1px past its right edge.
             align={{ offset: [1, 3] }}
             overlayClassName="header-popover"
             content={content}

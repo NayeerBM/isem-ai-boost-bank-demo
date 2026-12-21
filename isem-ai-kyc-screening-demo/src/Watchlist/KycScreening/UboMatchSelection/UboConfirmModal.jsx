@@ -1,8 +1,6 @@
 import { Button, Modal } from "antd";
 import "./UboConfirmModal.scss";
 
-// Confirmation (Figma "Confirmation", 500x300): shown by Proceed on Match Selection.
-// Change closes it; the close icon is hidden in Figma, so there is none here.
 export default function UboConfirmModal({ open, onChange, onProceed }) {
     return (
         <Modal

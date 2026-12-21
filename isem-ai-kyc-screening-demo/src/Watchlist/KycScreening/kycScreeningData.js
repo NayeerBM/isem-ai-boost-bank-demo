@@ -1,9 +1,6 @@
 import moment from "moment";
 import { seededNumber } from "../../utils/seededRandom";
 
-// Dummy screening history. Row 1 of the UBO list is the Figma row; the
-// rest follow the Figma formats ("Name, 00000000" / dd-mm-yyyy / user).
-
 export const HISTORY_TABS = [
     { key: "ubo", label: "UBO Screening" },
     { key: "name", label: "Name Screening" },
@@ -66,12 +63,10 @@ function buildRows(tab) {
         return {
             key: seed,
             parameter,
-            // UBO search values, filled into Match Selection.
             ...(tab === "ubo" && { company, registrationNo }),
             screenedDate: date.format("DD-MM-YYYY"),
             screenedAt: date.valueOf(),
             screenedBy: pick(USERS, `${seed}-user`),
-            // Figma: the latest search is Active, older ones are Expired.
             status: index === 0 ? "Active" : "Expired",
         };
     });
@@ -98,8 +93,6 @@ export const NAME_SECTIONS = [
     { key: "searchId", title: "Search ID" },
     { key: "searchFilter", title: "Search Filter" },
     { key: "categoryFilter", title: "Category Filter" },
-    // Figma has no divider between Category Filter and Search Image while both are
-    // collapsed; the Expanded frame shows one when either of them is open.
     { key: "searchImage", title: "Search Image", noDivider: true },
     { key: "screeningPurpose", title: "Screening Purpose" },
 ];
@@ -110,8 +103,6 @@ export const NAME_SETTINGS = [
     { key: "adverseMedia", label: "Enable Adverse Media Screening" },
 ];
 
-// UBO Match Selection. Registered names of the dummy companies; the first
-// match is the searched company (Figma: Maybank -> Malayan Banking Sdn. Bhd.).
 const REGISTERED_NAMES = {
     "Maybank": "Malayan Banking Sdn. Bhd.",
     "CIMB Group": "CIMB Group Holdings Berhad",
@@ -132,8 +123,6 @@ const REGISTERED_NAMES = {
 
 export const MATCH_SOURCE = "Infomina";
 
-// Two matches like Figma, or none (NO MATCH FOUND) for about one search in
-// four. The Figma search (Maybank, 00000000) always matches.
 export function findMatches(company, registrationNo) {
     const name = REGISTERED_NAMES[company];
     const seed = `${company}-${registrationNo}`;
@@ -148,8 +137,6 @@ export function findMatches(company, registrationNo) {
     ];
 }
 
-// Document types. Shareholder Analysis is greyed out in Figma (no credit).
-// slug: the document value in the Search Results and View Sample URLs.
 export const DOCUMENT_TYPES = [
     {
         key: "companyProfile",
@@ -174,8 +161,6 @@ export const DOCUMENT_TYPES = [
     },
 ];
 
-// Name Screening section options, copied from devtest on 2026-12-18.
-// Values Figma shows (Identity Number, Others) replace the devtest wording.
 export const ID_TYPE_OPTIONS = [
     "Identity Number",
     "Old ID no.",
@@ -185,7 +170,6 @@ export const ID_TYPE_OPTIONS = [
     "Other ID no.",
 ];
 export const COUNTRY_OPTIONS = [
-    // Sample only: devtest lists 253 countries, the real list comes from the API.
     "Abkhazia",
     "Afghanistan",
     "Åland Islands",
@@ -275,7 +259,6 @@ export const SPECIAL_INTEREST_OPTIONS = [
     "War Crimes (SIP)",
 ];
 export const SANCTION_COUNTRY_OPTIONS = [
-    // Sample only: devtest lists 378 sanction lists, the real list comes from the API.
     "ABE (France) Warnings (SIE)(Current)",
     "ABE (France) Warnings (SIP)(Current)",
     "ACF (Italy) Defaulting intermediaries (SIE)(Current)",
@@ -295,7 +278,6 @@ export const PURPOSE_OPTIONS = [
     "Update to policies",
 ];
 export const SAMPLE_ATTACHMENTS = [
-    // Dummy files from the Figma frame.
     "Attachment_Name_1.pdf",
     "Attachment_NameName_2.pdf",
 ];

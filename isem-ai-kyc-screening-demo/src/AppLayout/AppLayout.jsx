@@ -15,7 +15,6 @@ import UserMenu from "./HeaderMenus/UserMenu";
 import { findGroup, MENU } from "./menuData";
 import "./AppLayout.scss";
 
-// Active group (holds the current page): dark row, red icon, as in Figma.
 const ICON_COLOR = "#7F7F7F";
 const ACTIVE_ICON_COLOR = "#AA263C";
 
@@ -66,9 +65,6 @@ function SidebarGroup({ group, active, open, currentPath, onToggle }) {
     );
 }
 
-// Collapsed sidebar (Figma "navbar_collapsed"): icons only. Like devtest,
-// hovering an icon shows its pages; Figma has no frame for that list, so it
-// uses the popover card of the header menus.
 function SidebarIconGroup({ group, currentPath }) {
     const { label, Icon, children } = group;
 
@@ -110,8 +106,6 @@ function SidebarIconGroup({ group, currentPath }) {
     );
 }
 
-// Like devtest, one group is open at a time: opening a group closes the other,
-// and moving to another page opens that page's group again.
 function Sidebar({ currentPath, collapsed, onCollapsedChange }) {
     const activeGroup = findGroup(currentPath)?.label ?? null;
     const [toggled, setToggled] = useState({ path: currentPath, group: activeGroup });
@@ -138,7 +132,6 @@ function Sidebar({ currentPath, collapsed, onCollapsedChange }) {
                 })}
             </ul>
 
-            {/* Figma: shown only while the pointer is on the sidebar. */}
             <Button
                 type="text"
                 className="sidebar-toggle"
@@ -161,7 +154,6 @@ function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
             </Link>
 
             <div className="app-header-actions">
-                {/* Tooltips under the icons, as devtest names them. */}
                 <Tooltip title="Notification" placement="bottom">
                     <Button type="text" className="header-icon" aria-label="Notifications">
                         <BellIcon />

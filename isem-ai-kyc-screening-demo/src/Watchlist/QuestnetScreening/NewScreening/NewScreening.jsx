@@ -11,10 +11,6 @@ import "../../KycScreening/KycSearch/KycSearch.scss";
 import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
 import "./NewScreening.scss";
 
-// New Screening (Figma V2.1.0 "New Screening", 83247:267725): "Search Details"
-// in the 330px title column, three fields, file upload, Cancel / Search.
-
-// Figma's list of allowed formats.
 const FORMATS = [".jpg", ".png", ".gif", ".txt", ".doc", ".docx", ".xlx", ".xlsx", ".pdf", ".msg", ".pst", ".edb", ".ost", ".eml", ".mbox"];
 
 const FIELDS = [
@@ -29,10 +25,8 @@ export default function NewScreening() {
     const [files, setFiles] = useState([]);
     const [searching, setSearching] = useState(false);
 
-    // Questnet needs a company to look up: ROC No. or Company Name.
     const ready = values.rocNo.trim() !== "" || values.companyName.trim() !== "";
 
-    // Like devtest's Search: spins, then opens the new order's detail.
     const search = () => {
         if (!ready || searching) return;
         setSearching(true);
@@ -67,7 +61,6 @@ export default function NewScreening() {
                         accept={FORMATS.join(",")}
                         multiple
                         showUploadList={false}
-                        // Files stay in the browser until the Questnet API exists.
                         beforeUpload={(file) => {
                             setFiles((list) => [...list, file]);
                             return false;

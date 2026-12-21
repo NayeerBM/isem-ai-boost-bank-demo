@@ -3,7 +3,6 @@ import { getCompanyRecord } from "./questnetScreeningData";
 const cell = (value) => (/[",\n]/.test(value) ? `"${String(value).replace(/"/g, "\"\"")}"` : value);
 const line = (values) => values.map(cell).join(",");
 
-// CSV report of one order: the order, then each company's details.
 export function screeningReport(row) {
     const lines = [
         line(["Order ID", "Requested Date", "Policy No.", "Requester Name", "Requester ID", "File Ref No."]),

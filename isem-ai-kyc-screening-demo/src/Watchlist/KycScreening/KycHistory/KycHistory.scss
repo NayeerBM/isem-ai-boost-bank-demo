@@ -1,5 +1,3 @@
-// History tab: sub-tabs, search + filter, table (1158x716), pagination.
-
 .kyc-history {
     &-tab.ant-btn {
         font-size: var(--font-size-body);
@@ -8,7 +6,6 @@
         letter-spacing: 0.4px;
     }
 
-    // Figma rounds these hug widths up to whole pixels.
     &-tab-ubo.ant-btn {
         min-width: 122px;
     }
@@ -72,7 +69,6 @@
         }
     }
 
-    // Header label + Figma sort icon; replaced by antd's own sorter (devtest).
     // &-th {
     //     display: flex;
     //     align-items: center;
@@ -89,8 +85,6 @@
     }
 }
 
-// Table: the 1px card border is drawn on top (like Figma's inside stroke),
-// so the header (56px) and rows (66px) keep their Figma heights.
 .kyc-history-table {
     margin-top: var(--space-4);
 
@@ -134,7 +128,6 @@
         }
     }
 
-    // antd's own sorter, like devtest: 12px carets at the right of the cell.
     .ant-table-column-sorter {
         color: var(--color-text-placeholder);
         font-size: 12px;
@@ -158,15 +151,12 @@
         &:first-child {
             padding: 12px 20px 0;
         }
-
-        // The sorted column keeps antd's light grey (#FAFAFA), like devtest.
     }
 
     .ant-table-tbody > tr:hover > td {
         background: var(--color-surface-muted);
     }
 
-    // Inside stroke like Figma, so the icon centres in the full 90px.
     th.kyc-history-action,
     td.kyc-history-action {
         box-shadow: inset 1px 0 0 var(--color-border);
@@ -182,7 +172,6 @@
         margin: 0 auto;
     }
 
-    // UBO eye: a button only as big as the 18px icon, so the row keeps its size.
     .kyc-history-view.ant-btn {
         display: block;
         width: 18px;
@@ -215,7 +204,6 @@
     }
 }
 
-// Pagination: 24px arrows, 32px pages, 6px apart.
 .kyc-history-pagination .ant-pagination {
     display: flex;
 
@@ -237,7 +225,6 @@
         width: 24px;
     }
 
-    // antd's arrows (devtest): 12px, #BFBFBF, lighter when disabled.
     .ant-pagination-item-link {
         border: 0;
         background: transparent;
@@ -296,8 +283,6 @@
         border-radius: var(--radius-chip);
     }
 
-    // Figma: 12px padding, text, 6px gap, 12px chevron. The text box is
-    // exactly as wide as "10 / page", so let it overflow instead of "...".
     .ant-select-selection-item {
         overflow: visible;
         padding-right: 0;
@@ -315,7 +300,6 @@
     }
 }
 
-// Tooltips (sort hint on table headers, devtest): white card with the popover shadow.
 .ant-tooltip {
     .ant-tooltip-inner {
         padding: 8px 12px;

@@ -2,10 +2,6 @@ import { Button, Popover, Switch, Tooltip } from "antd";
 import { FilterIcon } from "../../../assets/SVGIcon/SVGLogo";
 import "./FilterPopover.scss";
 
-// Filter button + popover. Figma has no filter frame, so the popover reuses the
-// Name Screening settings popover (card, switch rows). A value is shown while
-// its switch is on; all are on at first.
-// groups: [{ key, label, options: [string] }], hidden: { [groupKey]: [value] }
 export default function FilterPopover({ label, groups, hidden, onChange }) {
     const toggle = (groupKey, value, on) => {
         const list = hidden[groupKey] ?? [];
@@ -49,7 +45,6 @@ export default function FilterPopover({ label, groups, hidden, onChange }) {
             overlayClassName="kyc-settings-popover kyc-filter-popover"
             content={content}
         >
-            {/* devtest names the icon in a tooltip on top. */}
             <Tooltip title="Filter">
                 <Button type="text" className="kyc-history-filter" aria-label={label}>
                     <FilterIcon />

@@ -1,6 +1,3 @@
-// New Screening: "Search Details" (14px/700) in a 330px column, fields from
-// x 592 (828 wide), 16px apart; buttons 20px below the upload, 10px apart.
-
 .questnet-new {
     display: grid;
     grid-template-columns: 330px 1fr;
@@ -8,13 +5,10 @@
     margin-top: var(--space-4);
 }
 
-// Figma: the title's 20px line sits 1px lower than the first label.
 .questnet-new-title.text-title {
     margin: 1px 0 0;
 }
 
-// Figma's format line is 338px wide (two lines); the picture is centred on
-// the 89px text block.
 .questnet-upload {
     .kyc-upload-text {
         width: 338px;
