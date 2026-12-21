@@ -99,36 +99,49 @@
     }
 }
 
-.kyc-sections {
+.kyc-sections.ant-collapse {
     grid-column: 1 / -1;
 }
 
-.kyc-divider {
-    height: 1px;
-    margin: 30px 0 0;
-    border: 0;
-    background: var(--color-border);
-}
-
-.kyc-section {
+// antd Collapse (devtest) laid out as Figma: the header in the 330px column,
+// the fields beside it; 60px between sections, or a 1px line halfway.
+.kyc-sections > .kyc-section.ant-collapse-item {
     display: grid;
     grid-template-columns: 330px 1fr;
     align-items: start;
     margin-top: 60px;
 
-    .kyc-divider + & {
-        margin-top: 29px;
+    &.kyc-section-divider {
+        margin-top: 30px;
+        padding-top: 29px;
+        border-top: 1px solid var(--color-border);
     }
 
-    &-header {
+    > .ant-collapse-header {
         display: flex;
         align-items: center;
         gap: 10px;
         height: 24px;
+        padding: 0;
+        color: var(--color-text);
+
+        .ant-collapse-expand-icon {
+            height: 24px;
+            padding: 0;
+        }
+
+        // antd gives the icon (as .ant-collapse-arrow) a 12px right margin.
+        .kyc-plus-button.ant-collapse-arrow {
+            margin: 0;
+        }
 
         h4 {
             margin: 0;
         }
+    }
+
+    > .ant-collapse-content > .ant-collapse-content-box {
+        padding: 0;
     }
 }
 
@@ -376,7 +389,7 @@
     }
 }
 
-.kyc-plus-button.ant-btn {
+.kyc-plus-button {
     position: static;
     display: inline-flex;
     align-items: center;
@@ -388,9 +401,10 @@
     border: 0;
     border-radius: var(--radius-pill);
     background: var(--color-surface-muted);
+    transition: background var(--transition-fast);
 
-    &:hover,
-    &:focus {
+    .ant-collapse-header:hover &,
+    .ant-collapse-header:focus-visible & {
         background: var(--color-surface-hover);
     }
 }

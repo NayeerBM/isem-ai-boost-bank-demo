@@ -1,5 +1,5 @@
-import { Fragment, useState } from "react";
-import { Button, DatePicker, Image, Input, Popover, Select, Switch, Upload } from "antd";
+import { useState } from "react";
+import { Button, Collapse, DatePicker, Image, Input, Popover, Select, Switch, Upload } from "antd";
 import {
     CancelIcon,
     DeleteIcon,
@@ -322,10 +322,8 @@ export default function KycSearch() {
     const [uboEnabled, setUboEnabled] = useState(true);
     const [nameEnabled, setNameEnabled] = useState(false);
     const [multipleName, setMultipleName] = useState(false);
-    const [openSections, setOpenSections] = useState([]);
-    const toggleSection = (key) => setOpenSections((keys) => (
-        keys.includes(key) ? keys.filter((k) => k !== key) : [...keys, key]
-    ));
+    // antd Collapse accordion, as devtest: one section open at a time.
+    const [openSection, setOpenSection] = useState();
     const [settings, setSettings] = useState({
         passport: true,
         countryRisk: true,
@@ -422,35 +420,32 @@ export default function KycSearch() {
                             {multipleName && <MultipleNameFields />}
                         </div>
 
-                        <div className="kyc-sections">
+                        <Collapse
+                            className="kyc-sections"
+                            ghost
+                            accordion
+                            activeKey={openSection}
+                            onChange={setOpenSection}
+                            expandIcon={({ isActive }) => (
+                                <span className="kyc-plus-button">{isActive ? <SubtractIcon /> : <PlusIcon />}</span>
+                            )}
+                        >
                             {NAME_SECTIONS.map((section) => {
-                                const open = openSections.includes(section.key);
                                 const Body = SECTION_BODIES[section.key];
                                 const showDivider = !section.noDivider
-                                    || open
-                                    || openSections.includes("categoryFilter");
+                                    || openSection === section.key
+                                    || openSection === "categoryFilter";
                                 return (
-                                    <Fragment key={section.key}>
-                                        {showDivider && <hr className="kyc-divider" />}
-                                        <div className="kyc-section">
-                                            <div className="kyc-section-header">
-                                                <Button
-                                                    type="text"
-                                                    className="kyc-plus-button"
-                                                    aria-expanded={open}
-                                                    aria-label={`${open ? "Collapse" : "Expand"} ${section.title}`}
-                                                    onClick={() => toggleSection(section.key)}
-                                                >
-                                                    {open ? <SubtractIcon /> : <PlusIcon />}
-                                                </Button>
-                                                <h4 className="text-title">{section.title}</h4>
-                                            </div>
-                                            {open && <Body />}
-                                        </div>
-                                    </Fragment>
+                                    <Collapse.Panel
+                                        key={section.key}
+                                        className={`kyc-section${showDivider ? " kyc-section-divider" : ""}`}
+                                        header={<h4 className="text-title">{section.title}</h4>}
+                                    >
+                                        <Body />
+                                    </Collapse.Panel>
                                 );
                             })}
-                        </div>
+                        </Collapse>
                     </div>
                 )}
             </section>
