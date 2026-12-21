@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "antd";
 import KycSearch from "./KycSearch/KycSearch";
 import KycHistory from "./KycHistory/KycHistory";
-import { parseHash } from "../../utils/hashRoute";
+import { useSearchParams } from "react-router-dom";
 import "./KycScreening.scss";
 
 const TABS = [
@@ -11,13 +11,13 @@ const TABS = [
 ];
 
 // "#/watchlist/kyc-screening?tab=history&type=ubo" opens History > UBO (used by Back).
-function initialTab() {
-    const tab = parseHash().params.get("tab");
+function pickTab(tab) {
     return TABS.some((item) => item.key === tab) ? tab : TABS[0].key;
 }
 
 export default function KycScreening() {
-    const [tab, setTab] = useState(initialTab);
+    const [params] = useSearchParams();
+    const [tab, setTab] = useState(() => pickTab(params.get("tab")));
     const { Panel } = TABS.find((item) => item.key === tab);
 
     return (

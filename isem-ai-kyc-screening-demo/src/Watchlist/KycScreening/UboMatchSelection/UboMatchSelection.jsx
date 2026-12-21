@@ -11,7 +11,9 @@ import {
 import { DOCUMENT_TYPES, findMatches } from "../kycScreeningData";
 import { KYC_SCREENING_PATH, UBO_SEARCH_RESULTS_PATH, UBO_VIEW_SAMPLE_PATH } from "../../../routePaths";
 import { applyFilter } from "../../../utils/applyFilter";
-import { buildHash, parseHash } from "../../../utils/hashRoute";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import LinkButton from "../../../components/LinkButton";
+import { withQuery } from "../../../utils/withQuery";
 import FilterPopover from "../FilterPopover/FilterPopover";
 import UboConfirmModal from "./UboConfirmModal";
 import "./UboMatchSelection.scss";
@@ -19,8 +21,8 @@ import "./UboMatchSelection.scss";
 // UBO Match Selection (Figma "UBO Screening > Match Selection"): pick one
 // match record and one document type. Opened from History > UBO (eye icon).
 
-const BACK_HASH = buildHash(KYC_SCREENING_PATH, { tab: "history", type: "ubo" });
-const NEW_SEARCH_HASH = buildHash(KYC_SCREENING_PATH, { tab: "search" });
+const BACK_PATH = withQuery(KYC_SCREENING_PATH, { tab: "history", type: "ubo" });
+const NEW_SEARCH_PATH = withQuery(KYC_SCREENING_PATH, { tab: "search" });
 
 const DOCUMENT_ICONS = {
     companyProfile: OfficeIcon,
@@ -94,14 +96,14 @@ function DocumentTypeCard({ type, selected, onSelect }) {
                         <span className="ubo-document-card-price-value">{credit}</span>
                     </div>
                     {/* The sample page is not built yet; the link already opens its URL. */}
-                    <Button
+                    <LinkButton
                         type="link"
                         className="ubo-document-card-sample"
-                        href={buildHash(UBO_VIEW_SAMPLE_PATH, { document: slug })}
+                        to={withQuery(UBO_VIEW_SAMPLE_PATH, { document: slug })}
                         onClick={(event) => event.stopPropagation()}
                     >
                         View Sample
-                    </Button>
+                    </LinkButton>
                 </>
             )}
         </div>
@@ -109,8 +111,9 @@ function DocumentTypeCard({ type, selected, onSelect }) {
 }
 
 export default function UboMatchSelection() {
+    const navigate = useNavigate();
+    const [params] = useSearchParams();
     const [search] = useState(() => {
-        const { params } = parseHash();
         return {
             company: params.get("company") ?? "",
             registrationNo: params.get("registrationNo") ?? "",
@@ -150,10 +153,10 @@ export default function UboMatchSelection() {
                     <span className="ubo-match-search-label">Search</span>
                     <span className="ubo-match-chip">{`Company Name: ${search.company}`}</span>
                     <span className="ubo-match-chip">{`Registration No.: ${search.registrationNo}`}</span>
-                    <a className="ubo-match-edit" href={NEW_SEARCH_HASH}>
+                    <Link className="ubo-match-edit" to={NEW_SEARCH_PATH}>
                         <EditIcon />
                         Edit
-                    </a>
+                    </Link>
                 </div>
 
                 <div className="ubo-match-actions">
@@ -212,7 +215,7 @@ export default function UboMatchSelection() {
             )}
 
             <div className="ubo-match-buttons">
-                <Button className="kyc-secondary-button" href={BACK_HASH}>Back</Button>
+                <LinkButton className="kyc-secondary-button" to={BACK_PATH}>Back</LinkButton>
                 {found
                     ? (
                             <Button type="primary" className="kyc-primary-button" disabled={!selectedMatch} onClick={() => setConfirmOpen(true)}>
@@ -220,9 +223,9 @@ export default function UboMatchSelection() {
                             </Button>
                         )
                     : (
-                            <Button type="primary" className="kyc-primary-button ubo-match-new-search" href={NEW_SEARCH_HASH}>
+                            <LinkButton type="primary" className="kyc-primary-button ubo-match-new-search" to={NEW_SEARCH_PATH}>
                                 New Search
-                            </Button>
+                            </LinkButton>
                         )}
             </div>
 
@@ -231,12 +234,12 @@ export default function UboMatchSelection() {
                 open={confirmOpen}
                 onChange={() => setConfirmOpen(false)}
                 onProceed={() => {
-                    window.location.hash = buildHash(UBO_SEARCH_RESULTS_PATH, {
+                    navigate(withQuery(UBO_SEARCH_RESULTS_PATH, {
                         company: search.company,
                         registrationNo: search.registrationNo,
                         match: selectedMatch,
                         document: DOCUMENT_TYPES.find((type) => type.key === documentType).slug,
-                    });
+                    }));
                 }}
             />
         </div>

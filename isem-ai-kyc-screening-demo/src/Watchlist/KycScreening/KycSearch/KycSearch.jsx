@@ -27,7 +27,8 @@ import {
     SPECIAL_INTEREST_OPTIONS,
 } from "../kycScreeningData";
 import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
-import { buildHash } from "../../../utils/hashRoute";
+import { useNavigate } from "react-router-dom";
+import { withQuery } from "../../../utils/withQuery";
 import samplePassport from "../../../assets/images/sample-passport.png";
 import "./KycSearch.scss";
 
@@ -332,6 +333,7 @@ function NameSettings({ settings, onChange }) {
 }
 
 export default function KycSearch() {
+    const navigate = useNavigate();
     // The UBO and Name cards are switched on and off independently.
     const [uboEnabled, setUboEnabled] = useState(true);
     const [nameEnabled, setNameEnabled] = useState(false);
@@ -354,12 +356,12 @@ export default function KycSearch() {
     const runSearch = () => {
         // UBO opens Match Selection; Name opens devtest's KYC search results
         // URL, an empty page until it is built.
-        window.location.hash = uboReady
-            ? buildHash(UBO_MATCH_SELECTION_PATH, {
+        navigate(uboReady
+            ? withQuery(UBO_MATCH_SELECTION_PATH, {
                     company: search.company.trim(),
                     registrationNo: search.registrationNo.trim(),
                 })
-            : buildHash(KYC_SEARCH_RESULTS_PATH, { name: search.name.trim() });
+            : withQuery(KYC_SEARCH_RESULTS_PATH, { name: search.name.trim() }));
     };
 
     return (

@@ -12,7 +12,9 @@ import { HISTORY_ROWS, HISTORY_TABS, PAGE_SIZE_OPTIONS } from "../kycScreeningDa
 import FilterPopover from "../FilterPopover/FilterPopover";
 import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
 import { applyFilter } from "../../../utils/applyFilter";
-import { buildHash, parseHash } from "../../../utils/hashRoute";
+import { useSearchParams } from "react-router-dom";
+import LinkButton from "../../../components/LinkButton";
+import { withQuery } from "../../../utils/withQuery";
 import "./KycHistory.scss";
 
 function SortableTitle({ label }) {
@@ -22,14 +24,6 @@ function SortableTitle({ label }) {
             <SortIcon />
         </span>
     );
-}
-
-// Opens Match Selection with the row's search values.
-function openMatchSelection(row) {
-    window.location.hash = buildHash(UBO_MATCH_SELECTION_PATH, {
-        company: row.company,
-        registrationNo: row.registrationNo,
-    });
 }
 
 const ACTION_COLUMN = {
@@ -80,32 +74,32 @@ const COLUMNS = [
 ];
 
 const ACTION_RENDER = {
+    // Opens Match Selection with the row's search values.
     ubo: (_, row) => (
-        <Button
+        <LinkButton
             type="text"
             className="kyc-history-view"
             aria-label={`View ${row.parameter}`}
-            onClick={() => openMatchSelection(row)}
+            to={withQuery(UBO_MATCH_SELECTION_PATH, { company: row.company, registrationNo: row.registrationNo })}
         >
             <ViewIcon />
-        </Button>
+        </LinkButton>
     ),
     // Opens the Name search results URL (empty page until it is built).
     name: (_, row) => (
-        <Button
+        <LinkButton
             type="text"
             className="kyc-history-view"
             aria-label={`View ${row.parameter}`}
-            href={buildHash(KYC_SEARCH_RESULTS_PATH, { name: row.parameter })}
+            to={withQuery(KYC_SEARCH_RESULTS_PATH, { name: row.parameter })}
         >
             <ViewIcon />
-        </Button>
+        </LinkButton>
     ),
 };
 
-// "type=name" in the hash opens the Name Screening list; UBO otherwise.
-function initialHistoryTab() {
-    const type = parseHash().params.get("type");
+// "type=name" in the URL opens the Name Screening list; UBO otherwise.
+function pickHistoryTab(type) {
     return HISTORY_TABS.some((item) => item.key === type) ? type : HISTORY_TABS[0].key;
 }
 
@@ -123,7 +117,8 @@ function renderPageItem(page, type, element) {
 }
 
 export default function KycHistory() {
-    const [tab, setTab] = useState(initialHistoryTab);
+    const [params] = useSearchParams();
+    const [tab, setTab] = useState(() => pickHistoryTab(params.get("type")));
     const [query, setQuery] = useState("");
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);

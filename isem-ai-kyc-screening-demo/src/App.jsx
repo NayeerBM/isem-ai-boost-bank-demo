@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import AppLayout from "./AppLayout/AppLayout";
 import KycScreening from "./Watchlist/KycScreening/KycScreening";
 import UboMatchSelection from "./Watchlist/KycScreening/UboMatchSelection/UboMatchSelection";
@@ -17,7 +18,6 @@ import {
     SETTINGS_PATH,
     UBO_VIEW_SAMPLE_PATH,
 } from "./routePaths";
-import { parseHash } from "./utils/hashRoute";
 import "./App.scss";
 
 // Breadcrumb links back (devtest): every crumb but the last is {label, path}.
@@ -80,35 +80,29 @@ const ROUTES = [
     { path: LOGIN_PATH, menuPath: null, crumbs: ["Login"], Page: LoginPage, bare: true },
 ];
 
-function findRoute(hash) {
-    const { path } = parseHash(hash);
-    return ROUTES.find((route) => route.path === path) ?? ROUTES[0];
-}
-
-export default function App() {
-    const [hash, setHash] = useState(window.location.hash);
-    const route = findRoute(hash);
+// One route's page inside the app shell (or alone for Login).
+function RoutePage({ route }) {
+    const { pathname, search } = useLocation();
     const { crumbs, Page } = route;
     const title = crumbs[crumbs.length - 1];
-
-    useEffect(() => {
-        const handleHashChange = () => setHash(window.location.hash);
-        window.addEventListener("hashchange", handleHashChange);
-        return () => window.removeEventListener("hashchange", handleHashChange);
-    }, []);
 
     useEffect(() => {
         document.title = `iSEM.ai - ${title}`;
     }, [title]);
 
-    if (route.bare) {
-        return <Page key={hash} />;
-    }
+    // Keyed by the URL, so new query values (e.g. another name) reload the page.
+    const page = <Page key={pathname + search} />;
+    return route.bare ? page : <AppLayout currentRoute={route}>{page}</AppLayout>;
+}
 
+export default function App() {
     return (
-        <AppLayout currentRoute={route}>
-            {/* Keyed by the full hash, so new URL values reload the page. */}
-            <Page key={hash} />
-        </AppLayout>
+        <Routes>
+            {ROUTES.map((route) => (
+                <Route key={route.path} path={route.path} element={<RoutePage route={route} />} />
+            ))}
+            {/* Unknown URLs (and "#/") open KYC Screening, as before. */}
+            <Route path="*" element={<Navigate to={KYC_SCREENING_PATH} replace />} />
+        </Routes>
     );
 }

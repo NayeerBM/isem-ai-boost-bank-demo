@@ -1,4 +1,5 @@
 import { Button, Popover } from "antd";
+import { Link } from "react-router-dom";
 import {
     LogOutIcon,
     UserMenuBriefcaseIcon,
@@ -52,10 +53,10 @@ export default function UserMenu() {
                     {`: ${USER.lastLogin}`}
                 </p>
                 {/* Like devtest, Log Out leaves for the login URL (not built yet). */}
-                <a className="user-menu-logout" href={LOGIN_PATH}>
+                <Link className="user-menu-logout" to={LOGIN_PATH}>
                     <LogOutIcon className="user-menu-icon" />
                     <span>Log Out</span>
-                </a>
+                </Link>
             </div>
         </div>
     );

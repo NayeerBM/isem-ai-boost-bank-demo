@@ -1,5 +1,6 @@
 import { Fragment, useState } from "react";
 import { Button, Popover } from "antd";
+import { Link } from "react-router-dom";
 import logo from "../assets/images/logo.png";
 import {
     BellIcon,
@@ -49,13 +50,13 @@ function SidebarGroup({ group, active, open, currentPath, onToggle }) {
                         const current = child.path === currentPath;
                         return (
                             <li key={child.path}>
-                                <a
-                                    href={child.path}
+                                <Link
+                                    to={child.path}
                                     className={`sidebar-subitem${current ? " sidebar-subitem-active" : ""}`}
                                     aria-current={current ? "page" : undefined}
                                 >
                                     {child.label}
-                                </a>
+                                </Link>
                             </li>
                         );
                     })}
@@ -79,13 +80,13 @@ function SidebarIconGroup({ group, currentPath }) {
                     const current = child.path === currentPath;
                     return (
                         <li key={child.path}>
-                            <a
-                                href={child.path}
+                            <Link
+                                to={child.path}
                                 className={`sidebar-subitem${current ? " sidebar-subitem-active" : ""}`}
                                 aria-current={current ? "page" : undefined}
                             >
                                 {child.label}
-                            </a>
+                            </Link>
                         </li>
                     );
                 })}
@@ -155,9 +156,9 @@ function Sidebar({ currentPath, collapsed, onCollapsedChange }) {
 function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
     return (
         <header className="app-header">
-            <a className="app-header-logo" href={homePath} aria-label="iSEM.ai home">
+            <Link className="app-header-logo" to={homePath} aria-label="iSEM.ai home">
                 <img src={logo} alt="iSEM.ai" width={114.66} height={18} />
-            </a>
+            </Link>
 
             <div className="app-header-actions">
                 <Button type="text" className="header-icon" aria-label="Notifications">
@@ -206,7 +207,7 @@ export default function AppLayout({ currentRoute, children }) {
                     <nav className="breadcrumb" aria-label="Breadcrumb">
                         {currentRoute.crumbs.slice(0, -1).map(({ label, path }) => (
                             <Fragment key={path}>
-                                <a className="breadcrumb-link" href={path}>{label}</a>
+                                <Link className="breadcrumb-link" to={path}>{label}</Link>
                                 {" > "}
                             </Fragment>
                         ))}

@@ -1,4 +1,5 @@
 import { Button, Popover } from "antd";
+import LinkButton from "../../components/LinkButton";
 import {
     AppCenterIcon,
     AppsIcon,
@@ -30,15 +31,15 @@ export default function MoreMenu({ currentPath }) {
                 const current = path === currentPath;
                 return (
                     <li key={label} className="more-menu-item">
-                        <Button
+                        <LinkButton
                             type="text"
-                            href={path}
+                            to={path}
                             className={`more-menu-tile${current ? " more-menu-tile-active" : ""}`}
                             aria-label={label}
                             aria-current={current ? "page" : undefined}
                         >
                             <Icon />
-                        </Button>
+                        </LinkButton>
                         <span className="more-menu-label" aria-hidden="true">{label}</span>
                     </li>
                 );

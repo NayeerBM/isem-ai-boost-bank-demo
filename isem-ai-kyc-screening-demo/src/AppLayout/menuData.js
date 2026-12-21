@@ -22,13 +22,13 @@ export const MENU = [
         Icon: HomeIcon,
         chevron: false,
         children: [
-            { label: "Portfolio", path: "#/dashboard/portfolio" },
-            { label: "Onboard Monitoring", path: "#/dashboard/onboard-monitoring" },
-            { label: "Client Profile", path: "#/dashboard/client-profile-management" },
-            { label: "Watchlist Monitoring", path: "#/dashboard/watchlist-monitoring" },
-            { label: "Tx Monitoring", path: "#/dashboard/transaction-monitoring" },
-            { label: "Tx Screening", path: "#/dashboard/transaction-screening" },
-            { label: "Reports", path: "#/dashboard/report" },
+            { label: "Portfolio", path: "/dashboard/portfolio" },
+            { label: "Onboard Monitoring", path: "/dashboard/onboard-monitoring" },
+            { label: "Client Profile", path: "/dashboard/client-profile-management" },
+            { label: "Watchlist Monitoring", path: "/dashboard/watchlist-monitoring" },
+            { label: "Tx Monitoring", path: "/dashboard/transaction-monitoring" },
+            { label: "Tx Screening", path: "/dashboard/transaction-screening" },
+            { label: "Reports", path: "/dashboard/report" },
         ],
     },
     {
@@ -36,8 +36,8 @@ export const MENU = [
         crumb: "Portfolio",
         Icon: BriefcaseIcon,
         children: [
-            { label: "Red Flag Queue", path: "#/portfolio/red-flag-queue" },
-            { label: "Client Info", path: "#/portfolio/client-info" },
+            { label: "Red Flag Queue", path: "/portfolio/red-flag-queue" },
+            { label: "Client Info", path: "/portfolio/client-info" },
         ],
     },
     {
@@ -45,11 +45,11 @@ export const MENU = [
         crumb: "Onboard Monitoring",
         Icon: ArchiveIcon,
         children: [
-            { label: "Case Workflow", path: "#/onboard/case-workflow" },
-            { label: "EDD Workflow", path: "#/onboard/edd-workflow-list" },
-            { label: "Onboard Screening", path: "#/onboard/kyc-screening/kyc-screening" },
-            { label: "Batch Screening", path: "#/onboard/batch-screening" },
-            { label: "Maintenance", path: "#/onboard/maintenance" },
+            { label: "Case Workflow", path: "/onboard/case-workflow" },
+            { label: "EDD Workflow", path: "/onboard/edd-workflow-list" },
+            { label: "Onboard Screening", path: "/onboard/kyc-screening/kyc-screening" },
+            { label: "Batch Screening", path: "/onboard/batch-screening" },
+            { label: "Maintenance", path: "/onboard/maintenance" },
         ],
     },
     {
@@ -57,8 +57,8 @@ export const MENU = [
         crumb: "Client Profile Management",
         Icon: FolderIcon,
         children: [
-            { label: "ODD Workflow", path: "#/client-profile-management/odd-workflow-list" },
-            { label: "Risk Maintenance", path: "#/client-profile-management/risk-maintenance" },
+            { label: "ODD Workflow", path: "/client-profile-management/odd-workflow-list" },
+            { label: "Risk Maintenance", path: "/client-profile-management/risk-maintenance" },
         ],
     },
     {
@@ -67,12 +67,12 @@ export const MENU = [
         Icon: AlertCircleIcon,
         // Figma's list; Questnet Screening is not in devtest, its URL follows the others.
         children: [
-            { label: "Case Workflow", path: "#/watchlist/case-workflow" },
+            { label: "Case Workflow", path: "/watchlist/case-workflow" },
             { label: "KYC Screening", path: KYC_SCREENING_PATH },
-            { label: "Internal Upload", path: "#/watchlist/internal-upload" },
-            { label: "Batch Screening", path: "#/watchlist/batch-screening" },
-            { label: "Questnet Screening", path: "#/watchlist/questnet-screening" },
-            { label: "Maintenance", path: "#/watchlist/maintenance" },
+            { label: "Internal Upload", path: "/watchlist/internal-upload" },
+            { label: "Batch Screening", path: "/watchlist/batch-screening" },
+            { label: "Questnet Screening", path: "/watchlist/questnet-screening" },
+            { label: "Maintenance", path: "/watchlist/maintenance" },
         ],
     },
     {
@@ -80,10 +80,10 @@ export const MENU = [
         crumb: "Transaction Monitoring",
         Icon: TxMonitoringIcon,
         children: [
-            { label: "Case Workflow", path: "#/transaction-monitoring/case-workflow" },
-            { label: "Manual Case", path: "#/transaction-monitoring/case-manual" },
-            { label: "Maintenance", path: "#/transaction-monitoring/maintenance" },
-            { label: "AI Segmentation", path: "#/transaction-monitoring/ai-segmentation" },
+            { label: "Case Workflow", path: "/transaction-monitoring/case-workflow" },
+            { label: "Manual Case", path: "/transaction-monitoring/case-manual" },
+            { label: "Maintenance", path: "/transaction-monitoring/maintenance" },
+            { label: "AI Segmentation", path: "/transaction-monitoring/ai-segmentation" },
         ],
     },
     {
@@ -91,8 +91,8 @@ export const MENU = [
         crumb: "Transaction Screening",
         Icon: CardIcon,
         children: [
-            { label: "Case Workflow", path: "#/transaction-screening/case-workflow" },
-            { label: "Maintenance", path: "#/transaction-screening/maintenance" },
+            { label: "Case Workflow", path: "/transaction-screening/case-workflow" },
+            { label: "Maintenance", path: "/transaction-screening/maintenance" },
         ],
     },
     {
@@ -102,7 +102,7 @@ export const MENU = [
         // Fraud is only in Figma; devtest has just its settings
         // ("/settings/fraud-monitoring/..."), so this URL follows that name.
         children: [
-            { label: "Case Workflow", path: "#/fraud-monitoring/case-workflow" },
+            { label: "Case Workflow", path: "/fraud-monitoring/case-workflow" },
         ],
     },
     {
@@ -110,9 +110,9 @@ export const MENU = [
         crumb: "Reports",
         Icon: ClipboardListIcon,
         children: [
-            { label: "CTR List", path: "#/report/ctr-workflow-list" },
-            { label: "Report Extraction", path: "#/report/report-extraction-list" },
-            { label: "STR List", path: "#/report/str-maintenance-list" },
+            { label: "CTR List", path: "/report/ctr-workflow-list" },
+            { label: "Report Extraction", path: "/report/report-extraction-list" },
+            { label: "STR List", path: "/report/str-maintenance-list" },
         ],
     },
 ];
