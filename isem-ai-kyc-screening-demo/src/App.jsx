@@ -10,7 +10,6 @@ import PendingPage from "./PendingPage/PendingPage";
 import { MENU } from "./AppLayout/menuData";
 import {
     APP_CENTER_PATH,
-    BATCH_FILE_PREVIEW_PATH,
     BATCH_SCREENING_PATH,
     BATCH_UPLOAD_PATH,
     GUIDEBOOK_PATH,
@@ -88,12 +87,13 @@ const ROUTES = [
         crumbs: [WATCHLIST_CRUMB, BATCH_CRUMB, "Upload"],
         Page: BatchUpload,
     },
-    {
-        path: BATCH_FILE_PREVIEW_PATH,
-        menuPath: BATCH_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, BATCH_CRUMB, "File Preview"],
-        Page: PendingPage,
-    },
+    // File preview is an overlay on the list now (see BatchScreening).
+    // {
+    //     path: BATCH_FILE_PREVIEW_PATH,
+    //     menuPath: BATCH_SCREENING_PATH,
+    //     crumbs: [WATCHLIST_CRUMB, BATCH_CRUMB, "File Preview"],
+    //     Page: PendingPage,
+    // },
     ...PENDING_MENU_ROUTES,
     // Header "more menu" pages, not built yet.
     ...[

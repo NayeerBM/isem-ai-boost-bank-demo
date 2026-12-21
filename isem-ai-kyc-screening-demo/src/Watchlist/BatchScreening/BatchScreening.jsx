@@ -17,12 +17,13 @@ import {
 } from "../../assets/SVGIcon/SVGLogo";
 import FilterPopover from "../KycScreening/FilterPopover/FilterPopover";
 import { PAGE_SIZE_OPTIONS } from "../KycScreening/kycScreeningData";
-import { BATCH_FILE_PREVIEW_PATH, BATCH_UPLOAD_PATH } from "../../routePaths";
+import { BATCH_UPLOAD_PATH } from "../../routePaths";
 import { applyFilter } from "../../utils/applyFilter";
 import { downloadFile } from "../../utils/downloadFile";
 import { withQuery } from "../../utils/withQuery";
 import LinkButton from "../../components/LinkButton";
 import BatchConfirmModal from "./BatchConfirmModal";
+import FilePreview from "./FilePreview/FilePreview";
 import {
     archiveBatch,
     BATCH_STATUS,
@@ -132,6 +133,7 @@ export default function BatchScreening() {
     const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
     const [hidden, setHidden] = useState({});
     const [confirm, setConfirm] = useState(null);
+    const [preview, setPreview] = useState(null);
     // Bumped after archive / unarchive so the rows are read again.
     const [version, setVersion] = useState(0);
     const archived = view === "archived";
@@ -196,12 +198,9 @@ export default function BatchScreening() {
                 </>
             );
         }
-        // Pending / Error: open the uploaded file (page not built yet).
+        // Pending / Error: view the uploaded file.
         return (
-            <ActionButton
-                label={`View ${row.fileName}`}
-                to={withQuery(BATCH_FILE_PREVIEW_PATH, { tab, batchId: row.batchId })}
-            >
+            <ActionButton label={`View ${row.fileName}`} onClick={() => setPreview(row)}>
                 <FileScanIcon />
             </ActionButton>
         );
@@ -340,6 +339,8 @@ export default function BatchScreening() {
                     }}
                 />
             </div>
+
+            <FilePreview tab={tab} row={preview} onClose={() => setPreview(null)} />
 
             <BatchConfirmModal
                 action={confirm?.action}

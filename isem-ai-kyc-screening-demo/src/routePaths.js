@@ -9,8 +9,8 @@ export const APP_CENTER_PATH = "/app-center";
 export const SETTINGS_PATH = "/settings/general/license";
 export const GUIDEBOOK_PATH = "/get-help";
 export const LOGIN_PATH = "/login";
-// Batch Screening (Figma "Batch Screening"), devtest's sidebar URL. The file
-// preview opened from a Pending / Error row is not built yet.
+// Batch Screening (Figma "Batch Screening"), devtest's sidebar URL.
 export const BATCH_SCREENING_PATH = "/watchlist/batch-screening";
 export const BATCH_UPLOAD_PATH = `${BATCH_SCREENING_PATH}/upload`;
-export const BATCH_FILE_PREVIEW_PATH = `${BATCH_SCREENING_PATH}/file-preview`;
+// The file preview is now an overlay on the list (FilePreview), not a page.
+// export const BATCH_FILE_PREVIEW_PATH = `${BATCH_SCREENING_PATH}/file-preview`;
