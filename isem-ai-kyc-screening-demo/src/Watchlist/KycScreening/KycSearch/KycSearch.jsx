@@ -1,10 +1,8 @@
 import { Fragment, useState } from "react";
 import { Button, DatePicker, Image, Input, Popover, Select, Switch, Upload } from "antd";
 import {
-    CalendarIcon,
     CancelIcon,
     DeleteIcon,
-    DropdownChevronIcon,
     InfoCircleIcon,
     PlusIcon,
     SettingConfigIcon,
@@ -50,7 +48,6 @@ function SelectField({ id, label, options, multiple, ...props }) {
                 className="kyc-select"
                 popupClassName="kyc-select-dropdown"
                 placeholder="Please select"
-                suffixIcon={<DropdownChevronIcon />}
                 mode={multiple ? "multiple" : undefined}
                 maxTagCount="responsive"
                 showArrow
@@ -69,7 +66,6 @@ function DateField({ id, label, ...props }) {
                 id={id}
                 className="kyc-picker"
                 popupClassName="kyc-picker-dropdown"
-                suffixIcon={<CalendarIcon />}
                 {...props}
             />
         </Field>

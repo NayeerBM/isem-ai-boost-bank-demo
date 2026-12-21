@@ -267,9 +267,11 @@
         }
     }
 
+    // antd CalendarOutlined at 12px, like devtest.
     .ant-picker-suffix {
         display: flex;
         margin-left: 12px;
+        font-size: 12px;
     }
 
     &:hover,

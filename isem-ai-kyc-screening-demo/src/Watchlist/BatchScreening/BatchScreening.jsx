@@ -4,15 +4,11 @@ import { useSearchParams } from "react-router-dom";
 import {
     BatchArchiveToolIcon,
     BatchUploadIcon,
-    ChevronLeftIcon,
-    ChevronRightIcon,
     FileDownloadIcon,
     FileScanIcon,
     LoadingIcon,
     RowArchiveIcon,
     SearchIcon,
-    SelectChevronIcon,
-    SortIcon,
     TemplateDocumentIcon,
 } from "../../assets/SVGIcon/SVGLogo";
 import FilterPopover from "../KycScreening/FilterPopover/FilterPopover";
@@ -42,15 +38,6 @@ const TEMPLATE_HEADER = {
     ubo: "Company Name,Registration No.",
     name: "Name,ID Type,ID Number,Date of Birth,Nationality",
 };
-
-function SortableTitle({ label }) {
-    return (
-        <span className="kyc-history-th">
-            {label}
-            <SortIcon />
-        </span>
-    );
-}
 
 const byText = (key) => (a, b) => String(a[key]).localeCompare(String(b[key]));
 const byNumber = (key) => (a, b) => a[key] - b[key];
@@ -96,13 +83,6 @@ const VIEW_COLUMNS = {
         ["status", 133],
     ],
 };
-
-function renderPageItem(page, type, element) {
-    if (type === "prev") return <ChevronLeftIcon className="kyc-pagination-arrow" />;
-    if (type === "next") return <ChevronRightIcon className="kyc-pagination-arrow" />;
-    if (type === "jump-prev" || type === "jump-next") return <span className="kyc-pagination-ellipsis">...</span>;
-    return element;
-}
 
 const TAB_KEYS = BATCH_TABS.map((item) => item.key);
 const VIEWS = ["list", "archived"];
@@ -211,7 +191,7 @@ export default function BatchScreening() {
             key,
             dataIndex: key,
             width,
-            title: <SortableTitle label={COLUMN_DEFS[key].label} />,
+            title: COLUMN_DEFS[key].label,
             sorter: COLUMN_DEFS[key].sorter,
             ellipsis: COLUMN_DEFS[key].ellipsis,
             render: COLUMN_DEFS[key].render,
@@ -263,6 +243,7 @@ export default function BatchScreening() {
                     placeholder="Search"
                     aria-label="Search batches"
                     prefix={<SearchIcon />}
+                    allowClear
                     value={query}
                     onChange={(event) => {
                         setQuery(event.target.value);
@@ -323,14 +304,12 @@ export default function BatchScreening() {
                     total={rows.length}
                     showLessItems
                     showSizeChanger={false}
-                    itemRender={renderPageItem}
                     onChange={setPage}
                 />
                 <Select
                     className="kyc-page-size"
                     popupClassName="kyc-page-size-dropdown"
                     value={pageSize}
-                    suffixIcon={<SelectChevronIcon />}
                     aria-label="Rows per page"
                     options={PAGE_SIZE_OPTIONS.map((size) => ({ value: size, label: `${size} / page` }))}
                     onChange={(size) => {

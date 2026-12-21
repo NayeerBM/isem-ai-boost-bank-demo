@@ -6,7 +6,6 @@ import {
     OfficeIcon,
     OrgChartIcon,
     SearchIcon,
-    SortIcon,
 } from "../../../assets/SVGIcon/SVGLogo";
 import { DOCUMENT_TYPES, findMatches } from "../kycScreeningData";
 import { KYC_SCREENING_PATH, UBO_SEARCH_RESULTS_PATH, UBO_VIEW_SAMPLE_PATH } from "../../../routePaths";
@@ -30,20 +29,11 @@ const DOCUMENT_ICONS = {
     shareholderAnalysis: OrgChartIcon,
 };
 
-function SortableTitle({ label }) {
-    return (
-        <span className="ubo-match-th">
-            {label}
-            <SortIcon />
-        </span>
-    );
-}
-
 const COLUMNS = [
     {
         key: "source",
         dataIndex: "source",
-        title: <SortableTitle label="Info Source" />,
+        title: "Info Source",
         width: 369,
         sorter: (a, b) => a.source.localeCompare(b.source),
         render: (source) => <span className="ubo-match-source">{source}</span>,
@@ -51,14 +41,14 @@ const COLUMNS = [
     {
         key: "name",
         dataIndex: "name",
-        title: <SortableTitle label="Company Name" />,
+        title: "Company Name",
         width: 370,
         sorter: (a, b) => a.name.localeCompare(b.name),
     },
     {
         key: "registrationNo",
         dataIndex: "registrationNo",
-        title: <SortableTitle label="Registration No." />,
+        title: "Registration No.",
         width: 369,
         sorter: (a, b) => a.registrationNo.localeCompare(b.registrationNo),
     },

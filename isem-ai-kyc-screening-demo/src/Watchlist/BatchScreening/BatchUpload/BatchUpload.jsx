@@ -5,7 +5,6 @@ import LinkButton from "../../../components/LinkButton";
 import {
     DeleteIcon,
     InfoCircleIcon,
-    SortIcon,
     StepDoneIcon,
     UploadDoneIcon,
     UploadErrorIcon,
@@ -97,24 +96,14 @@ const ERROR_COLUMNS = [
     {
         key: "fileName",
         dataIndex: "fileName",
-        title: (
-            <span className="kyc-history-th">
-                File Name
-                <SortIcon />
-            </span>
-        ),
+        title: "File Name",
         width: 205,
         sorter: (a, b) => a.fileName.localeCompare(b.fileName),
     },
     {
         key: "message",
         dataIndex: "message",
-        title: (
-            <span className="kyc-history-th">
-                Message
-                <SortIcon />
-            </span>
-        ),
+        title: "Message",
         sorter: (a, b) => a.message.localeCompare(b.message),
     },
 ];

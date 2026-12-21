@@ -1,11 +1,7 @@
 import { useMemo, useState } from "react";
 import { Button, Input, Pagination, Select, Table, Tag } from "antd";
 import {
-    ChevronLeftIcon,
-    ChevronRightIcon,
     SearchIcon,
-    SelectChevronIcon,
-    SortIcon,
     ViewIcon,
 } from "../../../assets/SVGIcon/SVGLogo";
 import { HISTORY_ROWS, HISTORY_TABS, PAGE_SIZE_OPTIONS } from "../kycScreeningData";
@@ -16,15 +12,6 @@ import { useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
 import { withQuery } from "../../../utils/withQuery";
 import "./KycHistory.scss";
-
-function SortableTitle({ label }) {
-    return (
-        <span className="kyc-history-th">
-            {label}
-            <SortIcon />
-        </span>
-    );
-}
 
 const ACTION_COLUMN = {
     key: "action",
@@ -43,28 +30,28 @@ const COLUMNS = [
     {
         key: "parameter",
         dataIndex: "parameter",
-        title: <SortableTitle label="Search Parameters" />,
+        title: "Search Parameters",
         width: 266,
         sorter: (a, b) => a.parameter.localeCompare(b.parameter),
     },
     {
         key: "screenedDate",
         dataIndex: "screenedDate",
-        title: <SortableTitle label="Screened Date" />,
+        title: "Screened Date",
         width: 270,
         sorter: (a, b) => a.screenedAt - b.screenedAt,
     },
     {
         key: "screenedBy",
         dataIndex: "screenedBy",
-        title: <SortableTitle label="Screened by" />,
+        title: "Screened by",
         width: 266,
         sorter: (a, b) => a.screenedBy.localeCompare(b.screenedBy),
     },
     {
         key: "status",
         dataIndex: "status",
-        title: <SortableTitle label="Document Status" />,
+        title: "Document Status",
         width: 266,
         sorter: (a, b) => a.status.localeCompare(b.status),
         render: (status) => (
@@ -101,19 +88,6 @@ const ACTION_RENDER = {
 // "type=name" in the URL opens the Name Screening list; UBO otherwise.
 function pickHistoryTab(type) {
     return HISTORY_TABS.some((item) => item.key === type) ? type : HISTORY_TABS[0].key;
-}
-
-function renderPageItem(page, type, element) {
-    if (type === "prev") {
-        return <ChevronLeftIcon className="kyc-pagination-arrow" />;
-    }
-    if (type === "next") {
-        return <ChevronRightIcon className="kyc-pagination-arrow" />;
-    }
-    if (type === "jump-prev" || type === "jump-next") {
-        return <span className="kyc-pagination-ellipsis">...</span>;
-    }
-    return element;
 }
 
 export default function KycHistory() {
@@ -175,6 +149,7 @@ export default function KycHistory() {
                     placeholder="Search"
                     aria-label="Search history"
                     prefix={<SearchIcon />}
+                    allowClear
                     value={query}
                     onChange={(event) => {
                         setQuery(event.target.value);
@@ -213,14 +188,12 @@ export default function KycHistory() {
                     total={rows.length}
                     showLessItems
                     showSizeChanger={false}
-                    itemRender={renderPageItem}
                     onChange={setPage}
                 />
                 <Select
                     className="kyc-page-size"
                     popupClassName="kyc-page-size-dropdown"
                     value={pageSize}
-                    suffixIcon={<SelectChevronIcon />}
                     aria-label="Rows per page"
                     options={PAGE_SIZE_OPTIONS.map((size) => ({ value: size, label: `${size} / page` }))}
                     onChange={(size) => {

@@ -166,12 +166,15 @@
         }
     }
 
-    .ant-table-column-sorters {
-        display: block;
+    // antd's own sorter, like devtest: 12px carets at the right of the cell.
+    .ant-table-column-sorter {
+        color: var(--color-text-placeholder);
+        font-size: 12px;
     }
 
-    .ant-table-column-sorter {
-        display: none;
+    .ant-table-column-sorter-up.active,
+    .ant-table-column-sorter-down.active {
+        color: var(--color-link);
     }
 
     .ant-table-tbody > tr > td {
@@ -184,9 +187,7 @@
         line-height: 1.5;
         letter-spacing: 0.4px;
 
-        &.ant-table-column-sort {
-            background: transparent;
-        }
+        // The sorted column keeps antd's light grey (#FAFAFA), like devtest.
     }
 
     .ant-table-tbody > tr {

@@ -72,12 +72,13 @@
         }
     }
 
-    &-th {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-2);
-    }
+    // Header label + Figma sort icon; replaced by antd's own sorter (devtest).
+    // &-th {
+    //     display: flex;
+    //     align-items: center;
+    //     justify-content: space-between;
+    //     gap: var(--space-2);
+    // }
 
     &-pagination {
         display: flex;
@@ -133,12 +134,15 @@
         }
     }
 
-    .ant-table-column-sorters {
-        display: block;
+    // antd's own sorter, like devtest: 12px carets at the right of the cell.
+    .ant-table-column-sorter {
+        color: var(--color-text-placeholder);
+        font-size: 12px;
     }
 
-    .ant-table-column-sorter {
-        display: none;
+    .ant-table-column-sorter-up.active,
+    .ant-table-column-sorter-down.active {
+        color: var(--color-link);
     }
 
     .ant-table-tbody > tr > td {
@@ -155,9 +159,7 @@
             padding: 12px 20px 0;
         }
 
-        &.ant-table-column-sort {
-            background: transparent;
-        }
+        // The sorted column keeps antd's light grey (#FAFAFA), like devtest.
     }
 
     .ant-table-tbody > tr:hover > td {
@@ -235,12 +237,15 @@
         width: 24px;
     }
 
-    .kyc-pagination-arrow path {
-        fill: var(--color-text-placeholder);
+    // antd's arrows (devtest): 12px, #BFBFBF, lighter when disabled.
+    .ant-pagination-item-link {
+        border: 0;
+        background: transparent;
+        color: var(--color-text-placeholder);
     }
 
-    .ant-pagination-disabled .kyc-pagination-arrow path {
-        fill: var(--color-border);
+    .ant-pagination-disabled .ant-pagination-item-link {
+        color: var(--color-border);
     }
 
     .ant-pagination-item,
