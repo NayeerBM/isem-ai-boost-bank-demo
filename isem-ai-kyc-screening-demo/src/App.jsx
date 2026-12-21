@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import AppLayout from "./AppLayout/AppLayout";
 import KycScreening from "./Watchlist/KycScreening/KycScreening";
 import BatchScreening from "./Watchlist/BatchScreening/BatchScreening";
+import BatchUpload from "./Watchlist/BatchScreening/BatchUpload/BatchUpload";
 import UboMatchSelection from "./Watchlist/KycScreening/UboMatchSelection/UboMatchSelection";
 import LoginPage from "./LoginPage/LoginPage";
 import PendingPage from "./PendingPage/PendingPage";
@@ -11,6 +12,7 @@ import {
     APP_CENTER_PATH,
     BATCH_FILE_PREVIEW_PATH,
     BATCH_SCREENING_PATH,
+    BATCH_UPLOAD_PATH,
     GUIDEBOOK_PATH,
     KYC_SCREENING_PATH,
     KYC_SEARCH_RESULTS_PATH,
@@ -79,6 +81,12 @@ const ROUTES = [
         menuPath: BATCH_SCREENING_PATH,
         crumbs: [WATCHLIST_CRUMB, "Batch Screening"],
         Page: BatchScreening,
+    },
+    {
+        path: BATCH_UPLOAD_PATH,
+        menuPath: BATCH_SCREENING_PATH,
+        crumbs: [WATCHLIST_CRUMB, BATCH_CRUMB, "Upload"],
+        Page: BatchUpload,
     },
     {
         path: BATCH_FILE_PREVIEW_PATH,

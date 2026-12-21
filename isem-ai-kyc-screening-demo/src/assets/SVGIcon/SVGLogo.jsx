@@ -648,3 +648,35 @@ export function RowArchiveIcon(props) {
         </svg>
     );
 }
+
+// Batch upload: All Done (Color/Tick): Figma SVG, unchanged (viewBox crops the exported frame)
+export function UploadDoneIcon(props) {
+    return (
+        <svg width="80" height="80" viewBox="801 257.74 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M841 264.209C822.36 264.209 807.25 279.222 807.25 297.74C807.25 316.259 822.36 331.271 841 331.271C859.64 331.271 874.75 316.259 874.75 297.74C874.75 279.222 859.64 264.209 841 264.209Z" fillRule="evenodd" clipRule="evenodd" fill="#1A7D71" />
+            <path d="M835.56 309.13L833.43 307.013L854.078 286.425C854.784 285.723 855.928 285.723 856.634 286.425L857.487 287.272C858.193 287.973 858.193 289.11 857.487 289.812L838.117 309.13C837.411 309.832 836.267 309.832 835.56 309.13Z" fillRule="evenodd" clipRule="evenodd" fill="white" />
+            <path d="M840.245 307.013L838.114 309.13C837.408 309.832 836.263 309.832 835.557 309.13L827.073 300.701C826.366 299.999 826.366 298.862 827.073 298.16L827.925 297.314C828.631 296.612 829.776 296.612 830.482 297.314L840.245 307.013Z" fillRule="evenodd" clipRule="evenodd" fill="white" />
+        </svg>
+    );
+}
+
+// Upload validation: Error Found (Color/Exclamation point, Internal Upload template): Figma SVG, unchanged (viewBox crops the exported frame)
+export function UploadErrorIcon(props) {
+    return (
+        <svg width="80" height="80" viewBox="801 258 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M841 264.25C822.36 264.25 807.25 279.36 807.25 298C807.25 316.64 822.36 331.75 841 331.75C859.64 331.75 874.75 316.64 874.75 298C874.75 279.36 859.64 264.25 841 264.25Z" fillRule="evenodd" clipRule="evenodd" fill="#E53935" />
+            <path d="M842.377 307.643H841.171C840.173 307.643 839.363 306.833 839.363 305.835V282.933C839.363 281.934 840.173 281.125 841.171 281.125H842.377C843.375 281.125 844.185 281.934 844.185 282.933V305.835C844.185 306.833 843.375 307.643 842.377 307.643Z" fillRule="evenodd" clipRule="evenodd" fill="white" />
+            <path d="M842.377 315.054H841.171C840.173 315.054 839.363 314.244 839.363 313.246V312.04C839.363 311.042 840.173 310.232 841.171 310.232H842.377C843.375 310.232 844.185 311.042 844.185 312.04V313.246C844.185 314.244 843.375 315.054 842.377 315.054Z" fillRule="evenodd" clipRule="evenodd" fill="white" />
+        </svg>
+    );
+}
+
+// Upload steps: finished step (tick + charm:tick): Figma SVG, unchanged (viewBox crops the exported frame)
+export function StepDoneIcon(props) {
+    return (
+        <svg width="12" height="12" viewBox="667 150 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <circle cx="673" cy="156" r="6" fill="#264886" />
+            <path d="M670.375 156.375L672.125 158.125L675.625 154.375" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
+        </svg>
+    );
+}

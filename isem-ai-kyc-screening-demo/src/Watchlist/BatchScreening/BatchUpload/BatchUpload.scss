@@ -1,0 +1,240 @@
+// Batch Screening > Upload (Figma 87940:153754 / 153796 / 153884).
+
+.batch-upload {
+    // Steps 30px under the breadcrumb (y 150), the form 30px under them (y 213).
+    padding-top: 30px;
+}
+
+// Steps: 12px dots 172px apart, joined by 160px lines; labels 6px below.
+// Figma centres the bar 4px right of the content centre.
+.batch-progress {
+    position: relative;
+    left: 4px;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &-step {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        width: 172px;
+
+        // Line to the next dot.
+        &:not(:last-child)::after {
+            position: absolute;
+            top: 5.5px;
+            left: calc(50% + 6px);
+            width: 160px;
+            border-top: 1px solid var(--color-border);
+            content: "";
+        }
+    }
+
+    &-done:not(:last-child)::after {
+        border-color: var(--color-link);
+    }
+
+    &-dot {
+        display: block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--color-border);
+    }
+
+    // Current: #264886 ring around a white centre, with Figma's Highlight glow.
+    &-current &-dot {
+        border: 2px solid var(--color-link);
+        background: var(--color-surface);
+        box-shadow: 0 0 5px 2px rgb(191 207 235 / 80%);
+    }
+
+    &-label {
+        color: var(--color-border);
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    &-done &-label,
+    &-current &-label {
+        color: var(--color-link);
+    }
+
+    // Figma bolds the current label on Upload Type (500 on the other frames).
+    &-current &-label {
+        font-weight: 700;
+    }
+}
+
+// Title + note on the left (250 wide), the form from x 592 (330 in).
+.batch-upload-section {
+    display: flex;
+    gap: 80px;
+    margin-top: 30px;
+}
+
+.batch-upload-intro {
+    flex-shrink: 0;
+    width: 250px;
+}
+
+.batch-upload-title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-title);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+}
+
+.batch-upload-note {
+    margin: 10px 0 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+}
+
+.batch-upload-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.batch-choice {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    &-label {
+        display: flex;
+        align-items: center;
+        gap: var(--space-1);
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-body);
+        font-weight: 700;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+    }
+
+    &-options {
+        display: flex;
+        gap: 10px;
+    }
+
+    // 150x46, 1px #D9D9D9 inside stroke; chosen = #264886 fill, white 600.
+    &-option.ant-btn {
+        width: 150px;
+        height: 46px;
+        padding: 0;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-control);
+        background: var(--color-surface);
+        color: var(--color-text);
+        font-size: var(--font-size-title);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+
+        &:hover,
+        &:focus {
+            border-color: var(--color-link);
+            background: var(--color-surface);
+            color: var(--color-text);
+        }
+    }
+
+    &-option-active.ant-btn {
+        &,
+        &:hover,
+        &:focus {
+            border-color: var(--color-link);
+            background: var(--color-link);
+            color: var(--color-on-dark);
+            font-weight: 600;
+        }
+    }
+}
+
+// Upload File: 828 wide drop zone, the KYC upload component.
+.batch-upload-files {
+    width: 100%;
+}
+
+// Cancel/Back + Next/Save: 100x46, 10px apart, 20px under the form, right.
+.batch-upload-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+
+    .kyc-secondary-button.ant-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+// Result card: 1158 wide, 1px border, radius 16. Icon 80px at y 45, title
+// at 134.5, text at 167.5, then the button 20px below.
+.batch-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+    padding: 44px var(--space-5) 44.5px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    text-align: center;
+
+    &-icon {
+        display: block;
+    }
+
+    &-title {
+        margin: 9.5px 0 0;
+        color: var(--color-text);
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 23px;
+    }
+
+    &-text {
+        margin: 10px 0 0;
+        color: var(--color-text);
+        font-size: var(--font-size-title);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+    }
+
+    .batch-result-button.ant-btn {
+        width: auto;
+        margin-top: 20px;
+        padding: 0 var(--space-4);
+    }
+}
+
+// Error table: 1078 wide (40px in from the card), File Name 205px.
+.batch-error-table {
+    width: 1078px;
+    max-width: 100%;
+    margin-top: 19.5px;
+    text-align: left;
+}
+
+.batch-info-tooltip {
+    max-width: 280px;
+}
