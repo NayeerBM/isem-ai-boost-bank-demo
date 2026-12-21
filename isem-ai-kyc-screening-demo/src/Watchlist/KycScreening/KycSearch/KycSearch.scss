@@ -304,8 +304,9 @@
         padding: 27px 47px 28px;
     }
 
+    // devtest: the drop zone keeps its border on hover.
     &:not(.ant-upload-disabled):hover {
-        border-color: var(--color-primary);
+        border-color: var(--color-border);
     }
 }
 
