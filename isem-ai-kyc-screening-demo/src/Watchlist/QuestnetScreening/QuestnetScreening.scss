@@ -1,0 +1,31 @@
+// Questnet Screening list: same toolbar, table and pagination as Batch
+// Screening; only the New Screening pill is new.
+
+// Figma: 106x30 pill, padding 6px 8px, #FAFAFA, radius 32, 12px/500 label.
+.batch-toolbar .questnet-new-button.ant-btn {
+    display: inline-flex;
+    align-items: center;
+    width: 106px;
+    height: 30px;
+
+    // antd forces padding-top: 0.01px on links: no vertical padding, flex centres.
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+
+    &:focus {
+        background: var(--color-surface-muted);
+        color: var(--color-text);
+    }
+
+    &:hover {
+        background: var(--color-surface-hover);
+        color: var(--color-text);
+    }
+}
