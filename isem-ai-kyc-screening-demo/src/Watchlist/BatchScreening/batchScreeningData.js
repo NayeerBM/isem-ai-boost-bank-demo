@@ -98,6 +98,11 @@ export function unarchiveBatch(tab, key) {
     store[tab].list = [{ ...row, status: row.previous ?? BATCH_STATUS.completed }, ...store[tab].list];
 }
 
+// Ingest (devtest): Pending -> In Progress -> Completed.
+export function setBatchStatus(tab, key, status) {
+    store[tab].list = store[tab].list.map((item) => (item.key === key ? { ...item, status } : item));
+}
+
 // A submitted upload starts as Pending at the top of its list.
 export function addUploadedBatch(tab, files) {
     uploads += 1;

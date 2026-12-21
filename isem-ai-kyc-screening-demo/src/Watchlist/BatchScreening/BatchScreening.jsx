@@ -26,6 +26,7 @@ import {
     BATCH_STATUS,
     BATCH_TABS,
     getBatches,
+    setBatchStatus,
     unarchiveBatch,
 } from "./batchScreeningData";
 import "../KycScreening/KycHistory/KycHistory.scss";
@@ -86,6 +87,8 @@ const VIEW_COLUMNS = {
 };
 
 const TAB_KEYS = BATCH_TABS.map((item) => item.key);
+// How long an ingested batch stays In Progress.
+const INGEST_TIME = 4000;
 const VIEWS = ["list", "archived"];
 
 function pick(value, allowed) {
@@ -160,6 +163,19 @@ export default function BatchScreening() {
         downloadFile(`${row.batchId}_result.csv`, lines.join("\n"));
     };
 
+    // devtest "Ingest": starts screening a Pending file. With no server here,
+    // the batch finishes after a few seconds.
+    const ingest = (row) => {
+        setBatchStatus(tab, row.key, BATCH_STATUS.inProgress);
+        setVersion((value) => value + 1);
+        message.success("Screening started.");
+        setTimeout(() => {
+            setBatchStatus(tab, row.key, BATCH_STATUS.completed);
+            setVersion((value) => value + 1);
+            message.success(`${row.fileName} screening completed.`);
+        }, INGEST_TIME);
+    };
+
     const renderAction = (_, row) => {
         if (archived) {
             return (
@@ -183,7 +199,14 @@ export default function BatchScreening() {
                 </>
             );
         }
-        // Pending / Error: view the uploaded file.
+        if (row.status === BATCH_STATUS.pending) {
+            return (
+                <ActionButton label={`Ingest ${row.fileName}`} tip="Ingest" onClick={() => ingest(row)}>
+                    <FileScanIcon />
+                </ActionButton>
+            );
+        }
+        // Error: view the uploaded file.
         return (
             <ActionButton label={`View ${row.fileName}`} tip="View File" onClick={() => setPreview(row)}>
                 <FileScanIcon />
