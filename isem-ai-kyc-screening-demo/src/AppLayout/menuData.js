@@ -9,7 +9,7 @@ import {
     HomeIcon,
     TxMonitoringIcon,
 } from "../assets/SVGIcon/SVGLogo";
-import { KYC_SCREENING_PATH } from "../routePaths";
+import { BATCH_SCREENING_PATH, KYC_SCREENING_PATH } from "../routePaths";
 
 // Sidebar in Figma order. Sub pages and their URLs are devtest's (main.js
 // menu, 2026-12-18); only KYC Screening is built, the others open an empty
@@ -70,7 +70,7 @@ export const MENU = [
             { label: "Case Workflow", path: "/watchlist/case-workflow" },
             { label: "KYC Screening", path: KYC_SCREENING_PATH },
             { label: "Internal Upload", path: "/watchlist/internal-upload" },
-            { label: "Batch Screening", path: "/watchlist/batch-screening" },
+            { label: "Batch Screening", path: BATCH_SCREENING_PATH },
             { label: "Questnet Screening", path: "/watchlist/questnet-screening" },
             { label: "Maintenance", path: "/watchlist/maintenance" },
         ],

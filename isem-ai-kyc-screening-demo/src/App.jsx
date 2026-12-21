@@ -2,12 +2,15 @@ import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import AppLayout from "./AppLayout/AppLayout";
 import KycScreening from "./Watchlist/KycScreening/KycScreening";
+import BatchScreening from "./Watchlist/BatchScreening/BatchScreening";
 import UboMatchSelection from "./Watchlist/KycScreening/UboMatchSelection/UboMatchSelection";
 import LoginPage from "./LoginPage/LoginPage";
 import PendingPage from "./PendingPage/PendingPage";
 import { MENU } from "./AppLayout/menuData";
 import {
     APP_CENTER_PATH,
+    BATCH_FILE_PREVIEW_PATH,
+    BATCH_SCREENING_PATH,
     GUIDEBOOK_PATH,
     KYC_SCREENING_PATH,
     KYC_SEARCH_RESULTS_PATH,
@@ -25,10 +28,13 @@ import "./App.scss";
 const WATCHLIST_GROUP = MENU.find((group) => group.crumb === "Watchlist Monitoring");
 const WATCHLIST_CRUMB = { label: WATCHLIST_GROUP.crumb, path: WATCHLIST_GROUP.children[0].path };
 const KYC_CRUMB = { label: "KYC Screening", path: KYC_SCREENING_PATH };
+const BATCH_CRUMB = { label: "Batch Screening", path: BATCH_SCREENING_PATH };
+// Pages built in this project; the other sidebar pages are empty for now.
+const BUILT_PAGES = [KYC_SCREENING_PATH, BATCH_SCREENING_PATH];
 
 // Sidebar pages that are not built yet: their devtest URL opens an empty page.
 const PENDING_MENU_ROUTES = MENU.flatMap((group) => group.children
-    .filter((child) => child.path !== KYC_SCREENING_PATH)
+    .filter((child) => !BUILT_PAGES.includes(child.path))
     .map((child) => ({
         path: child.path,
         menuPath: child.path,
@@ -66,6 +72,18 @@ const ROUTES = [
         path: UBO_VIEW_SAMPLE_PATH,
         menuPath: KYC_SCREENING_PATH,
         crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, "View Sample"],
+        Page: PendingPage,
+    },
+    {
+        path: BATCH_SCREENING_PATH,
+        menuPath: BATCH_SCREENING_PATH,
+        crumbs: [WATCHLIST_CRUMB, "Batch Screening"],
+        Page: BatchScreening,
+    },
+    {
+        path: BATCH_FILE_PREVIEW_PATH,
+        menuPath: BATCH_SCREENING_PATH,
+        crumbs: [WATCHLIST_CRUMB, BATCH_CRUMB, "File Preview"],
         Page: PendingPage,
     },
     ...PENDING_MENU_ROUTES,

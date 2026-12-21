@@ -570,3 +570,81 @@ export function ChatMinusIcon(props) {
         </svg>
     );
 }
+
+// Batch Screening toolbar: Upload (mynaui:upload): Figma SVG, unchanged (viewBox crops the exported frame)
+export function BatchUploadIcon(props) {
+    return (
+        <svg width="20" height="20" viewBox="1349 197 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M1352.33 210.337V211.167C1352.33 211.83 1352.6 212.466 1353.06 212.934C1353.53 213.403 1354.17 213.667 1354.83 213.667H1363.17C1363.83 213.667 1364.46 213.403 1364.93 212.934C1365.4 212.466 1365.67 211.83 1365.67 211.167V210.333M1359 209.917V200.75M1356.08 203.667L1359 200.75L1361.92 203.667" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+        </svg>
+    );
+}
+
+// Batch Screening toolbar: template (proicons:document): Figma SVG, unchanged (viewBox crops the exported frame)
+export function TemplateDocumentIcon(props) {
+    return (
+        <svg width="20" height="20" viewBox="1315 197 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M1321.67 199.292H1328.33C1329.94 199.292 1331.25 200.598 1331.25 202.208V211.792C1331.25 213.403 1329.94 214.708 1328.33 214.708H1321.67C1320.06 214.708 1318.75 213.403 1318.75 211.792V202.208C1318.75 200.598 1320.06 199.292 1321.67 199.292Z" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+            <path d="M1322.08 202.629H1327.92M1322.08 205.962H1327.92M1322.08 209.296H1325" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+        </svg>
+    );
+}
+
+// Batch Screening toolbar: Archive: Figma SVG, unchanged (viewBox crops the exported frame)
+export function BatchArchiveToolIcon(props) {
+    return (
+        <svg width="20" height="20" viewBox="1281 197 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M1285.17 200.333H1296.83C1297.75 200.333 1298.5 201.079 1298.5 202C1298.5 202.92 1297.75 203.667 1296.83 203.667H1285.17C1284.25 203.667 1283.5 202.92 1283.5 202C1283.5 201.079 1284.25 200.333 1285.17 200.333Z" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+            <path d="M1285.17 203.667V212C1285.17 212.442 1285.34 212.866 1285.66 213.178C1285.97 213.491 1286.39 213.667 1286.83 213.667H1295.17C1295.61 213.667 1296.03 213.491 1296.35 213.178C1296.66 212.866 1296.83 212.442 1296.83 212V203.667" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+            <path d="M1289.33 207H1292.67" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+        </svg>
+    );
+}
+
+// Batch row action: view file (lucide:file-scan): Figma SVG, unchanged (viewBox crops the exported frame)
+export function FileScanIcon(props) {
+    return (
+        <svg width="18" height="18" viewBox="1366 306 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M1380 313.5V311.25L1376.25 307.5H1369.5C1369.1 307.5 1368.72 307.658 1368.44 307.939C1368.16 308.221 1368 308.602 1368 309V321C1368 321.398 1368.16 321.779 1368.44 322.061C1368.72 322.342 1369.1 322.5 1369.5 322.5H1372.5" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+            <path d="M1375.5 307.5V310.5C1375.5 310.898 1375.66 311.279 1375.94 311.561C1376.22 311.842 1376.6 312 1377 312H1380M1377 316.5C1376.6 316.5 1376.22 316.658 1375.94 316.939C1375.66 317.221 1375.5 317.602 1375.5 318M1380 316.5C1380.4 316.5 1380.78 316.658 1381.06 316.939C1381.34 317.221 1381.5 317.602 1381.5 318M1380 322.5C1380.4 322.5 1380.78 322.342 1381.06 322.061C1381.34 321.779 1381.5 321.398 1381.5 321M1377 322.5C1376.6 322.5 1376.22 322.342 1375.94 322.061C1375.66 321.779 1375.5 321.398 1375.5 321" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+        </svg>
+    );
+}
+
+// Batch row action: in progress (icon-park-outline:loading-one): Figma SVG, unchanged (viewBox crops the exported frame; gradient id renamed)
+export function LoadingIcon(props) {
+    return (
+        <svg width="18" height="18" viewBox="1366 438 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M1374 439.5V441M1377.75 440.505L1377 441.804M1380.49 443.25L1379.2 444M1381.5 447H1380M1380.49 450.75L1379.2 450M1377.75 453.495L1377 452.196M1374 454.5V453M1370.25 453.495L1371 452.196M1367.5 450.75L1368.8 450M1366.5 447H1368M1367.5 443.25L1368.8 444M1370.25 440.505L1371 441.804" strokeLinecap="round" strokeLinejoin="round" stroke="url(#batch-loading-gradient)" />
+            <defs>
+                <linearGradient id="batch-loading-gradient" x1="1381.42" y1="447" x2="1366.01" y2="447" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#161419" />
+                    <stop offset="1" stopColor="#D9D9D9" />
+                </linearGradient>
+            </defs>
+        </svg>
+    );
+}
+
+// Batch row action: download (file-download): Figma SVG, unchanged (viewBox crops the exported frame)
+export function FileDownloadIcon(props) {
+    return (
+        <svg width="18" height="18" viewBox="1353.5 570 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M1363 572.25V575.25C1363 575.449 1363.08 575.64 1363.22 575.78C1363.36 575.921 1363.55 576 1363.75 576H1366.75" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+            <path d="M1365.25 585.75H1357.75C1357.35 585.75 1356.97 585.592 1356.69 585.311C1356.41 585.029 1356.25 584.648 1356.25 584.25V573.75C1356.25 573.352 1356.41 572.971 1356.69 572.689C1356.97 572.408 1357.35 572.25 1357.75 572.25H1363L1366.75 576V584.25C1366.75 584.648 1366.59 585.029 1366.31 585.311C1366.03 585.592 1365.65 585.75 1365.25 585.75Z" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+            <path d="M1361.5 578.25V582.75" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+            <path d="M1359.25 580.5L1361.5 582.75L1363.75 580.5" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+        </svg>
+    );
+}
+
+// Batch row action: archive: Figma SVG, unchanged (viewBox crops the exported frame)
+export function RowArchiveIcon(props) {
+    return (
+        <svg width="18" height="18" viewBox="1378.5 570 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M1381.25 573H1391.75C1392.58 573 1393.25 573.672 1393.25 574.5C1393.25 575.328 1392.58 576 1391.75 576H1381.25C1380.42 576 1379.75 575.328 1379.75 574.5C1379.75 573.672 1380.42 573 1381.25 573Z" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+            <path d="M1381.25 576V583.5C1381.25 583.898 1381.41 584.279 1381.69 584.561C1381.97 584.842 1382.35 585 1382.75 585H1390.25C1390.65 585 1391.03 584.842 1391.31 584.561C1391.59 584.279 1391.75 583.898 1391.75 583.5V576" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+            <path d="M1385 579H1388" strokeLinecap="round" strokeLinejoin="round" stroke="#161419" />
+        </svg>
+    );
+}

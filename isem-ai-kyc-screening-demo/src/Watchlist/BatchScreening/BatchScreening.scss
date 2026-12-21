@@ -1,0 +1,164 @@
+// Batch Screening list (Figma "Batch Screening", 87940:153194): tabs, toolbar
+// (search, filter, archive, template, Upload), table 1158 wide, pagination.
+
+.batch-screening {
+    margin-top: var(--space-4);
+}
+
+// Tabs: 14px/600, padding 8px 16px; Figma hug widths 135 and 145.
+.batch-tab.ant-btn {
+    font-size: var(--font-size-title);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+}
+
+.batch-tab-ubo.ant-btn {
+    min-width: 135px;
+}
+
+.batch-tab-name.ant-btn {
+    min-width: 145px;
+}
+
+// Archive and template buttons: 30px pills like Filter.
+.batch-tool.ant-btn {
+    &.batch-tool-active,
+    &.batch-tool-active:hover,
+    &.batch-tool-active:focus {
+        background: rgb(170 38 60 / 10%);
+
+        path {
+            stroke: var(--color-brand);
+        }
+    }
+}
+
+// Upload: 76x30 pill, 20px icon + 12px label 4px apart. antd styles link
+// buttons as inline-block with their own padding, hence the toolbar scope.
+.batch-toolbar .batch-upload-button.ant-btn {
+    display: inline-flex;
+    width: 76px;
+    align-items: center;
+    gap: var(--space-1);
+    height: 30px;
+
+    // antd forces padding-top: 0.01px on links: no vertical padding, flex centres.
+    padding: 0 5px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+
+    &:focus {
+        background: var(--color-surface-muted);
+        color: var(--color-text);
+    }
+
+    &:hover {
+        background: var(--color-surface-hover);
+    }
+
+    svg {
+        flex-shrink: 0;
+    }
+}
+
+// Status chips: 4px 8px, radius 8, 12px/500 white.
+.batch-status.ant-tag {
+    margin: 0;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: var(--radius-chip);
+    color: var(--color-on-dark);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+
+    &.batch-status-pending {
+        background: #FF784B;
+    }
+
+    &.batch-status-in-progress {
+        background: #EFBB00;
+    }
+
+    &.batch-status-completed {
+        background: #16A34A;
+    }
+
+    &.batch-status-error {
+        background: var(--color-danger);
+    }
+
+    &.batch-status-archived {
+        background: var(--color-text-secondary);
+    }
+}
+
+.batch-table {
+    // Action: 18px icons, 7px apart, centred in the 90px column.
+    td.batch-action-cell {
+        .ant-table-cell-content,
+        & {
+            text-align: center;
+        }
+    }
+
+    td.batch-action-cell > * {
+        vertical-align: top;
+    }
+
+    .batch-action.ant-btn {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        line-height: 0;
+
+        & + .batch-action {
+            margin-left: 7px;
+        }
+
+        svg {
+            display: block;
+        }
+
+        &:hover,
+        &:focus {
+            background: transparent;
+            opacity: 0.7;
+        }
+    }
+
+    td.kyc-history-action .batch-action svg {
+        margin: 0;
+    }
+
+    .batch-loading {
+        animation: batch-spin 1.2s linear infinite;
+    }
+
+    .ant-table-cell-ellipsis {
+        padding-right: var(--space-3);
+    }
+}
+
+@keyframes batch-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .batch-table .batch-loading {
+        animation: none;
+    }
+}

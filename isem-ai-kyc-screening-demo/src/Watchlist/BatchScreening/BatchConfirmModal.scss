@@ -1,0 +1,18 @@
+// Figma "Archive" / "Unarchive": 500x260, shadow only (no border), text at
+// y 98, buttons at y 149.
+.batch-confirm-modal {
+    .ant-modal-content {
+        height: 260px;
+        border: 0;
+    }
+
+    // Header is 53px tall; 45px more puts the text at 98.
+    .ant-modal-body {
+        padding-top: 45px;
+    }
+}
+
+.batch-confirm-modal-text.ubo-confirm-modal-text {
+    width: auto;
+    padding: 0 var(--space-5);
+}
