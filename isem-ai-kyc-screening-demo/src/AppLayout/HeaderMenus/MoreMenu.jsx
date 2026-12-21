@@ -49,7 +49,10 @@ export default function MoreMenu({ currentPath }) {
 
     return (
         <Popover
-            trigger="click"
+            // Like devtest: opens on hover after 0.1s (click works too).
+            trigger={["hover", "click"]}
+            mouseEnterDelay={0.1}
+            mouseLeaveDelay={0.1}
             placement="bottom"
             // Same top as the user menu (53px); Figma does not place this one.
             align={{ offset: [0, 8] }}

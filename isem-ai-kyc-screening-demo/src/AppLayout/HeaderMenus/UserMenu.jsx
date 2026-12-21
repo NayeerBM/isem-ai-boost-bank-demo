@@ -63,7 +63,10 @@ export default function UserMenu() {
 
     return (
         <Popover
-            trigger="click"
+            // Like devtest: opens on hover after 0.1s (click works too).
+            trigger={["hover", "click"]}
+            mouseEnterDelay={0.1}
+            mouseLeaveDelay={0.1}
             placement="bottomRight"
             // Figma: 3px below the avatar pill, 1px past its right edge.
             align={{ offset: [1, 3] }}

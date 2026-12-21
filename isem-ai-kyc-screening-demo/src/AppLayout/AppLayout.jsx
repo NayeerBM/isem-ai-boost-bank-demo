@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import { Button, Popover } from "antd";
+import { Button, Popover, Tooltip } from "antd";
 import { Link } from "react-router-dom";
 import logo from "../assets/images/logo.png";
 import {
@@ -161,21 +161,26 @@ function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
             </Link>
 
             <div className="app-header-actions">
-                <Button type="text" className="header-icon" aria-label="Notifications">
-                    <BellIcon />
-                    <span className="header-dot" />
-                </Button>
-                <Button
-                    type="text"
-                    className="header-icon"
-                    aria-label="AI chat"
-                    aria-expanded={chatOpen}
-                    onClick={onChatToggle}
-                >
-                    <MessageIcon />
-                    <span className="header-ai">AI</span>
-                    <span className="header-dot header-dot-chat" />
-                </Button>
+                {/* Tooltips under the icons, as devtest names them. */}
+                <Tooltip title="Notification" placement="bottom">
+                    <Button type="text" className="header-icon" aria-label="Notifications">
+                        <BellIcon />
+                        <span className="header-dot" />
+                    </Button>
+                </Tooltip>
+                <Tooltip title="Messenger" placement="bottom">
+                    <Button
+                        type="text"
+                        className="header-icon"
+                        aria-label="AI chat"
+                        aria-expanded={chatOpen}
+                        onClick={onChatToggle}
+                    >
+                        <MessageIcon />
+                        <span className="header-ai">AI</span>
+                        <span className="header-dot header-dot-chat" />
+                    </Button>
+                </Tooltip>
                 <MoreMenu currentPath={currentPath} />
                 <UserMenu />
             </div>
