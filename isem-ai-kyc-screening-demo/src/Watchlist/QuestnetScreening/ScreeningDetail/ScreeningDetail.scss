@@ -1,0 +1,168 @@
+// Screening Detail: "Search Record" chips, Company Details card (1158 wide),
+// tab bar, sub tabs, then each table's search/filter row and table, all 16px
+// apart as in Figma.
+
+.questnet-detail {
+    margin-top: var(--space-4);
+
+    &-missing {
+        padding-top: 120px;
+    }
+}
+
+// Search Record: 14px/700 title, then one row of chips per company, 10px apart.
+.questnet-record {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    // Figma: 102px wide, 20px line, centred on the 36px chips.
+    &-title.text-title {
+        flex-shrink: 0;
+        width: 102px;
+        margin: 8px 0 0;
+        line-height: 20px;
+        white-space: nowrap;
+    }
+
+    &-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.questnet-record-row.ant-btn {
+    display: flex;
+    gap: 10px;
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+
+    &:hover,
+    &:focus {
+        background: transparent;
+    }
+
+    &[aria-pressed] {
+        cursor: pointer;
+    }
+}
+
+// Figma chip: 36px, padding 8px 16px (border inside), radius 16, 12px text
+// with a 700 label. Scoped to beat antd's ".ant-btn > span" inline-block.
+.questnet-record-row.ant-btn > .questnet-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 15px;
+    border: 1px solid var(--color-text);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+    white-space: pre;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+
+    strong {
+        font-weight: 700;
+    }
+}
+
+// The company not shown below: lighter chips (assumption, Figma shows both
+// rows alike).
+.questnet-record-row-off.ant-btn > .questnet-chip {
+    border-color: var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+.questnet-record-row-off.ant-btn:hover > .questnet-chip {
+    border-color: var(--color-text-secondary);
+}
+
+// Company Details: 52px header with a 1px line, two 551px lists of 32px rows.
+.questnet-card {
+    margin-top: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+
+    &-title.text-title {
+        margin: 0;
+        padding: 15px 19px 16px;
+        border-bottom: 1px solid var(--color-border);
+        line-height: 20px;
+    }
+
+    &-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: var(--space-4);
+        margin: 0;
+        padding: 15px 19px 19px;
+    }
+
+    &-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-4);
+        height: 32px;
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+
+        dt {
+            flex-shrink: 0;
+            color: var(--color-text-secondary);
+        }
+
+        dd {
+            overflow: hidden;
+            margin: 0;
+            color: var(--color-text);
+            text-align: right;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+}
+
+// Tab bar: 14px/600 chips; sub tabs: 12px/500 chips.
+.questnet-tabs {
+    margin-top: var(--space-4);
+
+    .kyc-segment-item.ant-btn {
+        font-size: var(--font-size-title);
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 0.2px;
+    }
+}
+
+.questnet-subtabs {
+    margin-top: var(--space-4);
+
+    .kyc-segment-item.ant-btn {
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.4px;
+    }
+
+    // Figma colours More Details' open sub tab red, Related Entities' navy.
+    &-more .kyc-segment-item-active.ant-btn {
+        &,
+        &:hover,
+        &:focus {
+            background: var(--color-brand);
+        }
+    }
+}
