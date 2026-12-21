@@ -138,9 +138,13 @@
     flex-shrink: 0;
     width: var(--sidebar-width);
     height: calc(100vh - var(--header-height));
-    overflow-y: auto;
+    overflow: hidden auto;
     padding: 10px var(--space-5);
     background: var(--color-surface-muted);
+
+    // devtest: the width eases over 0.2s when it collapses or expands.
+    white-space: nowrap;
+    transition: width 0.2s;
 
     // Figma "navbar_collapsed": 76px, 20px icons at x 28 and 40px apart,
     // the first one 20px below the header.
@@ -285,8 +289,9 @@
     box-shadow: none;
 }
 
-// Groups open on click (devtest); the hover colour is the sub item's.
+// Groups open on click (devtest). Hover only darkens the text, as devtest does.
 .sidebar-item.ant-btn:not(.sidebar-item-active) {
+    transition: color var(--transition-fast);
     cursor: pointer;
 
     // antd keeps focus after a click; only keyboard focus keeps the grey.
@@ -295,10 +300,13 @@
         color: var(--color-text-secondary);
     }
 
-    &:hover,
+    &:hover {
+        background: transparent;
+        color: var(--color-text);
+    }
+
     &:focus-visible {
         background: var(--color-surface-hover);
-        color: var(--color-text-secondary);
     }
 }
 
@@ -371,9 +379,12 @@
 }
 
 a.sidebar-subitem {
-    transition: background var(--transition-fast);
+    transition: color var(--transition-fast);
 
-    &:hover,
+    &:hover {
+        color: var(--color-text);
+    }
+
     &:focus-visible {
         background: var(--color-surface-hover);
         color: var(--color-text);
