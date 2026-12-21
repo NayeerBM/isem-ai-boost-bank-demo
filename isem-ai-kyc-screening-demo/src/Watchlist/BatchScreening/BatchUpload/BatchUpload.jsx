@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, message, Table, Tooltip, Upload } from "antd";
+import { Button, message, Radio, Steps, Table, Tooltip, Upload } from "antd";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
 import {
@@ -28,19 +28,17 @@ const ERROR_MESSAGES = [
     "ADD_DEL_MODE expected values are 'ADD', 'DEL' or 'UPDATE'.",
 ];
 
+// antd Steps (devtest) with Figma's dots: done = check, current = ring.
 function Progress({ step }) {
     return (
-        <ol className="batch-progress" aria-label="Upload steps">
-            {STEPS.map((label, index) => {
-                const state = index < step ? "done" : index === step ? "current" : "next";
-                return (
-                    <li key={label} className={`batch-progress-step batch-progress-${state}`} aria-current={index === step ? "step" : undefined}>
-                        {state === "done" ? <StepDoneIcon className="batch-progress-dot" /> : <span className="batch-progress-dot" />}
-                        <span className="batch-progress-label">{label}</span>
-                    </li>
-                );
-            })}
-        </ol>
+        <Steps
+            className="batch-progress"
+            current={step}
+            progressDot={(_, { status }) => (status === "finish"
+                ? <StepDoneIcon className="batch-progress-dot" />
+                : <span className="batch-progress-dot" />)}
+            items={STEPS.map((title) => ({ title }))}
+        />
     );
 }
 
@@ -57,20 +55,15 @@ function ChoiceGroup({ id, label, info, options, value, onChange }) {
                     </Tooltip>
                 )}
             </span>
-            <div className="batch-choice-options" role="radiogroup" aria-labelledby={id}>
-                {options.map((option) => (
-                    <Button
-                        key={option}
-                        type="text"
-                        role="radio"
-                        aria-checked={option === value}
-                        className={`batch-choice-option${option === value ? " batch-choice-option-active" : ""}`}
-                        onClick={() => onChange(option)}
-                    >
-                        {option}
-                    </Button>
-                ))}
-            </div>
+            <Radio.Group
+                className="batch-choice-options"
+                aria-labelledby={id}
+                optionType="button"
+                buttonStyle="solid"
+                options={options}
+                value={value}
+                onChange={(event) => onChange(event.target.value)}
+            />
         </div>
     );
 }

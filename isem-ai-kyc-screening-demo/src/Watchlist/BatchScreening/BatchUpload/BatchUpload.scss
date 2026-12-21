@@ -2,68 +2,89 @@
     padding-top: 30px;
 }
 
-.batch-progress {
+// antd Steps (progressDot) laid out as Figma: three 172px steps, 12px dots,
+// 160px lines from dot to dot, 10px labels 6px below.
+.batch-progress.ant-steps {
     position: relative;
     left: 4px;
-    display: flex;
     justify-content: center;
-    margin: 0;
-    padding: 0;
-    list-style: none;
 
-    &-step {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
+    .ant-steps-item {
+        flex: none;
         width: 172px;
+        overflow: visible;
+    }
 
-        &:not(:last-child)::after {
-            position: absolute;
-            top: 5.5px;
-            left: calc(50% + 6px);
-            width: 160px;
-            border-top: 1px solid var(--color-border);
-            content: "";
+    .ant-steps-item-tail {
+        top: 5.5px;
+        width: 160px;
+        margin: 0 0 0 92px;
+        padding: 0;
+
+        &::after {
+            width: 100%;
+            height: 1px;
+            margin: 0;
+            border-radius: 0;
+            background: var(--color-border);
         }
     }
 
-    &-done:not(:last-child)::after {
-        border-color: var(--color-link);
+    .ant-steps-item-finish .ant-steps-item-tail::after {
+        background: var(--color-link);
     }
 
-    &-dot {
-        display: block;
+    // Same chain as antd's dot rules so these win over them.
+    &.ant-steps-dot .ant-steps-item .ant-steps-item-icon {
+        top: 0;
         width: 12px;
         height: 12px;
-        border-radius: 50%;
-        background: var(--color-border);
+        margin: 0 0 0 80px;
+        line-height: 12px;
     }
 
-    &-current &-dot {
-        border: 2px solid var(--color-link);
-        background: var(--color-surface);
-        box-shadow: 0 0 5px 2px rgb(191 207 235 / 80%);
+    .ant-steps-item-icon > .ant-steps-icon,
+    .ant-steps-icon-dot {
+        top: 0;
+        display: block;
     }
 
-    &-label {
+    .ant-steps-item-content {
+        width: 172px;
+        margin-top: 6px;
+    }
+
+    .ant-steps-item > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title {
+        padding: 0;
         color: var(--color-border);
         font-size: 10px;
         font-weight: 500;
         line-height: 1.5;
         letter-spacing: 0.2px;
-        text-align: center;
         white-space: nowrap;
     }
 
-    &-done &-label,
-    &-current &-label {
+    .ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title,
+    .ant-steps-item-process > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title {
         color: var(--color-link);
     }
 
-    &-current &-label {
+    .ant-steps-item-process > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title {
         font-weight: 700;
+    }
+}
+
+.batch-progress-dot {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-border);
+
+    .ant-steps-item-process & {
+        border: 2px solid var(--color-link);
+        background: var(--color-surface);
+        box-shadow: 0 0 5px 2px rgb(191 207 235 / 80%);
     }
 }
 
@@ -120,12 +141,13 @@
         letter-spacing: 0.2px;
     }
 
-    &-options {
+    // antd Radio buttons (devtest) as separate 150x46 Figma boxes.
+    &-options.ant-radio-group {
         display: flex;
         gap: 10px;
     }
 
-    &-option.ant-btn {
+    &-options .ant-radio-button-wrapper {
         width: 150px;
         height: 46px;
         padding: 0;
@@ -135,18 +157,21 @@
         color: var(--color-text);
         font-size: var(--font-size-title);
         font-weight: 500;
-        line-height: 1.5;
+        line-height: 44px;
         letter-spacing: 0.2px;
+        text-align: center;
 
-        &:hover,
-        &:focus {
+        &::before {
+            display: none;
+        }
+
+        &:hover {
             border-color: var(--color-link);
-            background: var(--color-surface);
             color: var(--color-text);
         }
     }
 
-    &-option-active.ant-btn {
+    &-options .ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
         &,
         &:hover,
         &:focus {
