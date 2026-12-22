@@ -1,0 +1,118 @@
+import { useEffect, useMemo, useState } from "react";
+import { Button, Modal, Tooltip } from "antd";
+import {
+    PreviewCloseIcon,
+    PreviewDownloadIcon,
+    PreviewPrintIcon,
+    ZoomInIcon,
+    ZoomOutIcon,
+} from "../../../assets/SVGIcon/SVGLogo";
+import { downloadFile } from "../../../utils/downloadFile";
+import { BATCH_TABS } from "../batchScreeningData";
+import { fileRecords } from "./fileRecords";
+import "./FilePreview.scss";
+
+const ZOOM_STEPS = [0.5, 0.75, 1, 1.25, 1.5, 2];
+const MASK_STYLE = { background: "rgb(22 20 25 / 50%)" };
+
+export default function FilePreview({ tab, row, onClose }) {
+    const [zoom, setZoom] = useState(ZOOM_STEPS.indexOf(1));
+    const records = useMemo(() => (row ? fileRecords(tab, row) : null), [tab, row]);
+
+    useEffect(() => {
+        if (!row) return undefined;
+        const onKey = (event) => {
+            if (event.key === "Escape") onClose();
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [row, onClose]);
+
+    const download = () => {
+        const lines = [records.columns.join(","), ...records.rows.map((item) => item.join(","))];
+        downloadFile(row.fileName.replace(/\.xlsx$/i, ".csv"), lines.join("\n"));
+    };
+
+    return (
+        <Modal
+            visible={Boolean(row)}
+            footer={null}
+            closable={false}
+            width="100%"
+            onCancel={onClose}
+            afterClose={() => setZoom(ZOOM_STEPS.indexOf(1))}
+            wrapClassName="file-preview"
+            maskStyle={MASK_STYLE}
+            destroyOnClose
+        >
+            {row && (
+                <>
+                    <header className="file-preview-bar">
+                        <h2 className="file-preview-title">{`${row.fileName} · Page 1/1`}</h2>
+                        <div className="file-preview-tools">
+                            <Tooltip title="Print" placement="bottom">
+                                <Button type="text" className="file-preview-tool" aria-label="Print" onClick={() => window.print()}>
+                                    <PreviewPrintIcon />
+                                </Button>
+                            </Tooltip>
+                            <Tooltip title="Download" placement="bottom">
+                                <Button type="text" className="file-preview-tool" aria-label="Download" onClick={download}>
+                                    <PreviewDownloadIcon />
+                                </Button>
+                            </Tooltip>
+                        </div>
+                        <Button type="text" className="file-preview-close" aria-label="Close preview" onClick={onClose}>
+                            <PreviewCloseIcon />
+                        </Button>
+                    </header>
+
+                    <div className="file-preview-scroll">
+                        <article className="file-preview-doc" style={{ zoom: ZOOM_STEPS[zoom] }}>
+                            <p className="file-preview-doc-title">{row.fileName}</p>
+                            <p className="file-preview-doc-line">
+                                {`Batch Screening · ${BATCH_TABS.find((item) => item.key === tab).label}`}
+                            </p>
+                            <p className="file-preview-doc-line">{`${row.batchId} · ${row.uploadedDate}`}</p>
+                            <table className="file-preview-table">
+                                <thead>
+                                    <tr>
+                                        {records.columns.map((column) => <th key={column}>{column}</th>)}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {records.rows.map((item) => (
+                                        <tr key={item[0]}>
+                                            {item.map((value, index) => <td key={records.columns[index]}>{value}</td>)}
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                            <p className="file-preview-doc-note">Texts are only as mock document.</p>
+                        </article>
+                    </div>
+
+                    <div className="file-preview-zoom">
+                        <Button
+                            type="text"
+                            className="file-preview-zoom-button"
+                            aria-label="Zoom in"
+                            disabled={zoom === ZOOM_STEPS.length - 1}
+                            onClick={() => setZoom((value) => value + 1)}
+                        >
+                            <ZoomInIcon />
+                        </Button>
+                        <Button
+                            type="text"
+                            className="file-preview-zoom-button"
+                            aria-label="Zoom out"
+                            disabled={zoom === 0}
+                            onClick={() => setZoom((value) => value - 1)}
+                        >
+                            <ZoomOutIcon />
+                        </Button>
+                    </div>
+                </>
+            )}
+        </Modal>
+    );
+}

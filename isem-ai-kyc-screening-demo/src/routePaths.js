@@ -1,18 +1,26 @@
-// Hash paths of the pages, shared by App and the pages that link to each other.
-// They follow devtest, where KYC Screening lives at "#/watchlist/kyc-screening".
-export const KYC_SCREENING_PATH = "#/watchlist/kyc-screening";
+export const KYC_SCREENING_PATH = "/watchlist/kyc-screening";
 export const UBO_MATCH_SELECTION_PATH = `${KYC_SCREENING_PATH}/ubo-match-selection`;
-// Opened by Proceed in the Confirmation modal (Figma "Results" frames, not built yet).
 export const UBO_SEARCH_RESULTS_PATH = `${KYC_SCREENING_PATH}/ubo-search-results`;
-// Opened by "View Sample" on a document type card (no Figma frame yet).
+export const UBO_SCREENING_OVERVIEW_PATH = `${KYC_SCREENING_PATH}/ubo-screening-overview`;
+export const UBO_NAME_RESULTS_PATH = `${KYC_SCREENING_PATH}/ubo-name-results`;
 export const UBO_VIEW_SAMPLE_PATH = `${KYC_SCREENING_PATH}/ubo-view-sample`;
-// Search on Name Screening opens devtest's KYC search results URL (not built yet).
 export const KYC_SEARCH_RESULTS_PATH = `${KYC_SCREENING_PATH}/kyc-search-results`;
-// Header pages, devtest URLs (main.js Path list). Settings opens devtest's first
-// settings page; Guidebook is devtest's "Get Help". None of them is built yet.
-export const NOTIFICATION_PATH = "#/notification";
-export const PEOPLE_PATH = "#/people";
-export const APP_CENTER_PATH = "#/app-center";
-export const SETTINGS_PATH = "#/settings/general/license";
-export const GUIDEBOOK_PATH = "#/get-help";
-export const LOGIN_PATH = "#/login";
+export const PEOPLE_PATH = "/people";
+export const APP_CENTER_PATH = "/app-center";
+export const APP_USAGE_PATH = `${APP_CENTER_PATH}/app-usage`;
+export const APP_USAGE_UBO_PATH = `${APP_USAGE_PATH}/ubo-screening`;
+export const SETTINGS_PATH = "/settings/general/license";
+export const GUIDEBOOK_PATH = "/get-help";
+export const LOG_OUT_PATH = "/log-out";
+export const BATCH_SCREENING_PATH = "/watchlist/batch-screening";
+export const BATCH_UPLOAD_PATH = `${BATCH_SCREENING_PATH}/upload`;
+export const QUESTNET_SCREENING_PATH = "/watchlist/questnet-screening";
+export const QUESTNET_NEW_SCREENING_PATH = `${QUESTNET_SCREENING_PATH}/new-screening`;
+export const QUESTNET_SCREENING_DETAIL_PATH = `${QUESTNET_SCREENING_PATH}/screening-detail`;
+export const INTERNAL_UPLOAD_PATH = "/watchlist/internal-upload";
+export const INTERNAL_UPLOAD_ADD_PATH = `${INTERNAL_UPLOAD_PATH}/upload`;
+export const MAINTENANCE_PATH = "/watchlist/maintenance";
+export const MAINTENANCE_EXPOSURE_PATH = `${MAINTENANCE_PATH}/exposure`;
+export const MAINTENANCE_CATEGORY_PATH = `${MAINTENANCE_PATH}/category`;
+export const CASE_WORKFLOW_PATH = "/watchlist/case-workflow";
+export const CASE_DETAIL_PATH = `${CASE_WORKFLOW_PATH}/case-detail`;

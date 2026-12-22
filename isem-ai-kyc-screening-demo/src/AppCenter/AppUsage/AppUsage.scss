@@ -1,0 +1,61 @@
+.usage-title {
+    margin: 60px 0 0 80px;
+    color: var(--color-text);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 28px;
+    letter-spacing: 0.2px;
+}
+
+.usage-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 250px);
+    grid-template-rows: 122px 140px auto;
+    gap: 82px 124px;
+    margin: 60px 0 0 80px;
+}
+
+.usage-card.ant-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    text-align: left;
+    white-space: normal;
+
+    svg {
+        flex: none;
+    }
+
+    strong {
+        margin-top: 20px;
+        font-size: var(--font-size-title);
+        font-weight: 600;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+        transition: color var(--transition-fast);
+    }
+
+    small {
+        margin-top: 4px;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 18px;
+        letter-spacing: 0.3px;
+    }
+
+    &:hover,
+    &:focus {
+        background: transparent;
+
+        strong {
+            color: var(--color-link);
+        }
+    }
+}

@@ -1,0 +1,137 @@
+.questnet-detail {
+    margin-top: var(--space-4);
+
+    &-missing {
+        padding-top: 120px;
+    }
+}
+
+.questnet-record {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    &-title.text-title {
+        flex-shrink: 0;
+        width: 102px;
+        margin: 8px 0 0;
+        line-height: 20px;
+        white-space: nowrap;
+    }
+
+    &-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.questnet-record-row.ant-btn {
+    display: flex;
+    gap: 10px;
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+
+    &:hover,
+    &:focus {
+        background: transparent;
+    }
+
+    &[aria-pressed] {
+        cursor: pointer;
+    }
+}
+
+.questnet-record-row.ant-btn > .questnet-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 15px;
+    border: 1px solid var(--color-text);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+    white-space: pre;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+
+    strong {
+        font-weight: 700;
+    }
+}
+
+.questnet-record-row-off.ant-btn > .questnet-chip {
+    border-color: var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+.questnet-record-row-off.ant-btn:hover > .questnet-chip {
+    border-color: var(--color-text-secondary);
+}
+
+.questnet-card {
+    margin-top: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+
+    &-title.text-title {
+        margin: 0;
+        padding: 15px 19px 16px;
+        border-bottom: 1px solid var(--color-border);
+        line-height: 20px;
+    }
+
+    &-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: var(--space-4);
+        margin: 0;
+        padding: 15px 19px 19px;
+    }
+
+    &-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-4);
+        height: 32px;
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+
+        dt {
+            flex-shrink: 0;
+            color: var(--color-text-secondary);
+        }
+
+        dd {
+            overflow: hidden;
+            margin: 0;
+            color: var(--color-text);
+            text-align: right;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+}
+
+.questnet-tabs,
+.questnet-subtabs {
+    margin-top: var(--space-4);
+}
+
+.questnet-subtabs-more.ant-segmented {
+    .ant-segmented-item-selected,
+    .ant-segmented-thumb {
+        background: var(--color-brand);
+    }
+}

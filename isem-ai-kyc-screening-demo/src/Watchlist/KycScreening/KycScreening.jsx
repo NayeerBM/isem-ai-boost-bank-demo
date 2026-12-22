@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Button } from "antd";
+import { useSearchParams } from "react-router-dom";
+import SegmentTabs from "../../components/SegmentTabs";
 import KycSearch from "./KycSearch/KycSearch";
 import KycHistory from "./KycHistory/KycHistory";
-import { parseHash } from "../../utils/hashRoute";
 import "./KycScreening.scss";
 
 const TABS = [
@@ -10,35 +10,23 @@ const TABS = [
     { key: "history", label: "History", Panel: KycHistory },
 ];
 
-// "#/watchlist/kyc-screening?tab=history&type=ubo" opens History > UBO (used by Back).
-function initialTab() {
-    const tab = parseHash().params.get("tab");
+function pickTab(tab) {
     return TABS.some((item) => item.key === tab) ? tab : TABS[0].key;
 }
 
 export default function KycScreening() {
-    const [tab, setTab] = useState(initialTab);
+    const [params] = useSearchParams();
+    const [tab, setTab] = useState(() => pickTab(params.get("tab")));
     const { Panel } = TABS.find((item) => item.key === tab);
 
     return (
         <div className="kyc-screening">
-            <div className="kyc-segment kyc-screening-tabs" role="tablist" aria-label="KYC Screening">
-                {TABS.map((item) => {
-                    const active = item.key === tab;
-                    return (
-                        <Button
-                            key={item.key}
-                            type="text"
-                            role="tab"
-                            aria-selected={active}
-                            className={`kyc-segment-item kyc-screening-tab kyc-screening-tab-${item.key}${active ? " kyc-segment-item-active" : ""}`}
-                            onClick={() => setTab(item.key)}
-                        >
-                            {item.label}
-                        </Button>
-                    );
-                })}
-            </div>
+            <SegmentTabs
+                label="KYC Screening"
+                items={TABS.map((item) => ({ ...item, className: `kyc-screening-tab-${item.key}` }))}
+                value={tab}
+                onChange={setTab}
+            />
 
             <div className="kyc-screening-panel" role="tabpanel">
                 <Panel />

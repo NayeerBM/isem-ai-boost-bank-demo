@@ -1,0 +1,144 @@
+.tool-button.filter-button-active.ant-btn {
+    width: auto;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 5px 8px;
+
+    &,
+    &:hover,
+    &:focus {
+        background: rgb(170 38 60 / 10%);
+        color: var(--color-brand);
+    }
+
+    path {
+        stroke: var(--color-brand);
+    }
+}
+
+.filter-modal.ant-modal {
+    top: 50px;
+
+    .ant-modal-content {
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+    }
+
+    .ant-modal-header {
+        padding: 14px 19px;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: var(--radius-card) var(--radius-card) 0 0;
+    }
+
+    .ant-modal-title {
+        color: var(--color-text);
+        font-size: var(--font-size-title);
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+    }
+
+    .ant-modal-close-x {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 48px;
+    }
+
+    .ant-modal-body {
+        max-height: calc(90vh - 48px);
+        padding: 22px 19px 19px;
+        overflow-y: auto;
+    }
+}
+
+.filter-modal-title {
+    display: flex;
+    justify-content: space-between;
+    margin-right: 25px;
+}
+
+.filter-modal-reset.ant-btn {
+    width: 24px;
+    height: 24px;
+    margin: -2px 0;
+    padding: 0;
+    border: 0;
+
+    &,
+    &:hover,
+    &:focus {
+        background: transparent;
+    }
+}
+
+.filter-modal-row {
+    display: flex;
+    gap: 10px;
+
+    & + & {
+        margin-top: 22px;
+    }
+}
+
+.filter-modal-field {
+    .text-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        line-height: 18px;
+    }
+
+    .ant-select,
+    .ant-picker,
+    .ant-input-number,
+    .ant-input-affix-wrapper {
+        width: 260px;
+        height: 46px;
+        border-radius: var(--radius-control);
+    }
+
+    .ant-select .ant-select-selector {
+        height: 46px;
+        align-items: center;
+        border-radius: var(--radius-control);
+    }
+
+    .ant-input-number-input {
+        height: 44px;
+    }
+
+    &.filter-modal-operator .ant-select {
+        width: 130px;
+    }
+}
+
+.filter-modal-remove.ant-btn {
+    align-self: flex-end;
+    width: 20px;
+    height: 20px;
+    margin-bottom: 13px;
+    padding: 0;
+    color: var(--color-primary);
+    font-size: 10px;
+}
+
+.filter-modal-add.ant-btn {
+    height: auto;
+    margin-top: var(--space-4);
+    padding: 0;
+    color: var(--color-link);
+    font-size: var(--font-size-body);
+    font-weight: 600;
+
+    span {
+        text-decoration: underline;
+    }
+}
+
+.filter-modal-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-4);
+}

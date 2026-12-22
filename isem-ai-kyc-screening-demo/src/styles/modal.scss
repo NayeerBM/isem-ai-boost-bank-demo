@@ -1,0 +1,168 @@
+.app-modal.ant-modal {
+    .ant-modal-content {
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-popover);
+    }
+
+    .ant-modal-header {
+        padding: 16px 20px 15px;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: var(--radius-card) var(--radius-card) 0 0;
+    }
+
+    .ant-modal-title {
+        color: var(--color-text);
+        font-size: var(--font-size-title);
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+    }
+
+    .ant-modal-close-x {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 52px;
+    }
+
+    .ant-modal-body {
+        max-height: calc(100vh - 92px);
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .app-pagination {
+        margin-top: 10px;
+    }
+}
+
+.app-modal .ant-checkbox-inner {
+    width: 18px;
+    height: 18px;
+    border-color: var(--color-border);
+    border-radius: 4px;
+}
+
+.app-modal .ant-checkbox-checked .ant-checkbox-inner,
+.app-modal .ant-checkbox-indeterminate .ant-checkbox-inner::after {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+}
+
+.modal-info {
+    margin: 0 0 var(--space-4);
+    padding: 9px 19px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    letter-spacing: 0.4px;
+
+    > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 32px;
+    }
+
+    dt {
+        font-weight: 500;
+    }
+
+    dd {
+        margin: 0;
+    }
+}
+
+.modal-form-row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+
+    & + & {
+        margin-top: var(--space-4);
+    }
+
+    > .text-label {
+        padding-top: 14px;
+    }
+
+    &:last-of-type > .text-label {
+        padding-top: 0;
+    }
+}
+
+.modal-form-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.confirm-modal {
+    .ant-modal {
+        padding-bottom: 0;
+    }
+
+    .ant-modal-content {
+        box-sizing: border-box;
+        height: 300px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-popover);
+    }
+
+    .ant-modal-header {
+        padding: 15px 19px 16px;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: var(--radius-card) var(--radius-card) 0 0;
+    }
+
+    .ant-modal-title {
+        color: var(--color-text);
+        font-size: var(--font-size-title);
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+    }
+
+    .ant-modal-body {
+        padding: 54px 0 0;
+    }
+}
+
+.confirm-modal-text {
+    width: 368px;
+    margin: 0 auto;
+    color: var(--color-text);
+    font-size: var(--font-size-title);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+    text-align: center;
+
+    strong {
+        font-weight: 700;
+    }
+}
+
+.confirm-modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.batch-confirm-modal {
+    .ant-modal-content {
+        height: 260px;
+        border: 0;
+    }
+
+    .ant-modal-body {
+        padding-top: 45px;
+    }
+}
+
+.batch-confirm-modal-text.confirm-modal-text {
+    width: auto;
+    padding: 0 var(--space-5);
+}

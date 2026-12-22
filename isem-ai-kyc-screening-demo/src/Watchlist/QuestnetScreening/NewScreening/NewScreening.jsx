@@ -1,0 +1,79 @@
+import { useState } from "react";
+import { Button, Input, message } from "antd";
+import { useNavigate } from "react-router-dom";
+import FileDrop from "../../../components/FileDrop";
+import LinkButton from "../../../components/LinkButton";
+import { ACTION_DELAY } from "../../../hooks/useLoading";
+import { QUESTNET_SCREENING_DETAIL_PATH, QUESTNET_SCREENING_PATH } from "../../../routePaths";
+import { withQuery } from "../../../utils/withQuery";
+import { addScreening } from "../questnetScreeningData";
+import "./NewScreening.scss";
+
+const FORMATS = [".jpg", ".png", ".gif", ".txt", ".doc", ".docx", ".xlx", ".xlsx", ".pdf", ".msg", ".pst", ".edb", ".ost", ".eml", ".mbox"];
+
+const FIELDS = [
+    { key: "rocNo", label: "ROC No." },
+    { key: "companyName", label: "Company Name" },
+    { key: "policyNo", label: "Policy No." },
+];
+
+export default function NewScreening() {
+    const navigate = useNavigate();
+    const [values, setValues] = useState({ rocNo: "", companyName: "", policyNo: "" });
+    const [files, setFiles] = useState([]);
+    const [searching, setSearching] = useState(false);
+
+    const ready = values.rocNo.trim() !== "" || values.companyName.trim() !== "";
+
+    const search = () => {
+        if (!ready || searching) return;
+        setSearching(true);
+        setTimeout(() => {
+            const row = addScreening(values);
+            message.success("Successfully added.");
+            navigate(withQuery(QUESTNET_SCREENING_DETAIL_PATH, { orderId: row.orderId }));
+        }, ACTION_DELAY);
+    };
+
+    return (
+        <div className="questnet-new">
+            <h3 className="text-title questnet-new-title">Search Details</h3>
+
+            <div className="kyc-fields">
+                {FIELDS.map(({ key, label }) => (
+                    <div key={key} className="kyc-field">
+                        <label className="text-label" htmlFor={`questnet-${key}`}>{label}</label>
+                        <Input
+                            id={`questnet-${key}`}
+                            className="kyc-input"
+                            value={values[key]}
+                            onChange={(event) => setValues((current) => ({ ...current, [key]: event.target.value }))}
+                            onPressEnter={search}
+                        />
+                    </div>
+                ))}
+
+                <FileDrop
+                    className="questnet-upload"
+                    files={files}
+                    formats={FORMATS}
+                    hint={`Formats allowed are ${FORMATS.join(", ")}`}
+                    onChange={setFiles}
+                />
+
+                <div className="questnet-new-buttons">
+                    <LinkButton className="kyc-secondary-button" to={QUESTNET_SCREENING_PATH}>Cancel</LinkButton>
+                    <Button
+                        type="primary"
+                        className="kyc-primary-button"
+                        disabled={!ready}
+                        loading={searching}
+                        onClick={search}
+                    >
+                        Search
+                    </Button>
+                </div>
+            </div>
+        </div>
+    );
+}

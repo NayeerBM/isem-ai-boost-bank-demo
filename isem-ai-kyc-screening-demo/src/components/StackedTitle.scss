@@ -1,0 +1,17 @@
+.stacked-title {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+
+    small {
+        color: var(--color-text-secondary);
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 15px;
+        letter-spacing: 0.4px;
+    }
+}
+
+.ant-table-tbody .stacked-title {
+    gap: 8px;
+}

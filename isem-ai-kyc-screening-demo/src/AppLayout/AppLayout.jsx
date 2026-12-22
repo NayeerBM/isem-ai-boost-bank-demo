@@ -1,5 +1,9 @@
-import { Fragment, useState } from "react";
-import { Button, Popover } from "antd";
+import { useLayoutEffect, useRef, useState } from "react";
+import { Badge, Breadcrumb, Button, Layout, Menu, Tooltip } from "antd";
+import { Link, useLocation } from "react-router-dom";
+import Chatbot from "./Chatbot/Chatbot";
+import MoreMenu from "./HeaderMenus/MoreMenu";
+import UserMenu from "./HeaderMenus/UserMenu";
 import logo from "../assets/images/logo.png";
 import {
     BellIcon,
@@ -8,173 +12,105 @@ import {
     SidebarCollapseIcon,
 } from "../assets/SVGIcon/SVGLogo";
 import { KYC_SCREENING_PATH } from "../routePaths";
-import Chatbot from "./Chatbot/Chatbot";
-import MoreMenu from "./HeaderMenus/MoreMenu";
-import UserMenu from "./HeaderMenus/UserMenu";
 import { findGroup, MENU } from "./menuData";
 import "./AppLayout.scss";
 
-// Active group (holds the current page): dark row, red icon, as in Figma.
 const ICON_COLOR = "#7F7F7F";
 const ACTIVE_ICON_COLOR = "#AA263C";
 
-function SidebarGroup({ group, active, open, currentPath, onToggle }) {
-    const { label, Icon, children, chevron = true } = group;
-    const listId = `sidebar-${label.toLowerCase().replace(/\s+/g, "-")}`;
-
-    return (
-        <li>
-            <Button
-                type="text"
-                className={`sidebar-item${active ? " sidebar-item-active" : ""}`}
-                aria-expanded={open}
-                aria-controls={listId}
-                onClick={onToggle}
-            >
-                <span className="sidebar-item-label">
-                    <Icon color={active ? ACTIVE_ICON_COLOR : ICON_COLOR} />
-                    {label}
-                </span>
-                {chevron && (
-                    <ChevronDownIcon
-                        color={active ? "#FFFFFF" : ICON_COLOR}
-                        className={`sidebar-chevron${open ? " sidebar-chevron-open" : ""}`}
-                    />
-                )}
-            </Button>
-
-            {open && (
-                <ul id={listId} className="sidebar-sublist">
-                    {children.map((child) => {
-                        const current = child.path === currentPath;
-                        return (
-                            <li key={child.path}>
-                                <a
-                                    href={child.path}
-                                    className={`sidebar-subitem${current ? " sidebar-subitem-active" : ""}`}
-                                    aria-current={current ? "page" : undefined}
-                                >
-                                    {child.label}
-                                </a>
-                            </li>
-                        );
-                    })}
-                </ul>
-            )}
-        </li>
-    );
-}
-
-// Collapsed sidebar (Figma "navbar_collapsed"): icons only. Like devtest,
-// hovering an icon shows its pages; Figma has no frame for that list, so it
-// uses the popover card of the header menus.
-function SidebarIconGroup({ group, currentPath }) {
-    const { label, Icon, children } = group;
-
-    const pages = (
-        <div className="sidebar-flyout-body">
-            <span className="sidebar-flyout-title">{label}</span>
-            <ul className="sidebar-flyout-list">
-                {children.map((child) => {
-                    const current = child.path === currentPath;
-                    return (
-                        <li key={child.path}>
-                            <a
-                                href={child.path}
-                                className={`sidebar-subitem${current ? " sidebar-subitem-active" : ""}`}
-                                aria-current={current ? "page" : undefined}
-                            >
-                                {child.label}
-                            </a>
-                        </li>
-                    );
-                })}
-            </ul>
-        </div>
-    );
-
-    return (
-        <li>
-            <Popover
-                trigger={["hover", "click"]}
-                placement="rightTop"
-                overlayClassName="sidebar-flyout"
-                content={pages}
-            >
-                <Button type="text" className="sidebar-icon-item" aria-label={label}>
-                    <Icon color={ICON_COLOR} />
-                </Button>
-            </Popover>
-        </li>
-    );
-}
-
-// Like devtest, one group is open at a time: opening a group closes the other,
-// and moving to another page opens that page's group again.
 function Sidebar({ currentPath, collapsed, onCollapsedChange }) {
     const activeGroup = findGroup(currentPath)?.label ?? null;
-    const [toggled, setToggled] = useState({ path: currentPath, group: activeGroup });
-    const openGroup = toggled.path === currentPath ? toggled.group : activeGroup;
+    const [opened, setOpened] = useState(null);
+    const defaultKeys = !collapsed && activeGroup ? [activeGroup] : [];
+    const openKeys = opened && opened.path === currentPath && opened.collapsed === collapsed ? opened.keys : defaultKeys;
+
+    const items = MENU.map(({ label, Icon, children, chevron = true }) => {
+        const active = label === activeGroup;
+        const pages = children.map((child) => ({
+            key: child.path,
+            label: <Link to={child.path}>{child.label}</Link>,
+        }));
+        return {
+            key: label,
+            label,
+            icon: <Icon color={active ? ACTIVE_ICON_COLOR : ICON_COLOR} />,
+            className: `${active ? "sidebar-group-active" : ""}${chevron ? "" : " sidebar-group-plain"}`,
+            popupClassName: "sidebar-flyout",
+            children: collapsed ? [{ type: "group", key: `${label}-title`, label, children: pages }] : pages,
+        };
+    });
+
+    const changeOpen = (keys) => {
+        const next = collapsed ? keys : keys.filter((key) => !openKeys.includes(key));
+        setOpened({ path: currentPath, collapsed, keys: next });
+    };
+
+    const toggle = () => {
+        setOpened(null);
+        onCollapsedChange(!collapsed);
+    };
 
     return (
-        <nav className={`sidebar${collapsed ? " sidebar-collapsed" : ""}`} aria-label="Main navigation">
-            <ul className="sidebar-list">
-                {MENU.map((group) => {
-                    if (collapsed) {
-                        return <SidebarIconGroup key={group.label} group={group} currentPath={currentPath} />;
-                    }
-                    const open = group.label === openGroup;
-                    return (
-                        <SidebarGroup
-                            key={group.label}
-                            group={group}
-                            active={group.label === activeGroup}
-                            open={open}
-                            currentPath={currentPath}
-                            onToggle={() => setToggled({ path: currentPath, group: open ? null : group.label })}
-                        />
-                    );
-                })}
-            </ul>
+        <Layout.Sider
+            className="sidebar"
+            theme="light"
+            width={242}
+            collapsedWidth={76}
+            collapsed={collapsed}
+            trigger={null}
+        >
+            <Menu
+                className="sidebar-menu"
+                mode="inline"
+                items={items}
+                openKeys={openKeys}
+                onOpenChange={changeOpen}
+                selectedKeys={[currentPath]}
+                inlineIndent={10}
+                expandIcon={({ isOpen }) => (
+                    <ChevronDownIcon className={`sidebar-chevron${isOpen ? " sidebar-chevron-open" : ""}`} />
+                )}
+                aria-label="Main navigation"
+            />
 
-            {/* Figma: shown only while the pointer is on the sidebar. */}
             <Button
                 type="text"
                 className="sidebar-toggle"
                 aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
                 aria-expanded={!collapsed}
-                onClick={() => onCollapsedChange(!collapsed)}
+                onClick={toggle}
             >
                 <SidebarCollapseIcon className="sidebar-toggle-icon" />
-                {!collapsed && <span>Collapse</span>}
+                <span className="sidebar-toggle-label">Collapse</span>
             </Button>
-        </nav>
+        </Layout.Sider>
     );
 }
 
 function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
     return (
         <header className="app-header">
-            <a className="app-header-logo" href={homePath} aria-label="iSEM.ai home">
+            <Link className="app-header-logo" to={homePath} aria-label="iSEM.ai home">
                 <img src={logo} alt="iSEM.ai" width={114.66} height={18} />
-            </a>
+            </Link>
 
             <div className="app-header-actions">
-                <Button type="text" className="header-icon" aria-label="Notifications">
-                    <BellIcon />
-                    <span className="header-dot" />
-                </Button>
-                <Button
-                    type="text"
-                    className="header-icon"
-                    aria-label="AI chat"
-                    aria-expanded={chatOpen}
-                    onClick={onChatToggle}
-                >
-                    <MessageIcon />
-                    <span className="header-ai">AI</span>
-                    <span className="header-dot header-dot-chat" />
-                </Button>
+                <Tooltip title="Notification" placement="bottom">
+                    <Button className="header-icon" aria-label="Notifications">
+                        <Badge dot><BellIcon /></Badge>
+                    </Button>
+                </Tooltip>
+                <Tooltip title="Messenger" placement="bottom">
+                    <Button
+                        className="header-icon"
+                        aria-label="AI chat"
+                        aria-expanded={chatOpen}
+                        onClick={onChatToggle}
+                    >
+                        <Badge dot className="header-badge-chat"><MessageIcon color={chatOpen ? "#E53935" : undefined} /></Badge>
+                        <span className="header-ai">AI</span>
+                    </Button>
+                </Tooltip>
                 <MoreMenu currentPath={currentPath} />
                 <UserMenu />
             </div>
@@ -183,8 +119,18 @@ function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
 }
 
 export default function AppLayout({ currentRoute, children }) {
-    const [collapsed, setCollapsed] = useState(false);
+    const { pathname, search } = useLocation();
+    const contentRef = useRef(null);
+    const [wideCollapsed, setWideCollapsed] = useState(false);
+    const [narrowCollapsed, setNarrowCollapsed] = useState(true);
+    const collapsed = currentRoute.narrowMenu ? narrowCollapsed : wideCollapsed;
+    const setCollapsed = currentRoute.narrowMenu ? setNarrowCollapsed : setWideCollapsed;
     const [chatOpen, setChatOpen] = useState(false);
+
+    // The content area scrolls, not the window, so a new page has to start at the top itself.
+    useLayoutEffect(() => {
+        contentRef.current.scrollTo(0, 0);
+    }, [pathname]);
 
     return (
         <div className="app-layout">
@@ -202,18 +148,19 @@ export default function AppLayout({ currentRoute, children }) {
                     collapsed={collapsed}
                     onCollapsedChange={setCollapsed}
                 />
-                <main className={`app-layout-content${collapsed ? " app-layout-content-wide" : ""}`}>
-                    <nav className="breadcrumb" aria-label="Breadcrumb">
-                        {currentRoute.crumbs.slice(0, -1).map(({ label, path }) => (
-                            <Fragment key={path}>
-                                <a className="breadcrumb-link" href={path}>{label}</a>
-                                {" > "}
-                            </Fragment>
+                <main ref={contentRef} className={`app-layout-content${collapsed ? " app-layout-content-wide" : ""}`}>
+                    <Breadcrumb className="breadcrumb" separator=" > ">
+                        {currentRoute.crumbs.slice(0, -1).map(({ label, path, keepQuery }) => (
+                            <Breadcrumb.Item key={path}>
+                                <Link className="breadcrumb-link" to={keepQuery ? path + search : path}>{label}</Link>
+                            </Breadcrumb.Item>
                         ))}
-                        <span className="breadcrumb-current" aria-current="page">
-                            {currentRoute.crumbs[currentRoute.crumbs.length - 1]}
-                        </span>
-                    </nav>
+                        <Breadcrumb.Item>
+                            <span className="breadcrumb-current" aria-current="page">
+                                {currentRoute.crumbs[currentRoute.crumbs.length - 1]}
+                            </span>
+                        </Breadcrumb.Item>
+                    </Breadcrumb>
                     {children}
                 </main>
             </div>

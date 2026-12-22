@@ -1,8 +1,3 @@
-// Shared styles used by several components. Scoped to "kyc-" classes so
-// they never override other antd controls.
-
-// Figma toggle: 30x18 track, 13.125x14 knob cut out of the track, so the
-// knob shows the colour behind it (--switch-knob, set by the parent).
 .kyc-switch.ant-switch {
     width: 30px;
     min-width: 30px;
@@ -30,48 +25,5 @@
     &.ant-switch-checked .ant-switch-handle {
         left: 15px;
     }
-
-    &:focus {
-        box-shadow: none;
-    }
-
-    &:focus-visible {
-        box-shadow: 0 0 0 2px var(--color-primary-off);
-    }
 }
 
-// Figma pill buttons (Search / History, UBO Screening / Name Screening).
-.kyc-segment {
-    display: flex;
-    gap: 10px;
-    height: 40px;
-    padding: 2px;
-    border-radius: var(--radius-control);
-    background: var(--color-surface-muted);
-
-    &-item.ant-btn {
-        position: static;
-        height: 36px;
-        padding: 8px 16px;
-        border: 0;
-        border-radius: var(--radius-control);
-        background: transparent;
-        color: var(--color-text);
-        box-shadow: none;
-
-        &:hover,
-        &:focus {
-            background: var(--color-surface-hover);
-            color: var(--color-text);
-        }
-    }
-
-    &-item-active.ant-btn {
-        &,
-        &:hover,
-        &:focus {
-            background: var(--color-primary);
-            color: var(--color-on-dark);
-        }
-    }
-}

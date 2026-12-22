@@ -1,4 +1,5 @@
-import { Button, Popover } from "antd";
+import { Avatar, Button, Popover } from "antd";
+import LinkButton from "../../components/LinkButton";
 import {
     LogOutIcon,
     UserMenuBriefcaseIcon,
@@ -6,10 +7,9 @@ import {
     UserMenuMapPinIcon,
     UserMenuUserIcon,
 } from "../../assets/SVGIcon/SVGLogo";
-import { LOGIN_PATH } from "../../routePaths";
+import { LOG_OUT_PATH } from "../../routePaths";
 import "./HeaderMenus.scss";
 
-// Signed-in user, sample values from Figma Components > header > "user menu".
 const USER = {
     initials: "CO",
     name: "Compliance Officer",
@@ -30,7 +30,7 @@ export default function UserMenu() {
     const content = (
         <div className="user-menu">
             <div className="user-menu-profile">
-                <span className="user-menu-avatar">{USER.initials}</span>
+                <Avatar className="user-menu-avatar">{USER.initials}</Avatar>
                 <div className="user-menu-names">
                     <span className="user-menu-name">{USER.name}</span>
                     <span className="user-menu-email">{USER.email}</span>
@@ -51,26 +51,25 @@ export default function UserMenu() {
                     <strong>Last Login</strong>
                     {`: ${USER.lastLogin}`}
                 </p>
-                {/* Like devtest, Log Out leaves for the login URL (not built yet). */}
-                <a className="user-menu-logout" href={LOGIN_PATH}>
+                <LinkButton type="link" className="user-menu-logout" to={LOG_OUT_PATH}>
                     <LogOutIcon className="user-menu-icon" />
                     <span>Log Out</span>
-                </a>
+                </LinkButton>
             </div>
         </div>
     );
 
     return (
         <Popover
-            trigger="click"
+            mouseEnterDelay={0.1}
+            mouseLeaveDelay={0.1}
             placement="bottomRight"
-            // Figma: 3px below the avatar pill, 1px past its right edge.
             align={{ offset: [1, 3] }}
             overlayClassName="header-popover"
             content={content}
         >
             <Button type="text" className="header-user" aria-label="User menu">
-                <span className="header-avatar">{USER.initials}</span>
+                <Avatar className="header-avatar">{USER.initials}</Avatar>
                 <UserMenuChevronIcon />
             </Button>
         </Popover>

@@ -1,4 +1,5 @@
 import { Button, Popover } from "antd";
+import LinkButton from "../../components/LinkButton";
 import {
     AppCenterIcon,
     AppsIcon,
@@ -14,8 +15,6 @@ import {
 } from "../../routePaths";
 import "./HeaderMenus.scss";
 
-// Figma Components > header > "more menu" (128x160): four 36px tiles, the
-// one in use outlined in #264886 ("More" icon when sub-menu is selected).
 const ITEMS = [
     { label: "People", Icon: PeopleIcon, path: PEOPLE_PATH },
     { label: "App Center", Icon: AppCenterIcon, path: APP_CENTER_PATH },
@@ -30,15 +29,15 @@ export default function MoreMenu({ currentPath }) {
                 const current = path === currentPath;
                 return (
                     <li key={label} className="more-menu-item">
-                        <Button
+                        <LinkButton
                             type="text"
-                            href={path}
+                            to={path}
                             className={`more-menu-tile${current ? " more-menu-tile-active" : ""}`}
                             aria-label={label}
                             aria-current={current ? "page" : undefined}
                         >
                             <Icon />
-                        </Button>
+                        </LinkButton>
                         <span className="more-menu-label" aria-hidden="true">{label}</span>
                     </li>
                 );
@@ -48,9 +47,9 @@ export default function MoreMenu({ currentPath }) {
 
     return (
         <Popover
-            trigger="click"
+            mouseEnterDelay={0.1}
+            mouseLeaveDelay={0.1}
             placement="bottom"
-            // Same top as the user menu (53px); Figma does not place this one.
             align={{ offset: [0, 8] }}
             overlayClassName="header-popover"
             content={content}

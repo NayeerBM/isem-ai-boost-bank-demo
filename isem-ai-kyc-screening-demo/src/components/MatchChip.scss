@@ -1,0 +1,20 @@
+.match-chip.ant-tag {
+    margin: 0;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: var(--radius-chip);
+    background: var(--color-danger);
+    color: var(--color-on-dark);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+
+    &.match-chip-weak {
+        background: #DDA000;
+    }
+
+    &.match-chip-not-match {
+        background: #1A7D71;
+    }
+}

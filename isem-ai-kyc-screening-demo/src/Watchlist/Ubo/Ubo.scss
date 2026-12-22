@@ -1,0 +1,484 @@
+.ubo-document {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding-top: 29px;
+    border-top: 1px solid var(--color-border);
+
+    &-intro {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        width: 250px;
+
+        .text-title {
+            margin: 0;
+            line-height: 20px;
+        }
+    }
+
+    &-description {
+        margin: 0;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.4px;
+    }
+
+    &-cards {
+        display: flex;
+        justify-content: space-between;
+        width: 807px;
+    }
+}
+
+.ubo-document-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-5);
+    width: 258px;
+    height: 289px;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    cursor: pointer;
+
+    &-selected {
+        border-color: var(--color-link);
+    }
+
+    &-disabled {
+        cursor: default;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary-off);
+    }
+
+    &-info {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+
+        svg {
+            display: block;
+        }
+    }
+
+    &-title {
+        margin-top: var(--space-5);
+        color: var(--color-text);
+        font-size: var(--font-size-title);
+        font-weight: 600;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+    }
+
+    &-disabled &-title {
+        color: var(--color-text-secondary);
+    }
+
+    &-body {
+        margin: var(--space-1) 0 0;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.3px;
+    }
+
+    &-price {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        width: 100%;
+
+        &-label {
+            color: var(--color-text);
+            font-size: var(--font-size-body);
+            font-weight: 500;
+            line-height: 1.5;
+            letter-spacing: 0.3px;
+        }
+
+        &-value {
+            color: var(--color-text);
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 0.2px;
+        }
+    }
+
+    &-sample.ant-btn {
+        height: 21px;
+        padding: 0;
+        border: 0;
+        color: var(--color-link);
+        font-size: var(--font-size-title);
+        font-weight: 600;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+        text-decoration: underline;
+
+        > span {
+            text-decoration: underline;
+        }
+
+        &:hover,
+        &:focus {
+            color: var(--color-link);
+        }
+    }
+}
+
+.ubo-card-single.questnet-card-list {
+    grid-template-columns: 1fr;
+}
+
+.ubo-card-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.ubo-note {
+    margin: 8px 0 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.4px;
+
+    &-icon {
+        display: flex;
+        gap: 4px;
+
+        svg {
+            flex: none;
+            margin-top: 1px;
+        }
+    }
+}
+
+.ubo-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-top: var(--space-4);
+
+    &-name {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        h1 {
+            margin: 0;
+            color: var(--color-text);
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 27px;
+            letter-spacing: 0.4px;
+        }
+
+        svg {
+            color: var(--color-primary);
+        }
+    }
+
+    &-company h1 {
+        text-transform: uppercase;
+    }
+
+    &-document {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 10px 0 0;
+        color: var(--color-link);
+        font-size: var(--font-size-title);
+        font-weight: 500;
+        line-height: 21px;
+        letter-spacing: 0.4px;
+    }
+
+    &-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    &-actions .ant-btn {
+        width: auto;
+        min-width: 120px;
+        padding: 0 16px;
+    }
+
+    &-actions .kyc-secondary-button.ant-btn {
+        padding: 0 15px;
+    }
+}
+
+.ubo-tabs.segment-tabs {
+    margin-top: var(--space-4);
+}
+
+.ubo-expiry p {
+    margin: 0;
+    font-weight: 500;
+}
+
+.ubo-expiry p:last-child {
+    margin-top: 4px;
+    color: var(--color-text-secondary);
+}
+
+.ubo-expiry-tooltip.ant-tooltip {
+    max-width: none;
+
+    .ant-tooltip-arrow {
+        display: none;
+    }
+
+    .ant-tooltip-inner {
+        width: 386px;
+        padding: 7px 15px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-chip);
+        background: var(--color-surface);
+        box-shadow: 1px 1px 10px rgb(22 20 25 / 10%);
+        color: var(--color-text);
+        font-size: var(--font-size-body);
+        line-height: 18px;
+        letter-spacing: 0.3px;
+    }
+}
+
+.ubo-header-line {
+    margin: 11px 0 0;
+    color: var(--color-text);
+    font-size: var(--font-size-title);
+    font-weight: 500;
+    line-height: 21px;
+    letter-spacing: 0.4px;
+}
+
+.ubo-header-role {
+    margin-top: 10px;
+    color: var(--color-link);
+}
+
+.ubo-banner {
+    margin-top: var(--space-4);
+}
+
+.ubo-name-records {
+    padding-top: 1px;
+
+    .record-table .maintenance-table.app-table {
+        margin-top: 17px;
+    }
+}
+
+.ubo-missing {
+    padding-top: 120px;
+}
+
+.ubo-stats {
+    display: grid;
+    grid-template-columns: 379px 380px 379px;
+    gap: 10px;
+    margin: var(--space-4) 0 0;
+
+    .ubo-stat {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 80px;
+        padding: 0 20px;
+        border-radius: var(--radius-card);
+        background: var(--color-surface-muted);
+    }
+
+    dd {
+        margin: 0;
+        color: var(--color-text);
+        font-size: var(--font-size-title);
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+    }
+
+    dt {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 18px;
+        letter-spacing: 0.4px;
+    }
+
+    &-joined {
+        display: flex;
+        justify-content: center;
+        gap: 80px;
+        height: 80px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+
+        .ubo-stat {
+            height: auto;
+            padding: 0;
+            background: none;
+        }
+    }
+}
+
+.ubo-people {
+    margin-top: 26px;
+
+    &-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 20px;
+        margin-bottom: 16px;
+
+        .text-title {
+            margin: 0;
+            line-height: 20px;
+        }
+    }
+
+    &-boxed {
+        margin-top: 16px;
+        padding: 19px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-card);
+    }
+
+    &-boxed &-head {
+        margin-bottom: 20px;
+    }
+
+    .maintenance-table.app-table {
+        margin-top: 0;
+    }
+
+    .maintenance-table .ant-table-thead > tr > th.ant-table-selection-column {
+        padding-left: 16px;
+    }
+
+    .ant-table-thead .ant-table-selection {
+        display: block;
+    }
+}
+
+.ubo-screening-modal .batch-progress + .ubo-people {
+    margin-top: 50px;
+}
+
+.ubo-screening-modal .batch-progress + .ubo-people-boxed {
+    margin-top: 40px;
+    padding-bottom: 15px;
+}
+
+.ubo-build-modal .ubo-people:first-child {
+    margin-top: 10px;
+}
+
+.ubo-modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.ubo-screening-confirm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 220px;
+    margin-top: 40px;
+    padding-top: 37px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+
+    h3 {
+        margin: 10px 0;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 23px;
+    }
+
+    p {
+        margin: 0;
+        font-size: var(--font-size-title);
+        font-weight: 500;
+        line-height: 21px;
+        letter-spacing: 0.2px;
+    }
+
+    strong {
+        font-weight: 700;
+    }
+}
+
+.ubo-build-subject {
+    height: 207px;
+    padding-top: 20px;
+    text-align: center;
+
+    p {
+        margin: 0;
+        color: var(--color-text);
+        font-size: var(--font-size-title);
+        font-weight: 500;
+        line-height: 21px;
+        letter-spacing: 0.2px;
+    }
+
+    .batch-choice-options.ant-radio-group {
+        justify-content: center;
+        margin: 20px 0 30px;
+    }
+}
+
+.ubo-document-card-wide.ubo-document-card {
+    position: relative;
+    gap: 20px;
+    width: 630px;
+    height: auto;
+}
+
+.ubo-document-card-wide .ubo-document-card-sample.ant-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.ubo-checking-modal {
+    .ubo-checking-intro {
+        margin: 0;
+        font-size: var(--font-size-title);
+        font-weight: 500;
+        line-height: 21px;
+        letter-spacing: 0.2px;
+    }
+
+    .ubo-checking-head {
+        margin: 40px 0 16px;
+    }
+
+    .maintenance-table.app-table {
+        margin-top: 0;
+    }
+
+    .ubo-document-cards {
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 16px;
+        width: 630px;
+    }
+}

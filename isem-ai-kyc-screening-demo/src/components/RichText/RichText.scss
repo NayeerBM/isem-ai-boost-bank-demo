@@ -1,0 +1,145 @@
+.rich-text {
+    display: flex;
+    flex-direction: column;
+
+    .ql-toolbar.ql-snow {
+        flex: none;
+        border: 0;
+        font-family: inherit;
+
+        .ql-formats {
+            display: flex;
+            margin: 0;
+
+            &::after {
+                display: none;
+            }
+        }
+
+        button {
+            float: none;
+            padding: 0;
+
+            svg {
+                float: none;
+                display: block;
+                margin: auto;
+            }
+
+            .ql-fill {
+                fill: #979797;
+            }
+
+            &:hover .ql-fill,
+            &:focus .ql-fill,
+            &.ql-active .ql-fill {
+                fill: #06C;
+            }
+        }
+    }
+
+    .ql-container.ql-snow {
+        flex: 1;
+        min-height: 0;
+        border: 0;
+        font-family: inherit;
+        font-size: var(--font-size-title);
+    }
+
+    .ql-editor {
+        color: var(--color-text);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+
+        &.ql-blank::before {
+            color: var(--color-text-placeholder);
+            font-style: normal;
+        }
+    }
+
+    .ql-tooltip {
+        z-index: 1;
+    }
+}
+
+.rich-text-full {
+    height: 250px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    transition: border-color 0.3s, box-shadow 0.3s;
+
+    &:hover,
+    &:focus-within {
+        border-color: #40A9FF;
+    }
+
+    &:focus-within {
+        box-shadow: 0 0 0 2px rgb(24 144 255 / 20%);
+    }
+
+    .ql-toolbar.ql-snow {
+        display: flex;
+        gap: 24px;
+        height: 56px;
+        padding: 8px 23px;
+        border-bottom: 1px solid var(--color-border);
+
+        .ql-formats {
+            gap: 16px;
+        }
+
+        button {
+            width: 40px;
+            height: 40px;
+
+            svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    }
+}
+
+.rich-text-comment {
+    flex-direction: column-reverse;
+    height: 205px;
+    padding: 16px;
+    border-radius: var(--radius-control);
+    background: var(--color-surface-muted);
+
+    .ql-toolbar.ql-snow {
+        height: 46px;
+        padding: 15px 0;
+
+        .ql-formats {
+            gap: 9px;
+        }
+
+        button {
+            width: 16px;
+            height: 16px;
+
+            svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+    }
+
+    .ql-editor {
+        padding: 0;
+
+        &.ql-blank::before {
+            right: 0;
+            left: 0;
+        }
+    }
+}
+
+.rich-text-view .ql-editor {
+    height: auto;
+    padding: 0;
+    overflow: visible;
+    line-height: inherit;
+}
