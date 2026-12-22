@@ -9,6 +9,8 @@ import LoginPage from "./LoginPage/LoginPage";
 import QuestnetScreening from "./Watchlist/QuestnetScreening/QuestnetScreening";
 import NewScreening from "./Watchlist/QuestnetScreening/NewScreening/NewScreening";
 import ScreeningDetail from "./Watchlist/QuestnetScreening/ScreeningDetail/ScreeningDetail";
+import CaseWorkflow from "./Watchlist/CaseWorkflow/CaseWorkflow";
+import CaseDetail from "./Watchlist/CaseWorkflow/CaseDetail/CaseDetail";
 import InternalUpload from "./Watchlist/InternalUpload/InternalUpload";
 import InternalUploadAdd from "./Watchlist/InternalUpload/InternalUploadAdd/InternalUploadAdd";
 import Maintenance from "./Watchlist/Maintenance/Maintenance";
@@ -23,6 +25,8 @@ import {
     APP_CENTER_PATH,
     BATCH_SCREENING_PATH,
     BATCH_UPLOAD_PATH,
+    CASE_DETAIL_PATH,
+    CASE_WORKFLOW_PATH,
     GUIDEBOOK_PATH,
     INTERNAL_UPLOAD_ADD_PATH,
     INTERNAL_UPLOAD_PATH,
@@ -44,10 +48,11 @@ const WATCHLIST_GROUP = MENU.find((group) => group.crumb === "Watchlist Monitori
 const WATCHLIST_CRUMB = { label: WATCHLIST_GROUP.crumb, path: WATCHLIST_GROUP.children[0].path };
 const KYC_CRUMB = { label: "KYC Screening", path: KYC_SCREENING_PATH };
 const BATCH_CRUMB = { label: "Batch Screening", path: BATCH_SCREENING_PATH };
+const CASE_CRUMB = { label: "Case Workflow", path: CASE_WORKFLOW_PATH };
 const INTERNAL_CRUMB = { label: "Internal Upload", path: INTERNAL_UPLOAD_PATH };
 const MAINTENANCE_CRUMB = { label: "Maintenance", path: MAINTENANCE_PATH };
 const QUESTNET_CRUMB = { label: "Questnet Screening", path: QUESTNET_SCREENING_PATH };
-const BUILT_PAGES = [KYC_SCREENING_PATH, INTERNAL_UPLOAD_PATH, BATCH_SCREENING_PATH, QUESTNET_SCREENING_PATH, MAINTENANCE_PATH];
+const BUILT_PAGES = [CASE_WORKFLOW_PATH, KYC_SCREENING_PATH, INTERNAL_UPLOAD_PATH, BATCH_SCREENING_PATH, QUESTNET_SCREENING_PATH, MAINTENANCE_PATH];
 
 const PENDING_MENU_ROUTES = MENU.flatMap((group) => group.children
     .filter((child) => !BUILT_PAGES.includes(child.path))
@@ -126,6 +131,21 @@ const ROUTES = [
         menuPath: QUESTNET_SCREENING_PATH,
         crumbs: [WATCHLIST_CRUMB, QUESTNET_CRUMB, "Screening Detail"],
         Page: ScreeningDetail,
+    },
+    {
+        path: CASE_WORKFLOW_PATH,
+        tabsInSearch: true,
+        menuPath: CASE_WORKFLOW_PATH,
+        crumbs: [WATCHLIST_CRUMB, "Case Workflow"],
+        Page: CaseWorkflow,
+    },
+    {
+        path: CASE_DETAIL_PATH,
+        tabsInSearch: true,
+        narrowMenu: true,
+        menuPath: CASE_WORKFLOW_PATH,
+        crumbs: [WATCHLIST_CRUMB, CASE_CRUMB, "Case Detail"],
+        Page: CaseDetail,
     },
     {
         path: INTERNAL_UPLOAD_PATH,

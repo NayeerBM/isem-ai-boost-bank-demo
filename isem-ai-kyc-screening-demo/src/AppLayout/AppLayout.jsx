@@ -23,8 +23,9 @@ const ACTIVE_ICON_COLOR = "#AA263C";
 // collapsed each icon opens its pages in a popup.
 function Sidebar({ currentPath, collapsed, onCollapsedChange }) {
     const activeGroup = findGroup(currentPath)?.label ?? null;
-    const [opened, setOpened] = useState({ path: currentPath, keys: activeGroup ? [activeGroup] : [] });
-    const openKeys = opened.path === currentPath ? opened.keys : (activeGroup ? [activeGroup] : []);
+    const [opened, setOpened] = useState(null);
+    const defaultKeys = !collapsed && activeGroup ? [activeGroup] : [];
+    const openKeys = opened?.path === currentPath && opened.collapsed === collapsed ? opened.keys : defaultKeys;
 
     const items = MENU.map(({ label, Icon, children, chevron = true }) => {
         const active = label === activeGroup;
@@ -45,11 +46,11 @@ function Sidebar({ currentPath, collapsed, onCollapsedChange }) {
     // One group open at a time (devtest); the popups of the collapsed bar are free.
     const changeOpen = (keys) => {
         const next = collapsed ? keys : keys.filter((key) => !openKeys.includes(key));
-        setOpened({ path: currentPath, keys: next });
+        setOpened({ path: currentPath, collapsed, keys: next });
     };
 
     const toggle = () => {
-        setOpened({ path: currentPath, keys: !collapsed ? [] : (activeGroup ? [activeGroup] : []) });
+        setOpened(null);
         onCollapsedChange(!collapsed);
     };
 
@@ -125,7 +126,10 @@ function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
 }
 
 export default function AppLayout({ currentRoute, children }) {
-    const [collapsed, setCollapsed] = useState(false);
+    const [wideCollapsed, setWideCollapsed] = useState(false);
+    const [narrowCollapsed, setNarrowCollapsed] = useState(true);
+    const collapsed = currentRoute.narrowMenu ? narrowCollapsed : wideCollapsed;
+    const setCollapsed = currentRoute.narrowMenu ? setNarrowCollapsed : setWideCollapsed;
     const [chatOpen, setChatOpen] = useState(false);
 
     return (

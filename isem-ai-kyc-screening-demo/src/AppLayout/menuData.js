@@ -11,6 +11,7 @@ import {
 } from "../assets/SVGIcon/SVGLogo";
 import {
     BATCH_SCREENING_PATH,
+    CASE_WORKFLOW_PATH,
     INTERNAL_UPLOAD_PATH,
     KYC_SCREENING_PATH,
     MAINTENANCE_PATH,
@@ -68,7 +69,7 @@ export const MENU = [
         crumb: "Watchlist Monitoring",
         Icon: AlertCircleIcon,
         children: [
-            { label: "Case Workflow", path: "/watchlist/case-workflow" },
+            { label: "Case Workflow", path: CASE_WORKFLOW_PATH },
             { label: "KYC Screening", path: KYC_SCREENING_PATH },
             { label: "Internal Upload", path: INTERNAL_UPLOAD_PATH },
             { label: "Batch Screening", path: BATCH_SCREENING_PATH },

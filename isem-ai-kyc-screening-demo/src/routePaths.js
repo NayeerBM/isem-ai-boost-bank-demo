@@ -20,3 +20,5 @@ export const INTERNAL_UPLOAD_ADD_PATH = `${INTERNAL_UPLOAD_PATH}/upload`;
 export const MAINTENANCE_PATH = "/watchlist/maintenance";
 export const MAINTENANCE_EXPOSURE_PATH = `${MAINTENANCE_PATH}/exposure`;
 export const MAINTENANCE_CATEGORY_PATH = `${MAINTENANCE_PATH}/category`;
+export const CASE_WORKFLOW_PATH = "/watchlist/case-workflow";
+export const CASE_DETAIL_PATH = `${CASE_WORKFLOW_PATH}/case-detail`;
