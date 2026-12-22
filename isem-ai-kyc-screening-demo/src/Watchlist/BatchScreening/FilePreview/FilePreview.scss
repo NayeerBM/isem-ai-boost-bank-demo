@@ -84,6 +84,8 @@
     height: 100%;
     padding-top: 119px;
     overflow: auto;
+    scrollbar-width: auto;
+    scrollbar-color: auto;
 
     &::-webkit-scrollbar {
         width: 20px;

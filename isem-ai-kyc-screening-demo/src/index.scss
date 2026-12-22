@@ -65,6 +65,27 @@
     box-sizing: border-box;
 }
 
+// Scrollbars as devtest: thin and grey. The -webkit- part is for browsers without scrollbar-color.
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #5A5A5A #E5E5E5;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    background: var(--color-border);
+
+    &:hover,
+    &:active {
+        background: var(--color-text-muted);
+    }
+}
+
 html,
 body {
     margin: 0;
