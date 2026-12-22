@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Input, message, Modal, Select } from "antd";
-import { CloseOutlined } from "@ant-design/icons";
+import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import RichText from "../../../components/RichText/RichText";
 import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { EXPOSURES } from "../maintenanceData";
@@ -71,7 +71,7 @@ export default function UpdateRecordModal({ row, onSave, onClose }) {
             centered
             destroyOnClose
             footer={null}
-            closeIcon={<CloseOutlined className="ingest-modal-close" />}
+            closeIcon={<ModalCloseIcon />}
             onCancel={onClose}
             className="ingest-modal"
         >

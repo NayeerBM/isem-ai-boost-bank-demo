@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { Button, Input, message } from "antd";
-import { ArrowLeftOutlined, DeleteOutlined, EditOutlined } from "@ant-design/icons";
-import { SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { BackArrowIcon, RowDeleteIcon, RowEditIcon, SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import LinkButton from "../../../components/LinkButton";
 import useLoading from "../../../hooks/useLoading";
@@ -58,8 +57,8 @@ export default function Category() {
             className: "kyc-history-action batch-action-cell",
             render: (_, row) => (
                 <>
-                    <ActionButton label={`Edit ${row.description}`} tip="Edit" onClick={() => setForm({ row })}><EditOutlined /></ActionButton>
-                    <ActionButton label={`Delete ${row.description}`} tip="Delete" onClick={() => setRemoving(row)}><DeleteOutlined /></ActionButton>
+                    <ActionButton label={`Edit ${row.description}`} tip="Edit" onClick={() => setForm({ row })}><RowEditIcon /></ActionButton>
+                    <ActionButton label={`Delete ${row.description}`} tip="Delete" onClick={() => setRemoving(row)}><RowDeleteIcon /></ActionButton>
                 </>
             ),
         },
@@ -68,7 +67,7 @@ export default function Category() {
     return (
         <div className="category maintenance-list">
             <LinkButton type="text" className="category-back" to={MAINTENANCE_PATH}>
-                <ArrowLeftOutlined />
+                <BackArrowIcon />
                 <span>Back</span>
             </LinkButton>
             <div className="kyc-history-actions batch-toolbar category-toolbar">

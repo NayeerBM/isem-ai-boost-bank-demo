@@ -1,18 +1,19 @@
 import { useState } from "react";
 import { Button, Input, message, Steps, Switch, Tag, Upload } from "antd";
 import {
-    CheckCircleFilled,
-    DeleteOutlined,
-    DownloadOutlined,
-    EyeOutlined,
-    FlagOutlined,
-    FolderOutlined,
-    LoadingOutlined,
-    PushpinFilled,
-    RightOutlined,
-    ThunderboltFilled,
-} from "@ant-design/icons";
-import { FileDownloadIcon } from "../../../assets/SVGIcon/SVGLogo";
+    ChevronRightIcon,
+    DownloadAllIcon,
+    FileDeleteIcon,
+    FileDownloadIcon,
+    PinIcon,
+    PreliminaryIcon,
+    SparkleIcon,
+    StepDoneIcon,
+    SummaryFlagIcon,
+    SummaryFolderIcon,
+    SummaryProgressIcon,
+    ViewIcon,
+} from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import { downloadFile } from "../../../utils/downloadFile";
 import { CURRENT_USER, getLogs } from "../caseWorkflowData";
@@ -45,21 +46,21 @@ function Summary({ record }) {
                     <dl className="case-totals">
                         <div>
                             <dt>
-                                <FolderOutlined />
+                                <SummaryFolderIcon />
                                 Total Case Created
                             </dt>
                             <dd>1,230</dd>
                         </div>
                         <div>
                             <dt>
-                                <FlagOutlined />
+                                <SummaryFlagIcon />
                                 Total Red Flags
                             </dt>
                             <dd>39,000</dd>
                         </div>
                     </dl>
                     <p className="case-progress-label">
-                        <LoadingOutlined />
+                        <SummaryProgressIcon />
                         Progress
                     </p>
                     <Steps
@@ -67,7 +68,7 @@ function Summary({ record }) {
                         size="small"
                         current={PROGRESS[record.status]}
                         progressDot={(_, { status }) => (status === "finish"
-                            ? <CheckCircleFilled className="case-progress-dot" />
+                            ? <StepDoneIcon className="case-progress-dot" />
                             : <span className="case-progress-dot" />)}
                         items={Array.from({ length: 5 }, () => ({}))}
                     />
@@ -84,7 +85,7 @@ function AiSummary({ record }) {
     return (
         <section className="case-ai">
             <h3 className="case-panel-title">
-                <ThunderboltFilled />
+                <SparkleIcon />
                 AI Investigation Summary
                 <Switch size="small" aria-label="Show AI summary" checked={open} onChange={setOpen} />
             </h3>
@@ -96,7 +97,10 @@ function AiSummary({ record }) {
                         {"Client's change in behaviour score is 80 which is classified as medium. Name and date of birth should be checked against the matched records before a decision is made."}
                     </p>
                     <Button type="primary" className="case-ai-more" onClick={() => setFull(!full)}>{full ? "Show Less" : "Read More"}</Button>
-                    <Tag className="case-ai-tag">Preliminary Feature</Tag>
+                    <Tag className="case-ai-tag">
+                        <PreliminaryIcon />
+                        Preliminary Feature
+                    </Tag>
                 </>
             )}
         </section>
@@ -134,7 +138,7 @@ function ActivityLogs({ record }) {
         <section className="case-logs">
             <h3 className="case-panel-title">Activity Logs</h3>
             <Button type="link" className={`case-text-link case-show-more${all ? " case-show-more-open" : ""}`} onClick={() => setAll(!all)}>
-                <RightOutlined />
+                <ChevronRightIcon />
                 <span>{all ? "Collapse All" : "Show More"}</span>
             </Button>
             <ul className="case-log-list">
@@ -179,7 +183,7 @@ function Files() {
             <h3 className="case-panel-title">
                 Files
                 <Button type="link" className="case-text-link case-download-all" disabled={!files.length} onClick={() => files.forEach(save)}>
-                    <DownloadOutlined />
+                    <DownloadAllIcon />
                     <span>Download All</span>
                 </Button>
             </h3>
@@ -189,7 +193,7 @@ function Files() {
                         <div>
                             {file.pinned && (
                                 <span className="case-file-pin">
-                                    <PushpinFilled />
+                                    <PinIcon />
                                     Pinned from Messenger
                                 </span>
                             )}
@@ -202,7 +206,7 @@ function Files() {
                                 tip="View"
                                 onClick={() => message.info("No preview is available for this file. Please download to view.")}
                             >
-                                <EyeOutlined />
+                                <ViewIcon />
                             </ActionButton>
                             <ActionButton label={`Download ${file.name}`} tip="Download" onClick={() => save(file)}><FileDownloadIcon /></ActionButton>
                             {!file.pinned && (
@@ -214,7 +218,7 @@ function Files() {
                                         message.success("File successfully deleted");
                                     }}
                                 >
-                                    <DeleteOutlined />
+                                    <FileDeleteIcon />
                                 </ActionButton>
                             )}
                         </div>

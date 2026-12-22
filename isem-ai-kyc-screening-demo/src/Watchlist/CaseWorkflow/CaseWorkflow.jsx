@@ -1,8 +1,14 @@
 import { useMemo, useState } from "react";
 import { Button, Checkbox, Input, message, Popover, Table, Tooltip } from "antd";
-import { EditOutlined, FileDoneOutlined, FolderOpenOutlined, TableOutlined, UploadOutlined } from "@ant-design/icons";
 import { useSearchParams } from "react-router-dom";
-import { SearchIcon } from "../../assets/SVGIcon/SVGLogo";
+import {
+    ClosedCaseIcon,
+    ColumnsIcon,
+    EddFormIcon,
+    ExportIcon,
+    RowEditIcon,
+    SearchIcon,
+} from "../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../components/ActionButton";
 import FilterModal from "../../components/FilterModal/FilterModal";
 import SegmentTabs from "../../components/SegmentTabs";
@@ -43,7 +49,7 @@ const COLUMNS = [
                 <StackedTitle top={row.masterNo} bottom={row.clientNo} />
                 {row.edd && (
                     <Tooltip title="EDD Form">
-                        <FileDoneOutlined className="case-edd-icon" />
+                        <span className="case-edd-icon"><EddFormIcon /></span>
                     </Tooltip>
                 )}
             </span>
@@ -120,7 +126,7 @@ export default function CaseWorkflow() {
             className: "kyc-history-action batch-action-cell",
             render: (_, row) => (
                 <ActionButton label={`Edit ${row.caseId}`} tip="Edit" to={withQuery(CASE_DETAIL_PATH, { caseId: row.caseId })}>
-                    <EditOutlined />
+                    <RowEditIcon />
                 </ActionButton>
             ),
         },
@@ -167,7 +173,7 @@ export default function CaseWorkflow() {
                     )}
                 >
                     <Tooltip title="Show/Hide Columns">
-                        <Button type="text" className="kyc-history-filter" aria-label="Show or hide columns"><TableOutlined /></Button>
+                        <Button type="text" className="kyc-history-filter" aria-label="Show or hide columns"><ColumnsIcon /></Button>
                     </Tooltip>
                 </Popover>
                 <Tooltip title={closed ? "Hide Closed" : "Show Closed"}>
@@ -181,11 +187,11 @@ export default function CaseWorkflow() {
                             setPage(1);
                         }}
                     >
-                        <FolderOpenOutlined />
+                        <ClosedCaseIcon />
                     </Button>
                 </Tooltip>
                 <Tooltip title="Export">
-                    <Button type="text" className="kyc-history-filter" aria-label="Export cases" onClick={exportRows}><UploadOutlined /></Button>
+                    <Button type="text" className="kyc-history-filter" aria-label="Export cases" onClick={exportRows}><ExportIcon /></Button>
                 </Tooltip>
             </div>
 

@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { Button, Input, Modal, Select, Table } from "antd";
-import { CloseOutlined } from "@ant-design/icons";
-import { SearchIcon, UploadDoneIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { ModalCloseIcon, SearchIcon, UploadDoneIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import TablePager from "../../../components/TablePager";
 import { PAGE_SIZES } from "../../../utils/pageSizes";
@@ -15,7 +14,7 @@ import "./IngestFile.scss";
 const byText = (key) => (a, b) => a[key].localeCompare(b[key]);
 const SEARCH_KEYS = ["existingUid", "existingName", "newUid", "newName"];
 
-const ROUND_CLOSE = <CloseOutlined className="ingest-modal-close" />;
+const ROUND_CLOSE = <ModalCloseIcon />;
 
 function ReviewTable({ rows, setRows, onBack, onConfirm }) {
     const [query, setQuery] = useState("");

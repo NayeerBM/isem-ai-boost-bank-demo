@@ -1,11 +1,13 @@
-import { Descriptions, Modal } from "antd";
-import { CloseOutlined } from "@ant-design/icons";
+import { Modal } from "antd";
+import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import MatchChip from "../../../components/MatchChip";
 import "../../InternalUpload/IngestFile/IngestFile.scss";
 
 const FIELDS = [
     ["source", "Info Source"],
     ["entityId", "Entity ID"],
+    ["nameMatch", "Name Match"],
+    ["faceMatch", "Face Match"],
     ["name", "Name"],
     ["idReference", "ID Reference"],
     ["birthDate", "Date of Birth"],
@@ -24,16 +26,19 @@ export default function MatchDetailModal({ row, onClose }) {
             width={670}
             centered
             footer={null}
-            closeIcon={<CloseOutlined className="ingest-modal-close" />}
+            closeIcon={<ModalCloseIcon />}
             onCancel={onClose}
             className="ingest-modal"
         >
             {row && (
-                <Descriptions column={2} size="small">
-                    {FIELDS.map(([key, label]) => <Descriptions.Item key={key} label={label}>{row[key]}</Descriptions.Item>)}
-                    <Descriptions.Item label="Name Match"><MatchChip value={row.nameMatch} /></Descriptions.Item>
-                    <Descriptions.Item label="Face Match"><MatchChip value={row.faceMatch} /></Descriptions.Item>
-                </Descriptions>
+                <dl className="case-modal-info">
+                    {FIELDS.map(([key, label]) => (
+                        <div key={key}>
+                            <dt>{label}</dt>
+                            <dd>{key.endsWith("Match") ? <MatchChip value={row[key]} /> : row[key]}</dd>
+                        </div>
+                    ))}
+                </dl>
             )}
         </Modal>
     );

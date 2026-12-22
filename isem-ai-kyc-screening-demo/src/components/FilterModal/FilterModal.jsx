@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Button, DatePicker, Input, InputNumber, message, Modal, Select, Tooltip } from "antd";
-import { CloseOutlined, ReloadOutlined } from "@ant-design/icons";
 import moment from "moment";
-import { FilterIcon } from "../../assets/SVGIcon/SVGLogo";
+import { FilterIcon, ModalCloseIcon, ModalResetIcon, RemoveIcon } from "../../assets/SVGIcon/SVGLogo";
 import { CONDITION_LABELS, CONDITIONS, DATE_FORMAT } from "../../utils/filterRows";
 import "../../Watchlist/KycScreening/KycSearch/KycSearch.scss";
 import "../../Watchlist/KycScreening/KycHistory/KycHistory.scss";
@@ -99,14 +98,14 @@ export default function FilterModal({ label, columns, value, onChange }) {
                 width={1011}
                 footer={null}
                 destroyOnClose
-                closeIcon={<CloseOutlined className="filter-modal-round" />}
+                closeIcon={<ModalCloseIcon />}
                 onCancel={() => setOpen(false)}
                 title={(
                     <div className="filter-modal-title">
                         Filter
                         <Tooltip title="Reset">
                             <Button type="text" className="filter-modal-reset" aria-label="Reset" onClick={() => setRows([blankRow()])}>
-                                <ReloadOutlined className="filter-modal-round" />
+                                <ModalResetIcon />
                             </Button>
                         </Tooltip>
                     </div>
@@ -152,7 +151,7 @@ export default function FilterModal({ label, columns, value, onChange }) {
                             </div>
                             {rows.length > 1 && (
                                 <Button type="text" className="filter-modal-remove" aria-label="Remove filter" onClick={() => remove(row.id)}>
-                                    <CloseOutlined />
+                                    <RemoveIcon />
                                 </Button>
                             )}
                         </div>

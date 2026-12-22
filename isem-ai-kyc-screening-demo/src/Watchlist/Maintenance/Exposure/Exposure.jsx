@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Button, Input, InputNumber, message } from "antd";
-import { EditOutlined, EyeOutlined } from "@ant-design/icons";
-import { SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { RowEditIcon, SearchIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import LinkButton from "../../../components/LinkButton";
 import MatchChip from "../../../components/MatchChip";
@@ -218,9 +217,9 @@ function UpdateStep({ caseId, onBack, onSave }) {
             className: "kyc-history-action batch-action-cell",
             render: (_, row) => (
                 <>
-                    <ActionButton label={`Edit ${row.entityId}`} tip="Edit" onClick={() => setEdited(row)}><EditOutlined /></ActionButton>
+                    <ActionButton label={`Edit ${row.entityId}`} tip="Edit" onClick={() => setEdited(row)}><RowEditIcon /></ActionButton>
                     <ActionButton label={`More details of ${row.entityId}`} tip="More Details" onClick={() => setViewed(row)}>
-                        <EyeOutlined />
+                        <ViewIcon />
                     </ActionButton>
                 </>
             ),

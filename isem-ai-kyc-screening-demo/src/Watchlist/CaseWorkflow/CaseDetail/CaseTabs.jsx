@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { Tag, Tooltip } from "antd";
-import { EyeOutlined, InfoCircleOutlined } from "@ant-design/icons";
-import { FileDownloadIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { FileDownloadIcon, InfoCircleIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import MatchChip from "../../../components/MatchChip";
 import SegmentTabs from "../../../components/SegmentTabs";
@@ -77,7 +76,7 @@ const MEDIA_COLUMNS = [
                 Status
                 {" "}
                 <Tooltip title="URL expires 90 days post-screening. Export important information locally.">
-                    <InfoCircleOutlined />
+                    <InfoCircleIcon />
                 </Tooltip>
             </>
         ),
@@ -92,7 +91,7 @@ const HISTORY_TABS = [
 ];
 
 function ViewButton({ label, onClick }) {
-    return <ActionButton label={label} tip="View" onClick={onClick}><EyeOutlined /></ActionButton>;
+    return <ActionButton label={label} tip="View" onClick={onClick}><ViewIcon /></ActionButton>;
 }
 
 export function RedFlagsTab({ record }) {

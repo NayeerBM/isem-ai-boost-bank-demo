@@ -39,8 +39,6 @@
         margin-top: 16px;
         color: var(--color-link);
         height: 24px;
-        font-size: 24px;
-        line-height: 1;
     }
 
     strong {
@@ -152,10 +150,8 @@
     }
 }
 
-.maintenance-page .batch-table .batch-action .anticon {
+.batch-table .batch-action svg {
     display: block;
-    color: var(--color-text);
-    font-size: 18px;
 }
 
 .exposure-modal-row {

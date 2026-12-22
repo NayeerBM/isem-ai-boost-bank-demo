@@ -1,28 +1,28 @@
 import { useEffect, useRef } from "react";
 import { Button, Tooltip } from "antd";
 import {
-    BoldOutlined,
-    ClearOutlined,
-    ItalicOutlined,
-    LinkOutlined,
-    OrderedListOutlined,
-    UnderlineOutlined,
-    UnorderedListOutlined,
-} from "@ant-design/icons";
+    EditorBoldIcon,
+    EditorBulletListIcon,
+    EditorClearIcon,
+    EditorItalicIcon,
+    EditorLinkIcon,
+    EditorNumberListIcon,
+    EditorUnderlineIcon,
+} from "../../assets/SVGIcon/SVGLogo";
 import "./RichText.scss";
 
 const TOOLS = [
     [
-        { command: "bold", tip: "Bold", Icon: BoldOutlined },
-        { command: "italic", tip: "Italic", Icon: ItalicOutlined },
-        { command: "underline", tip: "Underline", Icon: UnderlineOutlined },
-        { command: "createLink", tip: "Link", Icon: LinkOutlined },
+        { command: "bold", tip: "Bold", Icon: EditorBoldIcon },
+        { command: "italic", tip: "Italic", Icon: EditorItalicIcon },
+        { command: "underline", tip: "Underline", Icon: EditorUnderlineIcon },
+        { command: "createLink", tip: "Link", Icon: EditorLinkIcon },
     ],
     [
-        { command: "insertOrderedList", tip: "Numbered List", Icon: OrderedListOutlined },
-        { command: "insertUnorderedList", tip: "Bulleted List", Icon: UnorderedListOutlined },
+        { command: "insertOrderedList", tip: "Numbered List", Icon: EditorNumberListIcon },
+        { command: "insertUnorderedList", tip: "Bulleted List", Icon: EditorBulletListIcon },
     ],
-    [{ command: "removeFormat", tip: "Clear Format", Icon: ClearOutlined }],
+    [{ command: "removeFormat", tip: "Clear Format", Icon: EditorClearIcon }],
 ];
 
 export default function RichText({ label, defaultValue = "", onChange }) {

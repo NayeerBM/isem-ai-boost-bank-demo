@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Button, Dropdown, Empty, message, Select, Switch, Tooltip } from "antd";
-import { CaretDownOutlined, ClockCircleOutlined, ExportOutlined, FileDoneOutlined, TeamOutlined } from "@ant-design/icons";
+import { Avatar, Button, Dropdown, Empty, message, Select, Switch, Tooltip } from "antd";
+import { EddFormIcon, LiveArrowIcon, LiveWatcherIcon, OpenTabIcon, TimerIcon } from "../../../assets/SVGIcon/SVGLogo";
 import { useSearchParams } from "react-router-dom";
 import SegmentTabs from "../../../components/SegmentTabs";
 import { downloadFile } from "../../../utils/downloadFile";
@@ -44,17 +44,23 @@ function LiveWatcher() {
         <Dropdown
             trigger={["click"]}
             overlayClassName="case-watchers"
-            menu={{ items: WATCHERS.map(([user, state]) => ({ key: user, label: `${user} is ${state}` })) }}
+            menu={{
+                items: WATCHERS.map(([user, state]) => ({
+                    key: user,
+                    icon: <Avatar size={24}>{user[0].toUpperCase()}</Avatar>,
+                    label: `${user} is ${state}`,
+                })),
+            }}
         >
             <Button type="text" className="case-live">
                 <span>
-                    <TeamOutlined />
+                    <LiveWatcherIcon />
                     {"5 users "}
                     <strong>viewing</strong>
                     {" & 1 user "}
                     <strong>investigating</strong>
                 </span>
-                <CaretDownOutlined />
+                <LiveArrowIcon />
             </Button>
         </Dropdown>
     );
@@ -107,8 +113,8 @@ export default function CaseDetail() {
 
             <div className="case-name">
                 <h1>{record.name}</h1>
-                <Tooltip title={`Outstanding for ${record.osDays} day(s)`}><ClockCircleOutlined /></Tooltip>
-                {record.edd && <Tooltip title="EDD Form"><FileDoneOutlined className="case-name-edd" /></Tooltip>}
+                <Tooltip title={`Outstanding for ${record.osDays} day(s)`}><TimerIcon /></Tooltip>
+                {record.edd && <Tooltip title="EDD Form"><span className="case-name-edd"><EddFormIcon /></span></Tooltip>}
             </div>
 
             {!compact && (
@@ -152,7 +158,7 @@ export default function CaseDetail() {
             <div className="case-tabs">
                 <SegmentTabs label="Case detail" items={TABS} value={tab.key} onChange={(key) => setParams({ caseId, tab: key }, { replace: true })} />
                 <Tooltip title="Open in New Tab">
-                    <Button type="text" aria-label="Open in new tab" onClick={() => window.open(window.location.href, "_blank", "noopener")}><ExportOutlined /></Button>
+                    <Button type="text" aria-label="Open in new tab" onClick={() => window.open(window.location.href, "_blank", "noopener")}><OpenTabIcon /></Button>
                 </Tooltip>
             </div>
 

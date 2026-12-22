@@ -71,18 +71,6 @@
     }
 }
 
-.filter-modal-round {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: rgb(191 207 235 / 20%);
-    color: var(--color-primary);
-    font-size: 12px;
-}
-
 .filter-modal-row {
     display: flex;
     gap: 10px;
@@ -141,7 +129,10 @@
     color: var(--color-link);
     font-size: var(--font-size-body);
     font-weight: 600;
-    text-decoration: underline;
+
+    span {
+        text-decoration: underline;
+    }
 }
 
 .filter-modal-footer {

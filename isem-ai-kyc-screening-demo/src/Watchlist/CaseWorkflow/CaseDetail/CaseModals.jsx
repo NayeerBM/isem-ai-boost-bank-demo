@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Button, Checkbox, Descriptions, message, Modal, Select, Tag, Tooltip } from "antd";
-import { CloseOutlined, InfoCircleOutlined, LinkOutlined } from "@ant-design/icons";
+import { Button, Checkbox, message, Modal, Select, Tag, Tooltip } from "antd";
+import { HeadlineLinkIcon, InfoCircleIcon, ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import RichText from "../../../components/RichText/RichText";
 import CaseTable from "./CaseTable";
 import { getHeadlines } from "../caseWorkflowData";
@@ -13,6 +13,15 @@ const LOCATIONS = ["Shah Alam", "Kuala Lumpur", "Singapore"];
 
 const toOptions = (list) => list.map((value) => ({ value, label: value }));
 
+function InfoRow({ label, value }) {
+    return (
+        <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+        </div>
+    );
+}
+
 function CaseModal({ width = 500, children, ...props }) {
     return (
         <Modal
@@ -20,7 +29,7 @@ function CaseModal({ width = 500, children, ...props }) {
             centered
             destroyOnClose
             footer={null}
-            closeIcon={<CloseOutlined className="ingest-modal-close" />}
+            closeIcon={<ModalCloseIcon />}
             className="ingest-modal"
             {...props}
         >
@@ -75,7 +84,7 @@ function DecisionSteps({ onApply, onClose }) {
                     {!bypass && <Checkbox checked={email} onChange={(event) => setEmail(event.target.checked)}>Send Email Notification</Checkbox>}
                     <span>
                         <Checkbox checked={bypass} onChange={(event) => setBypass(event.target.checked)}>Allow Bypass Escalation</Checkbox>
-                        <Tooltip title="Allow case to bypass next level due to office unavailability."><InfoCircleOutlined /></Tooltip>
+                        <Tooltip title="Allow case to bypass next level due to office unavailability."><InfoCircleIcon /></Tooltip>
                     </span>
                 </div>
                 {bypass && (
@@ -144,11 +153,10 @@ function AssignForm({ action, record, onApply }) {
 
     return (
         <>
-            <Descriptions column={1} size="small">
-                <Descriptions.Item label="Case ID">{record.caseId}</Descriptions.Item>
-                <Descriptions.Item label="Current Assignee">{record.assignee}</Descriptions.Item>
-                <Descriptions.Item label="Current Case Level">{record.level}</Descriptions.Item>
-            </Descriptions>
+            <dl className="case-modal-info">
+                {[["Case ID", record.caseId], ["Current Assignee", record.assignee], ["Current Case Level", record.level]]
+                    .map(([label, value]) => <InfoRow key={label} label={label} value={value} />)}
+            </dl>
             {action !== "Review" && [["location", "Location", LOCATIONS], ["assignee", "New Assignee", USERS]].map(([key, label, list]) => (
                 <div key={key} className="exposure-modal-row">
                     <label className="text-label" htmlFor={`case-${key}`}>{label}</label>
@@ -189,10 +197,10 @@ export function CaseDetailsModal({ row, name, onClose }) {
                 <>
                     <h2 className="case-modal-title">{row.caseId}</h2>
                     <p className="case-modal-name">{name}</p>
-                    <Descriptions column={1} size="small" className="case-modal-info">
+                    <dl className="case-modal-info">
                         {[["Case Status", row.status], ["Sub Status", row.subStatus], ["Created Date", row.createdDate], ["Completed Date", row.completedDate ?? "-"], ["Assignee", row.assignee ?? "-"]]
-                            .map(([label, value]) => <Descriptions.Item key={label} label={label}>{value}</Descriptions.Item>)}
-                    </Descriptions>
+                            .map(([label, value]) => <InfoRow key={label} label={label} value={value} />)}
+                    </dl>
                 </>
             )}
         </CaseModal>
@@ -206,7 +214,7 @@ const HEADLINE_COLUMNS = [
         key: "title",
         title: "Link",
         width: 160,
-        render: (title) => <Tooltip title={title}><LinkOutlined className="case-link" aria-label={title} /></Tooltip>,
+        render: (title) => <Tooltip title={title}><span className="case-link" aria-label={title}><HeadlineLinkIcon /></span></Tooltip>,
     },
     { key: "status", title: "Status", width: 160, render: (value) => <Tag className={`case-tag case-tag-${value.toLowerCase()}`}>{value}</Tag> },
     { key: "published", title: "Published Date", width: 160 },

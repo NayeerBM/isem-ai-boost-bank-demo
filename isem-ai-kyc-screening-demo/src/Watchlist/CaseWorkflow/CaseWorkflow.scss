@@ -1,12 +1,6 @@
 .case-workflow {
     margin-top: var(--space-4);
 
-    .kyc-history-filter .anticon {
-        color: inherit;
-        font-size: 18px;
-        line-height: 20px;
-    }
-
     .batch-tool-active.ant-btn {
         color: var(--color-brand);
     }
@@ -16,29 +10,14 @@
     height: 60px;
 }
 
-.case-table .batch-action .anticon,
-.case-detail .batch-action .anticon {
-    display: block;
-    color: var(--color-text);
-    font-size: 18px;
-}
-
 .case-master {
     display: inline-flex;
     align-items: flex-start;
     gap: 10px;
 }
 
-.case-edd-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: rgb(255 120 75 / 20%);
-    color: #FF784B;
-    font-size: 11px;
+.case-edd-icon svg {
+    display: block;
 }
 
 .case-columns {

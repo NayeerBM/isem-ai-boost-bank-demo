@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Input, InputNumber, message, Modal, Select, Switch } from "antd";
-import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
+import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import { DoneCard, StepProgress, UploadSection } from "../../BatchScreening/BatchUpload/UploadParts";
 import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { ALL_PEP, ALL_SIC, PEP_LIST, SANCTION_LIST, saveCategory, SIC_LIST } from "../maintenanceData";
@@ -25,8 +25,7 @@ function MultiSelect({ id, label, options, ...props }) {
                 showArrow
                 allowClear
                 placeholder="Please Select"
-                clearIcon={<CloseOutlined />}
-                menuItemSelectedIcon={<CheckOutlined />}
+                clearIcon={<ModalCloseIcon />}
                 options={options.map((value) => ({ value, label: value }))}
                 {...props}
             />

@@ -1,4 +1,4 @@
-import { AppstoreOutlined, FileExclamationOutlined } from "@ant-design/icons";
+import { CategoryIcon, ExposureIcon } from "../../assets/SVGIcon/SVGLogo";
 import LinkButton from "../../components/LinkButton";
 import { MAINTENANCE_CATEGORY_PATH, MAINTENANCE_EXPOSURE_PATH } from "../../routePaths";
 import "./Maintenance.scss";
@@ -6,13 +6,13 @@ import "./Maintenance.scss";
 const TYPES = [
     {
         label: "Exposure",
-        Icon: FileExclamationOutlined,
+        Icon: ExposureIcon,
         text: "To update and maintain exposure findings on cases investigated",
         path: MAINTENANCE_EXPOSURE_PATH,
     },
     {
         label: "Category",
-        Icon: AppstoreOutlined,
+        Icon: CategoryIcon,
         text: "To update and maintain category filtering",
         path: MAINTENANCE_CATEGORY_PATH,
     },

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Input, Modal, Table } from "antd";
-import { CloseOutlined } from "@ant-design/icons";
-import { SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { ModalCloseIcon, SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
 import MatchChip from "../../../components/MatchChip";
 import SegmentTabs from "../../../components/SegmentTabs";
 import StackedTitle from "../../../components/StackedTitle";
@@ -68,7 +67,7 @@ export default function ViewComparison({ row, onClose }) {
             width={1010}
             centered
             footer={null}
-            closeIcon={<CloseOutlined className="ingest-modal-close" />}
+            closeIcon={<ModalCloseIcon />}
             onCancel={onClose}
             afterClose={() => changeTab(TABS[0].key)}
             className="ingest-modal compare-modal"

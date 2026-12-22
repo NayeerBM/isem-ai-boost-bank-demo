@@ -31,17 +31,15 @@
         color: var(--color-on-dark);
     }
 
-    .anticon-team {
+    span > svg {
         margin-right: 8px;
-        font-size: 16px;
-        vertical-align: -3px;
+        vertical-align: -5px;
     }
 
-    .anticon-caret-down {
+    > svg {
         position: absolute;
         top: 10px;
         right: 11px;
-        font-size: 14px;
     }
 }
 
@@ -60,9 +58,8 @@
         text-transform: uppercase;
     }
 
-    .anticon-clock-circle {
+    > svg {
         color: var(--color-primary);
-        font-size: 17px;
     }
 
     .case-name-edd {
@@ -76,7 +73,11 @@
         border-radius: 8px;
         background: rgb(255 120 75 / 20%);
         color: #FF784B;
-        font-size: 16px;
+
+        svg {
+            width: 32px;
+            height: 32px;
+        }
     }
 }
 
@@ -198,8 +199,11 @@
         right: 4px;
         width: 30px;
         height: 30px;
-        padding: 0;
-        font-size: 16px;
+        padding: 5px;
+
+        svg {
+            display: block;
+        }
     }
 }
 
@@ -240,9 +244,8 @@
     }
 }
 
-.case-link.anticon {
-    color: var(--color-link);
-    font-size: 16px;
+.case-link svg {
+    display: block;
 }
 
 .case-history-chart {
@@ -357,8 +360,9 @@
         color: var(--color-text-secondary);
         font-weight: 500;
 
-        .anticon {
+        svg {
             margin-right: 6px;
+            vertical-align: -2px;
         }
     }
 
@@ -373,12 +377,9 @@
     margin: 0;
     color: var(--color-text-secondary);
 
-    .anticon {
+    svg {
         margin-right: 6px;
-    }
-
-    .anticon-spin {
-        animation: none;
+        vertical-align: -2px;
     }
 }
 
@@ -447,7 +448,7 @@
     border-width: 1px 0;
     background: #E8F0FF;
 
-    .case-panel-title .anticon,
+    .case-panel-title > svg,
     .ant-switch-checked {
         color: #2B70FF;
     }
@@ -490,6 +491,11 @@
     color: var(--color-on-dark);
     font-size: 10px;
     line-height: 18px;
+
+    svg {
+        margin-right: 4px;
+        vertical-align: -2px;
+    }
 }
 
 .case-logs {
@@ -507,7 +513,7 @@
     font-weight: 500;
     line-height: 18px;
 
-    > span:not(.anticon) {
+    > span {
         text-decoration: underline;
     }
 }
@@ -516,18 +522,26 @@
     align-self: flex-start;
     margin-top: var(--space-4);
 
-    .anticon {
-        font-size: 10px;
+    svg {
+        width: 14px;
+        height: 14px;
+        margin-right: 4px;
+        vertical-align: -3px;
         transition: transform 0.3s;
     }
 
-    &.case-show-more-open .anticon {
+    &.case-show-more-open svg {
         transform: rotate(90deg);
     }
 }
 
 .case-download-all.ant-btn {
     margin-left: auto;
+
+    svg {
+        margin-right: 6px;
+        vertical-align: -3px;
+    }
 }
 
 .case-log-list {
@@ -587,8 +601,9 @@
     font-size: 10px;
     line-height: 15px;
 
-    .anticon {
+    svg {
         margin-right: 6px;
+        vertical-align: -1px;
     }
 }
 
@@ -681,7 +696,10 @@
     padding: 0;
     border: 0;
     border-radius: 8px;
-    font-size: 16px;
+
+    svg {
+        display: block;
+    }
 
     strong {
         font-size: 10px;
@@ -697,8 +715,8 @@
         color: var(--color-text);
     }
 
-    &.case-rail-plain[aria-pressed="true"] {
-        color: var(--color-brand);
+    &.case-rail-plain[aria-pressed="true"] path {
+        stroke: var(--color-brand);
     }
 
     &.case-rail-primary {
@@ -717,6 +735,7 @@
     }
 
     &.case-rail-toggle {
+        padding: 8px;
         background: transparent;
     }
 }
@@ -801,10 +820,4 @@
 .case-modal-name {
     margin: 0 0 16px;
     font-size: var(--font-size-title);
-}
-
-.case-modal-info {
-    padding: 15px 19px 5px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
 }
