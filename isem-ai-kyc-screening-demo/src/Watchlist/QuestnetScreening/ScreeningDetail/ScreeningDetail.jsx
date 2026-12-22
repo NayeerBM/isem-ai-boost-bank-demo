@@ -5,8 +5,8 @@ import { SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
 import LinkButton from "../../../components/LinkButton";
 import useLoading from "../../../hooks/useLoading";
 import { QUESTNET_SCREENING_PATH } from "../../../routePaths";
-import { applyFilter } from "../../../utils/applyFilter";
-import FilterPopover from "../../KycScreening/FilterPopover/FilterPopover";
+import { filterRows } from "../../../utils/filterRows";
+import FilterModal from "../../../components/FilterModal/FilterModal";
 import {
     DETAIL_TABS,
     findScreening,
@@ -42,7 +42,6 @@ const TABLES = {
             ["currency", "Currency", 290],
             ["amount", "Amount", 289],
         ],
-        filterKeys: ["structure", "currency"],
     },
     charges: {
         columns: [
@@ -54,7 +53,6 @@ const TABLES = {
             ["satisfiedType", "Charge Satisfied Type", 179],
             ["satisfiedDate", "Charge Satisfied Date", 179],
         ],
-        filterKeys: ["charge", "satisfiedType"],
     },
     related: { columns: TWO(["name", "Name"], ["date", "Appointment Date"]) },
     compliance: {
@@ -66,23 +64,29 @@ const TABLES = {
     },
 };
 
+function columnType(rows, key) {
+    const sample = rows.map((row) => row[key]).find((value) => value && value !== "-") ?? "";
+    if (DATE.test(sample)) return "Date";
+    return /^[\d,]+$/.test(sample) ? "Number" : "String";
+}
+
 function DetailTable({ name, table, rows }) {
     const [query, setQuery] = useState("");
-    const [hidden, setHidden] = useState({});
+    const [filters, setFilters] = useState([]);
     const loading = useLoading(name);
     const keys = table.columns.map(([key]) => key);
 
-    const filterGroups = useMemo(() => (table.filterKeys ?? [table.columns[0][0]]).map((key) => ({
+    const filterColumns = useMemo(() => table.columns.map(([key, label]) => ({
         key,
-        label: table.columns.find(([column]) => column === key)[1],
-        options: [...new Set(rows.map((row) => row[key]))].sort(),
+        label,
+        type: columnType(rows, key),
     })), [rows, table]);
 
     const shown = useMemo(() => {
         const search = query.trim().toLowerCase();
-        return applyFilter(rows, hidden).filter((row) =>
+        return filterRows(rows, filters, filterColumns).filter((row) =>
             keys.some((key) => String(row[key]).toLowerCase().includes(search)));
-    }, [rows, hidden, query, keys]);
+    }, [rows, filters, filterColumns, query, keys]);
 
     const columns = table.columns.map(([key, title, width]) => ({
         key,
@@ -106,7 +110,7 @@ function DetailTable({ name, table, rows }) {
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                 />
-                <FilterPopover label={`Filter ${table.columns[0][1]}`} groups={filterGroups} hidden={hidden} onChange={setHidden} />
+                <FilterModal label={`Filter ${table.columns[0][1]}`} columns={filterColumns} value={filters} onChange={setFilters} />
             </div>
             <Table
                 className="kyc-history-table questnet-detail-table"

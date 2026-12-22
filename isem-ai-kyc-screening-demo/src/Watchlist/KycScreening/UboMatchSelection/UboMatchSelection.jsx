@@ -9,11 +9,11 @@ import {
 } from "../../../assets/SVGIcon/SVGLogo";
 import { DOCUMENT_TYPES, findMatches } from "../kycScreeningData";
 import { KYC_SCREENING_PATH, UBO_SEARCH_RESULTS_PATH, UBO_VIEW_SAMPLE_PATH } from "../../../routePaths";
-import { applyFilter } from "../../../utils/applyFilter";
+import { filterRows } from "../../../utils/filterRows";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
 import { withQuery } from "../../../utils/withQuery";
-import FilterPopover from "../FilterPopover/FilterPopover";
+import FilterModal from "../../../components/FilterModal/FilterModal";
 import UboConfirmModal from "./UboConfirmModal";
 import useLoading from "../../../hooks/useLoading";
 import "./UboMatchSelection.scss";
@@ -97,6 +97,12 @@ function DocumentTypeCard({ type, selected, onSelect }) {
     );
 }
 
+const FILTER_COLUMNS = [
+    { key: "source", label: "Info Source" },
+    { key: "name", label: "Company Name" },
+    { key: "registrationNo", label: "Registration No." },
+];
+
 export default function UboMatchSelection() {
     const loading = useLoading("matches");
     const navigate = useNavigate();
@@ -112,12 +118,7 @@ export default function UboMatchSelection() {
         [search],
     );
     const [query, setQuery] = useState("");
-    const [hidden, setHidden] = useState({});
-    const filterGroups = useMemo(() => [{
-        key: "source",
-        label: "Info Source",
-        options: [...new Set(matches.map((row) => row.source))].sort(),
-    }], [matches]);
+    const [filters, setFilters] = useState([]);
     const [selectedMatch, setSelectedMatch] = useState(matches[0]?.key);
     const [documentType, setDocumentType] = useState(DOCUMENT_TYPES[0].key);
     const [confirmOpen, setConfirmOpen] = useState(false);
@@ -125,10 +126,10 @@ export default function UboMatchSelection() {
 
     const rows = useMemo(() => {
         const text = query.trim().toLowerCase();
-        return applyFilter(matches, hidden).filter((row) =>
+        return filterRows(matches, filters, FILTER_COLUMNS).filter((row) =>
             [row.source, row.name, row.registrationNo]
                 .some((value) => value.toLowerCase().includes(text)));
-    }, [matches, query, hidden]);
+    }, [matches, query, filters]);
 
     return (
         <div className="ubo-match">
@@ -156,11 +157,11 @@ export default function UboMatchSelection() {
                         value={query}
                         onChange={(event) => setQuery(event.target.value)}
                     />
-                    <FilterPopover
+                    <FilterModal
                         label="Filter match records"
-                        groups={filterGroups}
-                        hidden={hidden}
-                        onChange={setHidden}
+                        columns={FILTER_COLUMNS}
+                        value={filters}
+                        onChange={setFilters}
                     />
                 </div>
             </div>

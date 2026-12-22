@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
-import { Button, Input, Pagination, Select, Table, Tooltip } from "antd";
+import { Input, Table, Tooltip } from "antd";
 import useLoading from "../../hooks/useLoading";
 import { FileDownloadIcon, SearchIcon, ViewIcon } from "../../assets/SVGIcon/SVGLogo";
-import FilterPopover from "../KycScreening/FilterPopover/FilterPopover";
-import { PAGE_SIZE_OPTIONS } from "../KycScreening/kycScreeningData";
+import ActionButton from "../../components/ActionButton";
+import TablePager from "../../components/TablePager";
+import { PAGE_SIZES } from "../../utils/pageSizes";
+import FilterModal from "../../components/FilterModal/FilterModal";
 import { QUESTNET_NEW_SCREENING_PATH, QUESTNET_SCREENING_DETAIL_PATH } from "../../routePaths";
-import { applyFilter } from "../../utils/applyFilter";
+import { filterRows } from "../../utils/filterRows";
 import { downloadFile } from "../../utils/downloadFile";
 import { withQuery } from "../../utils/withQuery";
 import LinkButton from "../../components/LinkButton";
@@ -30,40 +32,22 @@ const COLUMNS = [
     ["requesterId", "Requester ID", 127],
 ];
 
+const FILTER_COLUMNS = COLUMNS.map(([key, label]) => ({ key, label, type: key === "requestedDate" ? "Date" : "String" }));
 const SEARCH_KEYS = COLUMNS.map(([key]) => key);
-
-function ActionButton({ label, tip, children, to, ...props }) {
-    const Component = to ? LinkButton : Button;
-    return (
-        <Tooltip title={tip}>
-            <Component type="text" className="batch-action" aria-label={label} to={to} {...props}>
-                {children}
-            </Component>
-        </Tooltip>
-    );
-}
 
 export default function QuestnetScreening() {
     const [query, setQuery] = useState("");
     const [page, setPage] = useState(1);
-    const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
-    const [hidden, setHidden] = useState({});
+    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    const [filters, setFilters] = useState([]);
     const loading = useLoading("questnet");
     const source = getScreenings();
 
-    const filterGroups = useMemo(() => [
-        { key: "requesterName", label: "Requester Name" },
-        { key: "requesterId", label: "Requester ID" },
-    ].map((group) => ({
-        ...group,
-        options: [...new Set(source.map((row) => row[group.key]))].sort(),
-    })), [source]);
-
     const rows = useMemo(() => {
         const search = query.trim().toLowerCase();
-        return applyFilter(source, hidden).filter((row) =>
+        return filterRows(source, filters, FILTER_COLUMNS).filter((row) =>
             SEARCH_KEYS.some((key) => String(row[key]).toLowerCase().includes(search)));
-    }, [source, query, hidden]);
+    }, [source, query, filters]);
 
     const columns = [
         ...COLUMNS.map(([key, title, width, sorter]) => ({
@@ -118,12 +102,12 @@ export default function QuestnetScreening() {
                         setPage(1);
                     }}
                 />
-                <FilterPopover
+                <FilterModal
                     label="Filter screenings"
-                    groups={filterGroups}
-                    hidden={hidden}
+                    columns={FILTER_COLUMNS}
+                    value={filters}
                     onChange={(value) => {
-                        setHidden(value);
+                        setFilters(value);
                         setPage(1);
                     }}
                 />
@@ -145,27 +129,7 @@ export default function QuestnetScreening() {
                 }}
             />
 
-            <div className="kyc-history-pagination">
-                <Pagination
-                    current={page}
-                    pageSize={pageSize}
-                    total={rows.length}
-                    showLessItems
-                    showSizeChanger={false}
-                    onChange={setPage}
-                />
-                <Select
-                    className="kyc-page-size"
-                    popupClassName="kyc-page-size-dropdown"
-                    value={pageSize}
-                    aria-label="Rows per page"
-                    options={PAGE_SIZE_OPTIONS.map((size) => ({ value: size, label: `${size} / page` }))}
-                    onChange={(size) => {
-                        setPageSize(size);
-                        setPage(1);
-                    }}
-                />
-            </div>
+            <TablePager page={page} pageSize={pageSize} total={rows.length} onPage={setPage} onPageSize={setPageSize} />
         </div>
     );
 }

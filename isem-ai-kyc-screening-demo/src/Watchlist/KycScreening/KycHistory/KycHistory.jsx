@@ -1,13 +1,15 @@
 import { useMemo, useState } from "react";
-import { Input, Pagination, Select, Table, Tag, Tooltip } from "antd";
+import { Input, Table, Tag, Tooltip } from "antd";
 import {
     SearchIcon,
     ViewIcon,
 } from "../../../assets/SVGIcon/SVGLogo";
-import { HISTORY_ROWS, HISTORY_TABS, PAGE_SIZE_OPTIONS } from "../kycScreeningData";
-import FilterPopover from "../FilterPopover/FilterPopover";
+import { HISTORY_ROWS, HISTORY_TABS } from "../kycScreeningData";
+import TablePager from "../../../components/TablePager";
+import { PAGE_SIZES } from "../../../utils/pageSizes";
+import FilterModal from "../../../components/FilterModal/FilterModal";
 import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
-import { applyFilter } from "../../../utils/applyFilter";
+import { filterRows } from "../../../utils/filterRows";
 import { useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
 import { withQuery } from "../../../utils/withQuery";
@@ -60,6 +62,8 @@ const COLUMNS = [
     },
 ];
 
+const FILTER_COLUMNS = COLUMNS.map(({ key, title }) => ({ key, label: title, type: key === "screenedDate" ? "Date" : "String" }));
+
 const ACTION_RENDER = {
     ubo: (_, row) => (
         <Tooltip title="View">
@@ -96,23 +100,16 @@ export default function KycHistory() {
     const [tab, setTab] = useState(() => pickHistoryTab(params.get("type")));
     const [query, setQuery] = useState("");
     const [page, setPage] = useState(1);
-    const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
-    const [hidden, setHidden] = useState({});
+    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    const [filters, setFilters] = useState([]);
     const loading = useLoading(tab);
-    const filterGroups = useMemo(() => [
-        { key: "status", label: "Document Status" },
-        { key: "screenedBy", label: "Screened by" },
-    ].map((group) => ({
-        ...group,
-        options: [...new Set(HISTORY_ROWS[tab].map((row) => row[group.key]))].sort(),
-    })), [tab]);
 
     const rows = useMemo(() => {
         const text = query.trim().toLowerCase();
-        return applyFilter(HISTORY_ROWS[tab], hidden).filter((row) =>
+        return filterRows(HISTORY_ROWS[tab], filters, FILTER_COLUMNS).filter((row) =>
             [row.parameter, row.screenedDate, row.screenedBy, row.status]
                 .some((value) => value.toLowerCase().includes(text)));
-    }, [tab, query, hidden]);
+    }, [tab, query, filters]);
 
     const columns = useMemo(
         () => [...COLUMNS, { ...ACTION_COLUMN, render: ACTION_RENDER[tab] }],
@@ -121,7 +118,7 @@ export default function KycHistory() {
 
     const changeTab = (key) => {
         setTab(key);
-        setHidden({});
+        setFilters([]);
         setPage(1);
     };
 
@@ -149,12 +146,12 @@ export default function KycHistory() {
                     }}
                 />
 
-                <FilterPopover
+                <FilterModal
                     label="Filter history"
-                    groups={filterGroups}
-                    hidden={hidden}
+                    columns={FILTER_COLUMNS}
+                    value={filters}
                     onChange={(value) => {
-                        setHidden(value);
+                        setFilters(value);
                         setPage(1);
                     }}
                 />
@@ -173,27 +170,7 @@ export default function KycHistory() {
                 }}
             />
 
-            <div className="kyc-history-pagination">
-                <Pagination
-                    current={page}
-                    pageSize={pageSize}
-                    total={rows.length}
-                    showLessItems
-                    showSizeChanger={false}
-                    onChange={setPage}
-                />
-                <Select
-                    className="kyc-page-size"
-                    popupClassName="kyc-page-size-dropdown"
-                    value={pageSize}
-                    aria-label="Rows per page"
-                    options={PAGE_SIZE_OPTIONS.map((size) => ({ value: size, label: `${size} / page` }))}
-                    onChange={(size) => {
-                        setPageSize(size);
-                        setPage(1);
-                    }}
-                />
-            </div>
+            <TablePager page={page} pageSize={pageSize} total={rows.length} onPage={setPage} onPageSize={setPageSize} />
         </div>
     );
 }

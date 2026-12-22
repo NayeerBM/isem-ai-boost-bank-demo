@@ -127,8 +127,11 @@
         margin: 0;
     }
 
-    .batch-loading {
-        animation: batch-spin 1.2s linear infinite;
+    .batch-loading,
+    .batch-action .anticon {
+        display: block;
+        color: var(--color-text);
+        font-size: 18px;
     }
 
     // Scoped like KycHistory's cell padding so it wins over it.
@@ -137,14 +140,3 @@
     }
 }
 
-@keyframes batch-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .batch-table .batch-loading {
-        animation: none;
-    }
-}

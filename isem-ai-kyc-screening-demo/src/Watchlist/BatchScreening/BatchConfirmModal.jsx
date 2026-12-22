@@ -3,7 +3,7 @@ import "../KycScreening/UboMatchSelection/UboConfirmModal.scss";
 import "./BatchConfirmModal.scss";
 
 export default function BatchConfirmModal({ action, fileName, onNo, onYes }) {
-    const title = action === "archive" ? "Archive" : "Unarchive";
+    const title = action ? action[0].toUpperCase() + action.slice(1) : "";
 
     return (
         <Modal

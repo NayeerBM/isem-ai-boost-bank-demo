@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Button, Input, message, Pagination, Select, Table, Tag, Tooltip } from "antd";
+import { Button, Input, message, Table, Tag, Tooltip } from "antd";
+import { FileSyncOutlined, LoadingOutlined } from "@ant-design/icons";
 import { useSearchParams } from "react-router-dom";
 import useLoading from "../../hooks/useLoading";
 import {
@@ -7,15 +8,16 @@ import {
     BatchUploadIcon,
     FileDownloadIcon,
     FileScanIcon,
-    LoadingIcon,
     RowArchiveIcon,
     SearchIcon,
     TemplateDocumentIcon,
 } from "../../assets/SVGIcon/SVGLogo";
-import FilterPopover from "../KycScreening/FilterPopover/FilterPopover";
-import { PAGE_SIZE_OPTIONS } from "../KycScreening/kycScreeningData";
+import ActionButton from "../../components/ActionButton";
+import TablePager from "../../components/TablePager";
+import { PAGE_SIZES } from "../../utils/pageSizes";
+import FilterModal from "../../components/FilterModal/FilterModal";
 import { BATCH_UPLOAD_PATH } from "../../routePaths";
-import { applyFilter } from "../../utils/applyFilter";
+import { filterRows } from "../../utils/filterRows";
 import { downloadFile } from "../../utils/downloadFile";
 import { withQuery } from "../../utils/withQuery";
 import LinkButton from "../../components/LinkButton";
@@ -46,10 +48,10 @@ const COLUMN_DEFS = {
     batchId: { label: "Batch ID", sorter: byText("batchId") },
     fileName: { label: "File Name", sorter: byText("fileName"), ellipsis: true },
     source: { label: "Source", sorter: byText("source") },
-    totalHits: { label: "Total Hits", sorter: byNumber("totalHits") },
-    totalRecords: { label: "Total Records", sorter: byNumber("totalRecords") },
-    fileSize: { label: "File Size (Bytes)", sorter: byNumber("fileSize") },
-    uploadedDate: { label: "Uploaded Date", sorter: byNumber("uploadedAt") },
+    totalHits: { label: "Total Hits", type: "Number", sorter: byNumber("totalHits") },
+    totalRecords: { label: "Total Records", type: "Number", sorter: byNumber("totalRecords") },
+    fileSize: { label: "File Size (Bytes)", type: "Number", sorter: byNumber("fileSize") },
+    uploadedDate: { label: "Uploaded Date", type: "Date", sorter: byNumber("uploadedAt") },
     uploadedBy: { label: "Uploaded by", sorter: byText("uploadedBy") },
     status: {
         label: "Status",
@@ -82,6 +84,8 @@ const VIEW_COLUMNS = {
     ],
 };
 
+const FILTER_COLUMNS = Object.entries(COLUMN_DEFS).map(([key, { label, type }]) => ({ key, label, type }));
+
 const TAB_KEYS = BATCH_TABS.map((item) => item.key);
 const INGEST_TIME = 4000;
 const VIEWS = ["list", "archived"];
@@ -90,25 +94,14 @@ function pick(value, allowed) {
     return allowed.includes(value) ? value : allowed[0];
 }
 
-function ActionButton({ label, tip, children, to, ...props }) {
-    const Component = to ? LinkButton : Button;
-    return (
-        <Tooltip title={tip}>
-            <Component type="text" className="batch-action" aria-label={label} to={to} {...props}>
-                {children}
-            </Component>
-        </Tooltip>
-    );
-}
-
 export default function BatchScreening() {
     const [params, setParams] = useSearchParams();
     const tab = pick(params.get("tab"), TAB_KEYS);
     const view = pick(params.get("view"), VIEWS);
     const [query, setQuery] = useState("");
     const [page, setPage] = useState(1);
-    const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
-    const [hidden, setHidden] = useState({});
+    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
+    const [filters, setFilters] = useState([]);
     const [confirm, setConfirm] = useState(null);
     const [preview, setPreview] = useState(null);
     const [version, setVersion] = useState(0);
@@ -118,24 +111,18 @@ export default function BatchScreening() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     const source = useMemo(() => getBatches(tab, view), [tab, view, version]);
 
-    const filterGroups = useMemo(() => [
-        { key: "status", label: "Status" },
-        { key: "uploadedBy", label: "Uploaded by" },
-    ].map((group) => ({
-        ...group,
-        options: [...new Set(source.map((row) => row[group.key]))].sort(),
-    })).filter((group) => group.options.length > 1), [source]);
+    const filterColumns = VIEW_COLUMNS[view].map(([key]) => ({ key, label: COLUMN_DEFS[key].label, type: COLUMN_DEFS[key].type }));
 
     const rows = useMemo(() => {
         const search = query.trim().toLowerCase();
-        return applyFilter(source, hidden).filter((row) =>
+        return filterRows(source, filters, FILTER_COLUMNS).filter((row) =>
             [row.batchId, row.fileName, row.uploadedDate, row.uploadedBy, row.status]
                 .some((value) => value.toLowerCase().includes(search)));
-    }, [source, query, hidden]);
+    }, [source, query, filters]);
 
     const show = (nextTab, nextView) => {
         setQuery("");
-        setHidden({});
+        setFilters([]);
         setPage(1);
         const next = {};
         if (nextTab !== TAB_KEYS[0]) next.tab = nextTab;
@@ -174,7 +161,7 @@ export default function BatchScreening() {
             );
         }
         if (row.status === BATCH_STATUS.inProgress) {
-            return <LoadingIcon className="batch-loading" role="img" aria-label="Screening in progress" />;
+            return <LoadingOutlined className="batch-loading" spin aria-label="Screening in progress" />;
         }
         if (row.status === BATCH_STATUS.completed) {
             return (
@@ -191,7 +178,7 @@ export default function BatchScreening() {
         if (row.status === BATCH_STATUS.pending) {
             return (
                 <ActionButton label={`Ingest ${row.fileName}`} tip="Ingest" onClick={() => ingest(row)}>
-                    <FileScanIcon />
+                    <FileSyncOutlined />
                 </ActionButton>
             );
         }
@@ -256,12 +243,12 @@ export default function BatchScreening() {
                         setPage(1);
                     }}
                 />
-                <FilterPopover
+                <FilterModal
                     label="Filter batches"
-                    groups={filterGroups}
-                    hidden={hidden}
+                    columns={filterColumns}
+                    value={filters}
                     onChange={(value) => {
-                        setHidden(value);
+                        setFilters(value);
                         setPage(1);
                     }}
                 />
@@ -305,27 +292,7 @@ export default function BatchScreening() {
                 }}
             />
 
-            <div className="kyc-history-pagination">
-                <Pagination
-                    current={page}
-                    pageSize={pageSize}
-                    total={rows.length}
-                    showLessItems
-                    showSizeChanger={false}
-                    onChange={setPage}
-                />
-                <Select
-                    className="kyc-page-size"
-                    popupClassName="kyc-page-size-dropdown"
-                    value={pageSize}
-                    aria-label="Rows per page"
-                    options={PAGE_SIZE_OPTIONS.map((size) => ({ value: size, label: `${size} / page` }))}
-                    onChange={(size) => {
-                        setPageSize(size);
-                        setPage(1);
-                    }}
-                />
-            </div>
+            <TablePager page={page} pageSize={pageSize} total={rows.length} onPage={setPage} onPageSize={setPageSize} />
 
             <FilePreview tab={tab} row={preview} onClose={() => setPreview(null)} />
 
