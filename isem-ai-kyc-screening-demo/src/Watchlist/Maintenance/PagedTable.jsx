@@ -16,8 +16,6 @@ export default function PagedTable({ rows, className = "", ...props }) {
             <DataTable
                 className={`kyc-history-table batch-table maintenance-table ${className}`}
                 dataSource={rows}
-                tableLayout="fixed"
-                scroll={{ x: 1158 }}
                 pagination={{ current, pageSize, position: ["none"] }}
                 {...props}
             />

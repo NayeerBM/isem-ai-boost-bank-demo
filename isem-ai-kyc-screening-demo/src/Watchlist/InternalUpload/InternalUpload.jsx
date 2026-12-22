@@ -40,14 +40,14 @@ const byText = (key) => (a, b) => String(a[key]).localeCompare(String(b[key]));
 const byNumber = (key) => (a, b) => a[key] - b[key];
 
 const COLUMNS = [
-    { key: "batchId", title: "Batch ID", sorter: byText("batchId") },
-    { key: "source", title: "Source", sorter: byText("source"), ellipsis: true },
-    { key: "fileName", title: "File Name", sorter: byText("fileName"), ellipsis: true },
-    { key: "totalRecords", title: "Total Records", sorter: byNumber("totalRecords"), type: "Number" },
-    { key: "fileSize", title: "File Size (Bytes)", sorter: byNumber("fileSize"), type: "Number" },
-    { key: "uploadedDate", title: "Uploaded Date", sorter: byNumber("uploadedAt"), type: "Date" },
-    { key: "uploadedBy", title: "Uploaded by", sorter: byText("uploadedBy"), ellipsis: true },
-    { key: "status", title: "Status", sorter: byText("status") },
+    { key: "batchId", title: "Batch ID", width: 133, sorter: byText("batchId") },
+    { key: "source", title: "Source", width: 133, sorter: byText("source") },
+    { key: "fileName", title: "File Name", width: 134, sorter: byText("fileName") },
+    { key: "totalRecords", title: "Total Records", width: 134, sorter: byNumber("totalRecords"), type: "Number" },
+    { key: "fileSize", title: "File Size (Bytes)", width: 133, sorter: byNumber("fileSize"), type: "Number" },
+    { key: "uploadedDate", title: "Uploaded Date", width: 134, sorter: byNumber("uploadedAt"), type: "Date" },
+    { key: "uploadedBy", title: "Uploaded by", width: 133, sorter: byText("uploadedBy") },
+    { key: "status", title: "Status", width: 133, sorter: byText("status") },
 ];
 const FILTER_COLUMNS = COLUMNS.map(({ key, title, type }) => ({ key, label: title, type }));
 
@@ -153,8 +153,8 @@ export default function InternalUpload() {
             key: column.key,
             dataIndex: column.key,
             title: column.title,
+            width: column.width,
             sorter: column.sorter,
-            ellipsis: column.ellipsis,
             render: column.key === "status" ? renderStatus : undefined,
         })),
         {
@@ -230,7 +230,6 @@ export default function InternalUpload() {
                 loading={loading}
                 columns={columns}
                 dataSource={rows}
-                tableLayout="fixed"
                 pagination={{ current: page, pageSize, position: ["none"] }}
                 onChange={(_, __, ___, extra) => {
                     if (extra.action === "sort") setPage(1);

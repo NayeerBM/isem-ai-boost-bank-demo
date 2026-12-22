@@ -66,7 +66,6 @@ export default function NameResults() {
                     className="maintenance-table-tall"
                     columns={COLUMNS}
                     rows={rows}
-                    scrollX={1158}
                     action={(_, row) => <ActionButton label={`View ${row.entityId}`} tip="View" onClick={() => setViewed(row)}><ViewIcon /></ActionButton>}
                 />
             </div>

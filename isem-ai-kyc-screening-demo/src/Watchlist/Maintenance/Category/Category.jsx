@@ -16,10 +16,10 @@ const sortable = (value) => String(value).replace(DATE, "$3$2$1");
 const by = (key) => (a, b) => sortable(a[key]).localeCompare(sortable(b[key]), undefined, { numeric: true });
 
 const COLUMNS = [
-    { key: "number", dataIndex: "number", title: "Filtering No.", sorter: by("number") },
-    { key: "description", dataIndex: "description", title: "Description", sorter: by("description"), ellipsis: true },
-    { key: "createdDate", dataIndex: "createdDate", title: "Created Date", sorter: by("createdDate") },
-    { key: "updatedDate", dataIndex: "updatedDate", title: "Updated Date", sorter: by("updatedDate") },
+    { key: "number", dataIndex: "number", title: "Filtering No.", width: 268, sorter: by("number") },
+    { key: "description", dataIndex: "description", title: "Description", width: 267, sorter: by("description") },
+    { key: "createdDate", dataIndex: "createdDate", title: "Created Date", width: 266, sorter: by("createdDate") },
+    { key: "updatedDate", dataIndex: "updatedDate", title: "Updated Date", width: 267, sorter: by("updatedDate") },
 ];
 
 export default function Category() {
@@ -79,7 +79,7 @@ export default function Category() {
                 />
                 <Button className="category-add" onClick={() => setForm({})}>Add New</Button>
             </div>
-            <PagedTable className="maintenance-table-middle" scroll={undefined} loading={loading} columns={columns} rows={rows} />
+            <PagedTable className="maintenance-table-middle" loading={loading} columns={columns} rows={rows} />
             <BatchConfirmModal
                 action={removing ? "delete" : undefined}
                 fileName={removing?.description}

@@ -41,7 +41,6 @@ function CorporateInfo({ record, documents, width }) {
                             sorter: (a, b) => a[column.key].localeCompare(b[column.key]),
                         }))}
                         dataSource={record.capital}
-                        tableLayout="fixed"
                         pagination={false}
                     />
                 </>
@@ -76,7 +75,6 @@ function Analysis({ record, width }) {
                 className="maintenance-table-tall"
                 columns={fitColumns(ANALYSIS_COLUMNS, width)}
                 rows={record.analysis}
-                scrollX={width}
             />
             <p className="ubo-note">
                 Latest date of Return of Allotment (ROA): 06-08-2021
@@ -103,7 +101,6 @@ export default function UboSection({ tab, record, documents, width, onScreen }) 
             className="maintenance-table-tall"
             columns={fitColumns(PEOPLE_COLUMNS[tab], width)}
             rows={record[tab]}
-            scrollX={width}
             extra={onScreen && <Button className="toolbar-pill" onClick={onScreen}>Perform Screening</Button>}
         />
     );

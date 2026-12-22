@@ -31,11 +31,12 @@ const byText = (key) => (a, b) => String(a[key]).localeCompare(String(b[key]), u
 const stacked = (top, small) => (_, row) => <StackedTitle top={row[top]} bottom={row[small]} />;
 
 const COLUMNS = [
-    { key: "masterCaseId", dataIndex: "masterCaseId", title: "Master Case ID", sorter: byText("masterCaseId") },
+    { key: "masterCaseId", dataIndex: "masterCaseId", title: "Master Case ID", width: 153, sorter: byText("masterCaseId") },
     {
         key: "caseId",
         title: <StackedTitle top="Case ID" bottom="Created Date" />,
         label: "Case ID",
+        width: 152,
         sorter: byText("caseId"),
         render: stacked("caseId", "createdDate"),
     },
@@ -43,6 +44,7 @@ const COLUMNS = [
         key: "masterNo",
         title: <StackedTitle top="Master No." bottom="Client No." />,
         label: "Master No.",
+        width: 153,
         sorter: byText("masterNo"),
         render: (_, row) => (
             <span className="case-master">
@@ -55,19 +57,21 @@ const COLUMNS = [
             </span>
         ),
     },
-    { key: "name", dataIndex: "name", title: "Full Name", sorter: byText("name"), ellipsis: true },
+    { key: "name", dataIndex: "name", title: "Full Name", width: 152, sorter: byText("name") },
     {
         key: "status",
         title: <StackedTitle top="Case Status" bottom="Sub Status" />,
         label: "Case Status",
+        width: 153,
         sorter: byText("status"),
         render: stacked("status", "subStatus"),
     },
-    { key: "osDays", dataIndex: "osDays", title: "OS Days", sorter: (a, b) => a.osDays - b.osDays },
+    { key: "osDays", dataIndex: "osDays", title: "OS Days", width: 152, sorter: (a, b) => a.osDays - b.osDays },
     {
         key: "assignee",
         title: <StackedTitle top="Assignee" bottom="Case Level" />,
         label: "Assignee",
+        width: 153,
         sorter: byText("assignee"),
         render: stacked("assignee", "level"),
     },
@@ -187,7 +191,6 @@ export default function CaseWorkflow() {
                 loading={loading}
                 columns={columns}
                 dataSource={rows}
-                tableLayout="fixed"
                 pagination={{ current: page, pageSize, position: ["none"] }}
                 onChange={(_, __, ___, extra) => {
                     if (extra.action === "sort") setPage(1);

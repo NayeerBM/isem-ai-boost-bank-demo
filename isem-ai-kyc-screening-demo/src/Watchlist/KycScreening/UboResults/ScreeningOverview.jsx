@@ -68,7 +68,6 @@ export default function ScreeningOverview() {
                 className="maintenance-table-tall"
                 columns={isMatch ? MATCH : NO_MATCH}
                 rows={result[tab.key]}
-                scrollX={1158}
                 action={isMatch
                     ? (_, row) => (
                             <ActionButton label={`View ${row.name}`} tip="View" to={withQuery(UBO_NAME_RESULTS_PATH, { ...query, person: row.key })}>

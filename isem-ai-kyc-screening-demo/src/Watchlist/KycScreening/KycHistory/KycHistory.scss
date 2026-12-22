@@ -111,6 +111,11 @@
         }
     }
 
+    // Under the border: hides the sliver zoom rounding leaves past the pinned column.
+    .ant-table-content {
+        clip-path: inset(0 1px 0 0);
+    }
+
     .ant-table-thead > tr > th {
         height: 56px;
         padding: 0 12px 0 0;
@@ -147,7 +152,7 @@
 
     .ant-table-tbody > tr > td {
         height: 66px;
-        padding: 12px 0 0;
+        padding: 12px 8px 0 0;
         border-bottom: 0;
         vertical-align: top;
         font-size: var(--font-size-body);
@@ -166,6 +171,8 @@
 
     th.kyc-history-action,
     td.kyc-history-action {
+        min-width: 90px;
+        padding-right: 0;
         box-shadow: inset 1px 0 0 var(--color-border);
         text-align: center;
     }

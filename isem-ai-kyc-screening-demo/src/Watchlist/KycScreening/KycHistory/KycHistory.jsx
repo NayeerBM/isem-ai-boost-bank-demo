@@ -25,8 +25,6 @@ const ACTION_COLUMN = {
     className: "kyc-history-action",
 };
 
-const TABLE_WIDTH = 1158;
-
 const COLUMNS = [
     {
         key: "parameter",
@@ -157,8 +155,6 @@ export default function KycHistory() {
                 loading={loading}
                 columns={columns}
                 dataSource={rows}
-                tableLayout="fixed"
-                scroll={{ x: TABLE_WIDTH }}
                 pagination={{ current: page, pageSize, position: ["none"] }}
                 onChange={(_, __, ___, extra) => {
                     if (extra.action === "sort") setPage(1);

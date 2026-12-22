@@ -46,7 +46,7 @@ const byNumber = (key) => (a, b) => a[key] - b[key];
 
 const COLUMN_DEFS = {
     batchId: { label: "Batch ID", sorter: byText("batchId") },
-    fileName: { label: "File Name", sorter: byText("fileName"), ellipsis: true },
+    fileName: { label: "File Name", sorter: byText("fileName") },
     source: { label: "Source", sorter: byText("source") },
     totalHits: { label: "Total Hits", type: "Number", sorter: byNumber("totalHits") },
     totalRecords: { label: "Total Records", type: "Number", sorter: byNumber("totalRecords") },
@@ -63,8 +63,25 @@ const COLUMN_DEFS = {
 };
 
 const VIEW_COLUMNS = {
-    list: ["batchId", "fileName", "totalHits", "fileSize", "uploadedDate", "uploadedBy", "status"],
-    archived: ["batchId", "fileName", "source", "totalRecords", "fileSize", "uploadedDate", "uploadedBy", "status"],
+    list: [
+        ["batchId", 152],
+        ["fileName", 153],
+        ["totalHits", 152],
+        ["fileSize", 153],
+        ["uploadedDate", 152],
+        ["uploadedBy", 153],
+        ["status", 152],
+    ],
+    archived: [
+        ["batchId", 133],
+        ["fileName", 134],
+        ["source", 133],
+        ["totalRecords", 134],
+        ["fileSize", 133],
+        ["uploadedDate", 134],
+        ["uploadedBy", 133],
+        ["status", 133],
+    ],
 };
 
 const FILTER_COLUMNS = Object.entries(COLUMN_DEFS).map(([key, { label, type }]) => ({ key, label, type }));
@@ -94,7 +111,7 @@ export default function BatchScreening() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     const source = useMemo(() => getBatches(tab, view), [tab, view, version]);
 
-    const filterColumns = VIEW_COLUMNS[view].map((key) => ({ key, label: COLUMN_DEFS[key].label, type: COLUMN_DEFS[key].type }));
+    const filterColumns = VIEW_COLUMNS[view].map(([key]) => ({ key, label: COLUMN_DEFS[key].label, type: COLUMN_DEFS[key].type }));
 
     const rows = useMemo(() => {
         const search = query.trim().toLowerCase();
@@ -173,12 +190,12 @@ export default function BatchScreening() {
     };
 
     const columns = [
-        ...VIEW_COLUMNS[view].map((key) => ({
+        ...VIEW_COLUMNS[view].map(([key, width]) => ({
             key,
             dataIndex: key,
+            width,
             title: COLUMN_DEFS[key].label,
             sorter: COLUMN_DEFS[key].sorter,
-            ellipsis: COLUMN_DEFS[key].ellipsis,
             render: COLUMN_DEFS[key].render,
         })),
         {
@@ -260,7 +277,6 @@ export default function BatchScreening() {
                 loading={loading}
                 columns={columns}
                 dataSource={rows}
-                tableLayout="fixed"
                 pagination={{ current: page, pageSize, position: ["none"] }}
                 onChange={(_, __, ___, extra) => {
                     if (extra.action === "sort") setPage(1);

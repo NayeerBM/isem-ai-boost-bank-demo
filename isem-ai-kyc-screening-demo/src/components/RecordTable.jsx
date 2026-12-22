@@ -76,8 +76,7 @@ export default function RecordTable({ name, columns, rows, action, extra, plain,
                 loading={loading}
                 columns={tableColumns}
                 dataSource={shown}
-                tableLayout="fixed"
-                scroll={{ x: scrollX ?? 864 }}
+                scroll={scrollX && { x: scrollX }}
                 pagination={{ current: page, pageSize, position: ["none"] }}
                 rowSelection={onSelect && {
                     type: "radio",

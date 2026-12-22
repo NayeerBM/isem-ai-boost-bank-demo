@@ -1,4 +1,12 @@
 .data-table.ant-table-wrapper {
+    .ant-table-content {
+        overflow: auto hidden;
+    }
+
+    .ant-table-cell-ellipsis {
+        max-width: 100px;
+    }
+
     .ant-spin-dot {
         font-size: 12px;
     }

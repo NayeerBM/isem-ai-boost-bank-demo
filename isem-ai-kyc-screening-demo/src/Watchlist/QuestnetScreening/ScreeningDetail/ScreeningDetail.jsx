@@ -114,7 +114,6 @@ function DetailTable({ name, table, rows }) {
                 loading={loading}
                 columns={columns}
                 dataSource={shown}
-                tableLayout="fixed"
                 pagination={false}
             />
         </section>

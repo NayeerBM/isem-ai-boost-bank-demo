@@ -19,8 +19,6 @@ import "../KycScreening/KycHistory/KycHistory.scss";
 import "../BatchScreening/BatchScreening.scss";
 import "./QuestnetScreening.scss";
 
-const TABLE_WIDTH = 1158;
-
 const byText = (key) => (a, b) => String(a[key]).localeCompare(String(b[key]));
 
 const COLUMNS = [
@@ -119,8 +117,6 @@ export default function QuestnetScreening() {
                 loading={loading}
                 columns={columns}
                 dataSource={rows}
-                tableLayout="fixed"
-                scroll={{ x: TABLE_WIDTH }}
                 pagination={{ current: page, pageSize, position: ["none"] }}
                 onChange={(_, __, ___, extra) => {
                     if (extra.action === "sort") setPage(1);

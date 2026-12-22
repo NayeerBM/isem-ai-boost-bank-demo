@@ -114,7 +114,6 @@ export default function UboMatchSelection() {
                 loading={loading}
                 columns={COLUMNS}
                 dataSource={rows}
-                tableLayout="fixed"
                 pagination={false}
                 rowSelection={{
                     type: "radio",
