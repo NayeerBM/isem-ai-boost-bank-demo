@@ -272,16 +272,16 @@ function Files() {
                             <span>{file.name}</span>
                             <small>{file.info}</small>
                         </div>
-                        <div className="case-file-actions">
-                            <ActionButton
-                                label={`View ${file.name}`}
-                                tip="View"
-                                onClick={() => message.info("No preview is available for this file. Please download to view.")}
-                            >
-                                <ViewIcon />
-                            </ActionButton>
-                            <ActionButton label={`Download ${file.name}`} tip="Download" onClick={() => save(file)}><FileDownloadIcon /></ActionButton>
-                            {!file.pinned && (
+                        {!file.pinned && (
+                            <div className="case-file-actions">
+                                <ActionButton
+                                    label={`View ${file.name}`}
+                                    tip="View"
+                                    onClick={() => message.info("No preview is available for this file. Please download to view.")}
+                                >
+                                    <ViewIcon />
+                                </ActionButton>
+                                <ActionButton label={`Download ${file.name}`} tip="Download" onClick={() => save(file)}><FileDownloadIcon /></ActionButton>
                                 <ActionButton
                                     label={`Delete ${file.name}`}
                                     tip="Delete"
@@ -292,8 +292,8 @@ function Files() {
                                 >
                                     <FileDeleteIcon />
                                 </ActionButton>
-                            )}
-                        </div>
+                            </div>
+                        )}
                     </li>
                 ))}
             </ul>
