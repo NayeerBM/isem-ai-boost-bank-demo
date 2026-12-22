@@ -100,13 +100,12 @@ function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
 
             <div className="app-header-actions">
                 <Tooltip title="Notification" placement="bottom">
-                    <Button type="text" className="header-icon" aria-label="Notifications">
+                    <Button className="header-icon" aria-label="Notifications">
                         <Badge dot><BellIcon /></Badge>
                     </Button>
                 </Tooltip>
                 <Tooltip title="Messenger" placement="bottom">
                     <Button
-                        type="text"
                         className="header-icon"
                         aria-label="AI chat"
                         aria-expanded={chatOpen}

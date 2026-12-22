@@ -64,7 +64,9 @@
     height: 24px;
     margin: -2px 0;
     padding: 0;
+    border: 0;
 
+    &,
     &:hover,
     &:focus {
         background: transparent;

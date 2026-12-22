@@ -115,7 +115,7 @@ export default function UboUsage() {
     return (
         <>
             <div>
-                <LinkButton type="text" className="category-back" to={APP_USAGE_PATH}>
+                <LinkButton className="category-back" to={APP_USAGE_PATH}>
                     <BackArrowIcon />
                     Back
                 </LinkButton>

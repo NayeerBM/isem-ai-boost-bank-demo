@@ -161,8 +161,7 @@ export default function CaseWorkflow() {
                 />
                 <Tooltip title="Show/Hide Columns">
                     <Button
-                        type="text"
-                        className={`kyc-history-filter${shown.length < COLUMNS.length ? " batch-tool-active" : ""}`}
+                        className={`kyc-history-filter batch-tool${shown.length < COLUMNS.length ? " batch-tool-active" : ""}`}
                         aria-label="Show or hide columns"
                         onClick={() => setColumnsOpen(true)}
                     >
@@ -171,7 +170,6 @@ export default function CaseWorkflow() {
                 </Tooltip>
                 <Tooltip title={closed ? "Hide Closed" : "Show Closed"}>
                     <Button
-                        type="text"
                         className={`kyc-history-filter batch-tool${closed ? " batch-tool-active" : ""}`}
                         aria-label={closed ? "Hide closed cases" : "Show closed cases"}
                         aria-pressed={closed}
@@ -184,7 +182,7 @@ export default function CaseWorkflow() {
                     </Button>
                 </Tooltip>
                 <Tooltip title="Export">
-                    <Button type="text" className="kyc-history-filter" aria-label="Export cases" onClick={exportRows}><ExportIcon /></Button>
+                    <Button className="kyc-history-filter batch-tool" aria-label="Export cases" onClick={exportRows}><ExportIcon /></Button>
                 </Tooltip>
             </div>
 

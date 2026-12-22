@@ -20,7 +20,7 @@
         color: var(--color-text);
 
         &:hover:not(.ant-segmented-item-selected, .ant-segmented-item-disabled) {
-            color: var(--color-text);
+            color: #262626;
         }
 
         &::after {

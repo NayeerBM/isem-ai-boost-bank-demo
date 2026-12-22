@@ -354,6 +354,10 @@
     &:focus {
         border-color: var(--color-primary);
         background: var(--color-surface);
+        color: var(--color-primary);
+    }
+
+    &:hover {
         color: var(--color-text);
     }
 }

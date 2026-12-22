@@ -6,7 +6,7 @@
 
     // antd forces padding-top: 0.01px on links: no vertical padding, flex centres.
     padding: 0 8px;
-    border: 0;
+    border: 0 solid currentcolor;
     border-radius: var(--radius-pill);
     background: var(--color-surface-muted);
     color: var(--color-text);

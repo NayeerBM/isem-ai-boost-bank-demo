@@ -192,7 +192,6 @@ export default function InternalUpload() {
                 />
                 <Tooltip title={archived ? "Hide Archived" : "Show Archived"}>
                     <Button
-                        type="text"
                         className={`kyc-history-filter batch-tool${archived ? " batch-tool-active" : ""}`}
                         aria-label={archived ? "Hide archived uploads" : "Show archived uploads"}
                         aria-pressed={archived}
@@ -203,7 +202,6 @@ export default function InternalUpload() {
                 </Tooltip>
                 <Tooltip title="Download Template">
                     <Button
-                        type="text"
                         className="kyc-history-filter batch-tool"
                         aria-label="Download template"
                         onClick={() => downloadFile("internal_upload_template.csv", `${TEMPLATE_HEADER}\n`)}
@@ -214,7 +212,6 @@ export default function InternalUpload() {
                 <Tooltip title="Database Import">
                     <span className="internal-import">
                         <Button
-                            type="text"
                             className="kyc-history-filter batch-tool"
                             aria-label="Import pending files to the database"
                             disabled={archived}
@@ -224,7 +221,7 @@ export default function InternalUpload() {
                         </Button>
                     </span>
                 </Tooltip>
-                <LinkButton type="text" className="batch-upload-button" to={INTERNAL_UPLOAD_ADD_PATH}>
+                <LinkButton className="batch-upload-button" to={INTERNAL_UPLOAD_ADD_PATH}>
                     <BatchUploadIcon />
                     <span>Upload</span>
                 </LinkButton>

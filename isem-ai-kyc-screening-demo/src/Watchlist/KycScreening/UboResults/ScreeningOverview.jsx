@@ -38,7 +38,7 @@ export default function ScreeningOverview() {
     return (
         <>
             <div>
-                <LinkButton type="text" className="category-back" to={withQuery(UBO_SEARCH_RESULTS_PATH, { ...query, tab: "directors" })}>
+                <LinkButton className="category-back" to={withQuery(UBO_SEARCH_RESULTS_PATH, { ...query, tab: "directors" })}>
                     <BackArrowIcon />
                     Back
                 </LinkButton>

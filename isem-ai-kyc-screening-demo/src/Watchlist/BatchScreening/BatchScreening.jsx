@@ -251,7 +251,6 @@ export default function BatchScreening() {
                 />
                 <Tooltip title={archived ? "Hide Archived" : "Show Archived"}>
                     <Button
-                        type="text"
                         className={`kyc-history-filter batch-tool${archived ? " batch-tool-active" : ""}`}
                         aria-label={archived ? "Back to batch list" : "Show archived batches"}
                         aria-pressed={archived}
@@ -262,7 +261,6 @@ export default function BatchScreening() {
                 </Tooltip>
                 <Tooltip title="Download Template">
                     <Button
-                        type="text"
                         className="kyc-history-filter batch-tool"
                         aria-label="Download template"
                         onClick={() => downloadFile(`batch_${tab}_screening_template.csv`, `${TEMPLATE_HEADER[tab]}\n`)}
@@ -270,7 +268,7 @@ export default function BatchScreening() {
                         <TemplateDocumentIcon />
                     </Button>
                 </Tooltip>
-                <LinkButton type="text" className="batch-upload-button" to={withQuery(BATCH_UPLOAD_PATH, { tab })}>
+                <LinkButton className="batch-upload-button" to={withQuery(BATCH_UPLOAD_PATH, { tab })}>
                     <BatchUploadIcon />
                     <span>Upload</span>
                 </LinkButton>

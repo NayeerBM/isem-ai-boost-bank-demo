@@ -104,7 +104,7 @@ export default function UboSection({ tab, record, documents, width, onScreen }) 
             columns={fitColumns(PEOPLE_COLUMNS[tab], width)}
             rows={record[tab]}
             scrollX={width}
-            extra={onScreen && <Button type="text" className="toolbar-pill" onClick={onScreen}>Perform Screening</Button>}
+            extra={onScreen && <Button className="toolbar-pill" onClick={onScreen}>Perform Screening</Button>}
         />
     );
 }

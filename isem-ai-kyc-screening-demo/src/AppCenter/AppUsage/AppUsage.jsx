@@ -32,7 +32,7 @@ export default function AppUsage() {
     return (
         <>
             <div>
-                <Button type="text" className="category-back" onClick={() => navigate(-1)}>
+                <Button className="category-back" onClick={() => navigate(-1)}>
                     <BackArrowIcon />
                     Back
                 </Button>

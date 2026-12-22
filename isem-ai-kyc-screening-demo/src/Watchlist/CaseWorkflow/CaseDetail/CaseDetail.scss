@@ -208,6 +208,14 @@
         width: 30px;
         height: 30px;
         padding: 5px;
+        border: 0;
+        box-shadow: none;
+
+        &,
+        &:hover,
+        &:focus {
+            background: transparent;
+        }
 
         svg {
             display: block;
@@ -716,6 +724,16 @@
 .case-comment-send.ant-btn {
     min-width: 75px;
     padding: 0 16px;
+    border: 1px solid transparent;
+
+    &:hover,
+    &:focus {
+        border-color: #40A9FF;
+    }
+
+    &:active {
+        border-color: #096DD9;
+    }
 }
 
 .case-upload {
@@ -762,6 +780,10 @@
         &::after,
         .ant-menu-submenu-arrow {
             display: none;
+        }
+
+        &:hover:not(.ant-menu-item-disabled) {
+            color: #1890FF;
         }
     }
 

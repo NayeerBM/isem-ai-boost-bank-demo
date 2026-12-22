@@ -67,7 +67,7 @@ export default function Category() {
 
     return (
         <div className="category maintenance-list">
-            <LinkButton type="text" className="category-back" to={MAINTENANCE_PATH}>
+            <LinkButton className="category-back" to={MAINTENANCE_PATH}>
                 <BackArrowIcon />
                 <span>Back</span>
             </LinkButton>
@@ -77,7 +77,7 @@ export default function Category() {
                     value={query}
                     onSearch={setQuery}
                 />
-                <Button type="text" className="category-add" onClick={() => setForm({})}>Add New</Button>
+                <Button className="category-add" onClick={() => setForm({})}>Add New</Button>
             </div>
             <PagedTable className="maintenance-table-middle" loading={loading} columns={columns} rows={rows} />
             <BatchConfirmModal

@@ -177,7 +177,7 @@ export default function CaseDetail() {
             <div className="case-tabs">
                 <SegmentTabs label="Case detail" items={tabs} value={tab.key} onChange={openTab} />
                 <Tooltip title="Open in New Tab">
-                    <Button type="text" aria-label="Open in new tab" onClick={() => window.open(window.location.href, "_blank", "noopener")}><OpenTabIcon /></Button>
+                    <Button aria-label="Open in new tab" onClick={() => window.open(window.location.href, "_blank", "noopener")}><OpenTabIcon /></Button>
                 </Tooltip>
             </div>
 

@@ -36,7 +36,7 @@ export default function NameResults() {
     return (
         <>
             <div>
-                <LinkButton type="text" className="category-back" to={withQuery(UBO_SCREENING_OVERVIEW_PATH, query)}>
+                <LinkButton className="category-back" to={withQuery(UBO_SCREENING_OVERVIEW_PATH, query)}>
                     <BackArrowIcon />
                     Back
                 </LinkButton>

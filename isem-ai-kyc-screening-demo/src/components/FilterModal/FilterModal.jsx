@@ -83,7 +83,6 @@ export default function FilterModal({ label, columns, value, onChange }) {
         <>
             <Tooltip title="Filter">
                 <Button
-                    type="text"
                     className={`kyc-history-filter${value.length ? " filter-button-active" : ""}`}
                     aria-label={label}
                     onClick={show}
@@ -104,7 +103,7 @@ export default function FilterModal({ label, columns, value, onChange }) {
                     <div className="filter-modal-title">
                         Filter
                         <Tooltip title="Reset">
-                            <Button type="text" className="filter-modal-reset" aria-label="Reset" onClick={() => setRows([blankRow()])}>
+                            <Button className="filter-modal-reset" aria-label="Reset" onClick={() => setRows([blankRow()])}>
                                 <ModalResetIcon />
                             </Button>
                         </Tooltip>

@@ -64,13 +64,14 @@
         min-width: 30px;
         height: 30px;
         padding: 5px;
-        border: 0;
+        border: 0 solid currentcolor;
         border-radius: var(--radius-pill);
         background: var(--color-surface-muted);
 
         // devtest: the pill stays #FAFAFA on hover.
         &:hover,
         &:focus {
+            border-color: currentcolor;
             background: var(--color-surface-muted);
             color: var(--color-text);
         }
@@ -272,10 +273,6 @@
         font-weight: 800;
         letter-spacing: 0.2px;
     }
-
-    .ant-pagination-item:hover {
-        color: var(--color-text);
-    }
 }
 
 .kyc-history-pagination .ant-pagination-options-size-changer.ant-select {
@@ -292,6 +289,16 @@
         padding: 0 29px 0 11px;
         border-color: var(--color-border);
         border-radius: var(--radius-chip);
+    }
+
+    // devtest: blue border on hover and while open, unlike the form selects.
+    &:not(.ant-select-customize-input):hover .ant-select-selector,
+    &.ant-select-focused:not(.ant-select-customize-input) .ant-select-selector {
+        border-color: #40A9FF;
+    }
+
+    .ant-select-item {
+        font-size: var(--font-size-body);
     }
 
     .ant-select-selection-item {

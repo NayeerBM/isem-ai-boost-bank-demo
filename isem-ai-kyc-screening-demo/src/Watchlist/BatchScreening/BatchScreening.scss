@@ -10,7 +10,21 @@
     min-width: 145px;
 }
 
+// devtest: toolbar icons turn blue on hover and focus, darker while pressed.
 .batch-tool.ant-btn {
+    &:hover,
+    &:focus {
+        color: #40A9FF;
+
+        path {
+            stroke: currentcolor;
+        }
+    }
+
+    &:active {
+        color: #096DD9;
+    }
+
     &.batch-tool-active,
     &.batch-tool-active:hover,
     &.batch-tool-active:focus {
@@ -31,7 +45,7 @@
 
     // antd forces padding-top: 0.01px on links: no vertical padding, flex centres.
     padding: 0 5px;
-    border: 0;
+    border: 0 solid currentcolor;
     border-radius: var(--radius-pill);
     background: var(--color-surface-muted);
     color: var(--color-text);
@@ -116,10 +130,10 @@
             display: block;
         }
 
+        // devtest: row icons do not change on hover.
         &:hover,
         &:focus {
             background: transparent;
-            opacity: 0.7;
         }
     }
 

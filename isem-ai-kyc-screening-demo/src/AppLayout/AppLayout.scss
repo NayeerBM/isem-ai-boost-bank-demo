@@ -49,11 +49,13 @@
     width: 20px;
     height: 20px;
     padding: 0;
-    border: 0;
+    border: 0 solid transparent;
     background: transparent;
+    box-shadow: none;
 
     &:hover,
     &:focus {
+        border-color: transparent;
         background: transparent;
     }
 }
@@ -107,9 +109,10 @@
     border-radius: var(--radius-pill);
     background: var(--color-surface-muted);
 
+    // devtest: no change on hover, the arrow turns blue while the menu is open.
     &:hover,
     &:focus {
-        background: var(--color-surface-hover);
+        background: var(--color-surface-muted);
     }
 }
 
@@ -173,7 +176,7 @@
         }
 
         &:active {
-            background: transparent;
+            background: #E6F7FF;
         }
 
         .ant-menu-item-icon {
@@ -252,6 +255,10 @@
             color: var(--color-text);
         }
 
+        &:active {
+            background: #E6F7FF;
+        }
+
         &.ant-menu-item-selected {
             font-weight: 700;
         }
@@ -305,8 +312,12 @@
     white-space: nowrap;
     transition: width 0.2s;
 
-    &:hover,
     &:focus {
+        background: var(--color-surface-muted);
+        color: var(--color-text-muted);
+    }
+
+    &:hover {
         background: var(--color-surface-muted);
         color: var(--color-text);
     }
@@ -370,6 +381,10 @@
         &.ant-menu-item-selected {
             background: transparent;
             color: var(--color-text);
+        }
+
+        &:active {
+            background: #E6F7FF;
         }
 
         &.ant-menu-item-selected {

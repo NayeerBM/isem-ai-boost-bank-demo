@@ -109,7 +109,7 @@ export default function QuestnetScreening() {
                         setPage(1);
                     }}
                 />
-                <LinkButton type="text" className="questnet-new-button" to={QUESTNET_NEW_SCREENING_PATH}>
+                <LinkButton className="questnet-new-button" to={QUESTNET_NEW_SCREENING_PATH}>
                     New Screening
                 </LinkButton>
             </div>

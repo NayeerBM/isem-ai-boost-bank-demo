@@ -110,7 +110,7 @@ export function UboFlagsTab({ record }) {
     const [viewed, setViewed] = useState(null);
     const isMatch = sub === "match";
     const name = result.match.find((row) => row.key === person)?.name;
-    const buildButton = <Button type="text" className="toolbar-pill" onClick={() => setBuilding(true)}>Build Case</Button>;
+    const buildButton = <Button className="toolbar-pill" onClick={() => setBuilding(true)}>Build Case</Button>;
 
     return (
         <>
