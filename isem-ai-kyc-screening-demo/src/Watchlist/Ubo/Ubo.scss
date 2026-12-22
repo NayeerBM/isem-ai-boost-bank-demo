@@ -295,15 +295,9 @@
         letter-spacing: 0.2px;
     }
 
-    div {
-        display: flex;
+    .batch-choice-options.ant-radio-group {
         justify-content: center;
-        gap: 10px;
-        margin-top: 20px;
-    }
-
-    .kyc-secondary-button.ant-btn {
-        width: 150px;
+        margin: 20px 0 30px;
     }
 }
 

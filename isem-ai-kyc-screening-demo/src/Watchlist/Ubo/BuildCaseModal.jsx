@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Modal } from "antd";
+import { Button, Modal, Radio } from "antd";
 import { useNavigate } from "react-router-dom";
 import { ModalCloseIcon } from "../../assets/SVGIcon/SVGLogo";
 import SearchInput from "../../components/SearchInput";
@@ -8,8 +8,31 @@ import { withQuery } from "../../utils/withQuery";
 import { addCase } from "../CaseWorkflow/caseWorkflowData";
 import PeopleTables from "./PeopleTables";
 import { getPeople } from "./uboData";
+import "../BatchScreening/BatchUpload/BatchUpload.scss";
 import "../InternalUpload/IngestFile/IngestFile.scss";
 import "./Ubo.scss";
+
+const SUBJECTS = [{ value: "company", label: "This Company" }, { value: "entity", label: "Individual Entity" }];
+
+function SubjectStep({ onNext }) {
+    const [subject, setSubject] = useState("company");
+
+    return (
+        <div className="ubo-build-subject">
+            <p id="ubo-build-subject">Who is the subject of the case?</p>
+            <Radio.Group
+                className="batch-choice-options"
+                aria-labelledby="ubo-build-subject"
+                optionType="button"
+                buttonStyle="solid"
+                options={SUBJECTS}
+                value={subject}
+                onChange={(event) => setSubject(event.target.value)}
+            />
+            <Button type="primary" className="kyc-primary-button" onClick={() => onNext(subject)}>Next</Button>
+        </div>
+    );
+}
 
 function EntityStep({ record, person, onBack, onBuild }) {
     const [query, setQuery] = useState("");
@@ -66,15 +89,7 @@ export default function BuildCaseModal({ open, record, person, ubo, onClose }) {
             className="ingest-modal ubo-build-modal"
         >
             {choosing
-                ? (
-                        <div className="ubo-build-subject">
-                            <p>Who is the subject of the case?</p>
-                            <div>
-                                <Button className="kyc-secondary-button" onClick={() => build({ name: record.name, ubo })}>This Company</Button>
-                                <Button className="kyc-secondary-button" onClick={() => setEntity(true)}>Individual Entity</Button>
-                            </div>
-                        </div>
-                    )
+                ? <SubjectStep onNext={(subject) => (subject === "entity" ? setEntity(true) : build({ name: record.name, ubo }))} />
                 : <EntityStep record={record} person={person} onBack={ubo && (() => setEntity(false))} onBuild={build} />}
         </Modal>
     );
