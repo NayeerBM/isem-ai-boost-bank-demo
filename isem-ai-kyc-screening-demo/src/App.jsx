@@ -5,6 +5,9 @@ import KycScreening from "./Watchlist/KycScreening/KycScreening";
 import BatchScreening from "./Watchlist/BatchScreening/BatchScreening";
 import BatchUpload from "./Watchlist/BatchScreening/BatchUpload/BatchUpload";
 import UboMatchSelection from "./Watchlist/KycScreening/UboMatchSelection/UboMatchSelection";
+import UboResults from "./Watchlist/KycScreening/UboResults/UboResults";
+import ScreeningOverview from "./Watchlist/KycScreening/UboResults/ScreeningOverview";
+import NameResults from "./Watchlist/KycScreening/UboResults/NameResults";
 import LoginPage from "./LoginPage/LoginPage";
 import QuestnetScreening from "./Watchlist/QuestnetScreening/QuestnetScreening";
 import NewScreening from "./Watchlist/QuestnetScreening/NewScreening/NewScreening";
@@ -36,6 +39,8 @@ import {
     KYC_SCREENING_PATH,
     KYC_SEARCH_RESULTS_PATH,
     UBO_MATCH_SELECTION_PATH,
+    UBO_NAME_RESULTS_PATH,
+    UBO_SCREENING_OVERVIEW_PATH,
     UBO_SEARCH_RESULTS_PATH,
     LOGIN_PATH,
     PEOPLE_PATH,
@@ -47,6 +52,9 @@ import "./App.scss";
 const WATCHLIST_GROUP = MENU.find((group) => group.crumb === "Watchlist Monitoring");
 const WATCHLIST_CRUMB = { label: WATCHLIST_GROUP.crumb, path: WATCHLIST_GROUP.children[0].path };
 const KYC_CRUMB = { label: "KYC Screening", path: KYC_SCREENING_PATH };
+const MATCH_CRUMB = { label: "Match Selection", path: UBO_MATCH_SELECTION_PATH, keepQuery: true };
+const RESULTS_CRUMB = { label: "Results", path: UBO_SEARCH_RESULTS_PATH, keepQuery: true };
+const OVERVIEW_CRUMB = { label: "Name Screening Overview", path: UBO_SCREENING_OVERVIEW_PATH, keepQuery: true };
 const BATCH_CRUMB = { label: "Batch Screening", path: BATCH_SCREENING_PATH };
 const CASE_CRUMB = { label: "Case Workflow", path: CASE_WORKFLOW_PATH };
 const INTERNAL_CRUMB = { label: "Internal Upload", path: INTERNAL_UPLOAD_PATH };
@@ -84,9 +92,23 @@ const ROUTES = [
     },
     {
         path: UBO_SEARCH_RESULTS_PATH,
+        tabsInSearch: true,
         menuPath: KYC_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, "Search Results"],
-        Page: PendingPage,
+        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, MATCH_CRUMB, "Results"],
+        Page: UboResults,
+    },
+    {
+        path: UBO_SCREENING_OVERVIEW_PATH,
+        tabsInSearch: true,
+        menuPath: KYC_SCREENING_PATH,
+        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, MATCH_CRUMB, RESULTS_CRUMB, "Name Screening Overview"],
+        Page: ScreeningOverview,
+    },
+    {
+        path: UBO_NAME_RESULTS_PATH,
+        menuPath: KYC_SCREENING_PATH,
+        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, MATCH_CRUMB, RESULTS_CRUMB, OVERVIEW_CRUMB, "Name Results"],
+        Page: NameResults,
     },
     {
         path: UBO_VIEW_SAMPLE_PATH,

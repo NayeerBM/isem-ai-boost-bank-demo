@@ -19,6 +19,12 @@ export const SUB_STATUS = ["Unassigned", "L1 Review Case", "Pending Document", "
 const NAMES = ["Ahmad Ali Bin Ahmad Muhamad", "Tan Wei Ming", "Lim Siew Ling", "Rajesh Kumar", "Chen Jia Hui", "Muhammad Firdaus", "Wong Kar Lok", "Nur Aisyah Binte Ali"];
 const USERS = [CURRENT_USER, "abdullah", "aisyah", "kumar"];
 
+// The one company case of the sample list: it can be checked for UBO.
+const COMPANY_CASE = {
+    name: "Malayan Banking Sdn. Bhd.",
+    ubo: { company: "Maybank", registrationNo: "00000000", documents: [], screened: null },
+};
+
 let cases = Array.from({ length: 160 }, (_, index) => {
     const seed = `workflow-${index}`;
     const createdAt = TODAY - (index + 1) * DAY;
@@ -38,8 +44,49 @@ let cases = Array.from({ length: 160 }, (_, index) => {
         assignee: index % 2 ? pick(USERS.slice(1), `${seed}-user`) : CURRENT_USER,
         level: pick(["Level 1", "Level 2"], `${seed}-level`),
         edd: index % 4 === 2,
+        ...(index === 4 && COMPANY_CASE),
     };
 });
+
+// Cases built from a UBO screening are kept in the browser, so "Open in New Tab" finds them.
+const BUILT_KEY = "isem-built-cases";
+const saveBuilt = () => localStorage.setItem(BUILT_KEY, JSON.stringify(cases.filter((row) => row.built)));
+
+function readBuilt() {
+    try {
+        return JSON.parse(localStorage.getItem(BUILT_KEY)) ?? [];
+    } catch {
+        return [];
+    }
+}
+
+cases = [...readBuilt(), ...cases];
+
+export function addCase({ name, ubo }) {
+    const now = Date.now();
+    const number = Math.max(...cases.map((row) => Number(row.caseId.slice(3)))) + 1;
+    const record = {
+        key: `built-${number}`,
+        masterCaseId: `MC${number}`,
+        caseId: `WMC${number}`,
+        createdAt: now,
+        createdDate: dateText(now),
+        masterNo: `MST${seededNumber(`built-${number}-master`, 100000, 999999)}`,
+        clientNo: `CLN${seededNumber(`built-${number}-client`, 100000, 999999)}`,
+        name,
+        status: "In Progress",
+        subStatus: SUB_STATUS[0],
+        osDays: 1,
+        assignee: CURRENT_USER,
+        level: "Level 1",
+        edd: false,
+        built: true,
+        ubo,
+    };
+    cases = [record, ...cases];
+    saveBuilt();
+    return record;
+}
 
 export function getCases() {
     return cases;
@@ -51,6 +98,7 @@ export function findCase(caseId) {
 
 export function updateCase(caseId, values) {
     cases = cases.map((row) => (row.caseId === caseId ? { ...row, ...values } : row));
+    saveBuilt();
 }
 
 export function getLogs(row) {

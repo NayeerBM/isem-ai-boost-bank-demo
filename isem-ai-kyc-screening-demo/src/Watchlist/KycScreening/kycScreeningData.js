@@ -155,6 +155,7 @@ export const DOCUMENT_TYPES = [
         slug: "shareholder-analysis",
         title: "Shareholder Analysis",
         description: "Retrieve shareholder information and ownership analysis.",
+        credit: 350,
         disabled: true,
     },
 ];

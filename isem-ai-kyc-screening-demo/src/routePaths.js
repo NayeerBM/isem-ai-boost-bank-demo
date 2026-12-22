@@ -1,6 +1,8 @@
 export const KYC_SCREENING_PATH = "/watchlist/kyc-screening";
 export const UBO_MATCH_SELECTION_PATH = `${KYC_SCREENING_PATH}/ubo-match-selection`;
 export const UBO_SEARCH_RESULTS_PATH = `${KYC_SCREENING_PATH}/ubo-search-results`;
+export const UBO_SCREENING_OVERVIEW_PATH = `${KYC_SCREENING_PATH}/ubo-screening-overview`;
+export const UBO_NAME_RESULTS_PATH = `${KYC_SCREENING_PATH}/ubo-name-results`;
 export const UBO_VIEW_SAMPLE_PATH = `${KYC_SCREENING_PATH}/ubo-view-sample`;
 export const KYC_SEARCH_RESULTS_PATH = `${KYC_SCREENING_PATH}/kyc-search-results`;
 export const NOTIFICATION_PATH = "/notification";

@@ -32,7 +32,7 @@ export default function MatchDetailModal({ row, onClose }) {
         >
             {row && (
                 <dl className="case-modal-info">
-                    {FIELDS.map(([key, label]) => (
+                    {FIELDS.filter(([key]) => row[key] !== undefined).map(([key, label]) => (
                         <div key={key}>
                             <dt>{label}</dt>
                             <dd>{key.endsWith("Match") ? <MatchChip value={row[key]} /> : row[key]}</dd>

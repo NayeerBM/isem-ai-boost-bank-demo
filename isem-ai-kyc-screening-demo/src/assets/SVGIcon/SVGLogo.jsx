@@ -961,3 +961,46 @@ export function OpenTabIcon(props) {
         </svg>
     );
 }
+
+export function TotalHitsIcon({ color = "#264886", ...props }) {
+    return (
+        <svg width="40" height="40" viewBox="282 358 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <rect x="282" y="358" width="40" height="40" rx="20" fill={color} />
+            <path d="M296.167 371.333H307.833C308.754 371.333 309.5 372.079 309.5 373C309.5 373.92 308.754 374.666 307.833 374.666H296.167C295.246 374.666 294.5 373.92 294.5 373C294.5 372.079 295.246 371.333 296.167 371.333Z" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
+            <path d="M296.168 374.666V382.999C296.168 383.441 296.344 383.865 296.656 384.178C296.969 384.49 297.393 384.666 297.835 384.666H306.168C306.61 384.666 307.034 384.49 307.346 384.178C307.659 383.865 307.835 383.441 307.835 382.999V374.666" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
+            <path d="M300.332 378H303.665" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
+        </svg>
+    );
+}
+
+export function StrongHitsIcon(props) {
+    return (
+        <svg width="40" height="40" viewBox="671 358 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <rect x="671" y="358" width="40" height="40" rx="20" fill="#E53935" />
+            <path d="M686.074 379.067H688.649V385.067C688.649 386.467 689.407 386.75 690.332 385.7L696.641 378.533C697.416 377.658 697.091 376.933 695.916 376.933H693.341V370.933C693.341 369.533 692.582 369.25 691.657 370.3L685.349 377.467C684.582 378.35 684.907 379.067 686.074 379.067Z" strokeWidth="1.4" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
+        </svg>
+    );
+}
+
+export function WeakHitsIcon(props) {
+    return (
+        <svg width="40" height="40" viewBox="1061 358 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <rect x="1061" y="358" width="40" height="40" rx="20" fill="#EFBB00" />
+            <path d="M1088.5 378C1088.5 382.142 1085.14 385.5 1081 385.5C1076.86 385.5 1073.5 382.142 1073.5 378C1073.5 373.858 1076.86 370.5 1081 370.5C1085.14 370.5 1088.5 373.858 1088.5 378Z" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
+            <path d="M1081 374.667V378Z" fill="white" />
+            <path d="M1081 374.667V378" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
+            <path d="M1081 381.333H1081.01Z" fill="white" />
+            <path d="M1081 381.333H1081.01" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
+        </svg>
+    );
+}
+
+export function ConfirmAlertIcon(props) {
+    return (
+        <svg width="80" height="80" viewBox="465 183 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
+            <path d="M505 189.25C486.36 189.25 471.25 204.36 471.25 223C471.25 241.64 486.36 256.75 505 256.75C523.64 256.75 538.75 241.64 538.75 223C538.75 204.36 523.64 189.25 505 189.25Z" fillRule="evenodd" clipRule="evenodd" fill="#DDA000" />
+            <path d="M506.377 232.643H505.171C504.173 232.643 503.363 231.833 503.363 230.835V207.933C503.363 206.934 504.173 206.125 505.171 206.125H506.377C507.375 206.125 508.185 206.934 508.185 207.933V230.835C508.185 231.833 507.375 232.643 506.377 232.643Z" fillRule="evenodd" clipRule="evenodd" fill="white" />
+            <path d="M506.377 240.055H505.171C504.173 240.055 503.363 239.245 503.363 238.247V237.041C503.363 236.043 504.173 235.233 505.171 235.233H506.377C507.375 235.233 508.185 236.043 508.185 237.041V238.247C508.185 239.245 507.375 240.055 506.377 240.055Z" fillRule="evenodd" clipRule="evenodd" fill="white" />
+        </svg>
+    );
+}

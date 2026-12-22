@@ -9,6 +9,9 @@ import { AssignModal, DecisionModal } from "./CaseModals";
 import CasePanel from "./CasePanel";
 import CaseRail from "./CaseRail";
 import { AdverseMediaTab, CaseHistoryTab, KycTab, OngoingCasesTab, RedFlagsTab } from "./CaseTabs";
+import UboCheckingModal from "./UboCheckingModal";
+import { UboFlagsTab, UboInfoTab } from "./UboTabs";
+import { newDocument } from "../../Ubo/uboData";
 import "../../KycScreening/KycSearch/KycSearch.scss";
 import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
 import "../../KycScreening/KycHistory/KycHistory.scss";
@@ -24,6 +27,19 @@ const TABS = [
     { key: "media", label: "Adverse Media", Tab: AdverseMediaTab },
     { key: "ongoing", label: "Ongoing Cases", Tab: OngoingCasesTab },
 ];
+const UBO_INFO = { key: "ubo", label: "UBO Info", Tab: UboInfoTab };
+const UBO_FLAGS = { key: "uboFlags", label: "UBO Flags", Tab: UboFlagsTab };
+
+// A company case has no adverse media; its UBO tabs appear once there is something to show.
+function caseTabs({ ubo }) {
+    if (!ubo) return TABS;
+    return [
+        ubo.documents.length > 0 && UBO_INFO,
+        ubo.screened && UBO_FLAGS,
+        ...TABS.filter(({ key }) => key !== "media"),
+    ].filter(Boolean);
+}
+
 const WATCHERS = [
     [CURRENT_USER, "investigating"],
     ["abdullah", "viewing"],
@@ -78,7 +94,6 @@ function Info({ label, children }) {
 export default function CaseDetail() {
     const [params, setParams] = useSearchParams();
     const caseId = params.get("caseId");
-    const tab = TABS.find((item) => item.key === params.get("tab")) ?? TABS[0];
     const [record, setRecord] = useState(() => findCase(caseId));
     const [compact, setCompact] = useState(false);
     const [railCollapsed, setRailCollapsed] = useState(true);
@@ -86,6 +101,10 @@ export default function CaseDetail() {
     const [action, setAction] = useState(null);
 
     if (!record) return <Empty className="case-missing" image={Empty.PRESENTED_IMAGE_SIMPLE} />;
+
+    const tabs = caseTabs(record);
+    const tab = tabs.find((item) => item.key === params.get("tab")) ?? tabs[0];
+    const openTab = (key) => setParams({ caseId, tab: key }, { replace: true });
 
     const save = (values) => {
         updateCase(caseId, values);
@@ -156,18 +175,26 @@ export default function CaseDetail() {
             </div>
 
             <div className="case-tabs">
-                <SegmentTabs label="Case detail" items={TABS} value={tab.key} onChange={(key) => setParams({ caseId, tab: key }, { replace: true })} />
+                <SegmentTabs label="Case detail" items={tabs} value={tab.key} onChange={openTab} />
                 <Tooltip title="Open in New Tab">
                     <Button type="text" aria-label="Open in new tab" onClick={() => window.open(window.location.href, "_blank", "noopener")}><OpenTabIcon /></Button>
                 </Tooltip>
             </div>
 
-            <tab.Tab key={tab.key} record={record} />
+            <tab.Tab
+                key={tab.key}
+                record={record}
+                onScreened={(keys) => {
+                    save({ ubo: { ...record.ubo, screened: keys } });
+                    openTab(UBO_FLAGS.key);
+                }}
+            />
 
             <div className="case-side">
                 <CasePanel record={record} view={view} />
                 <CaseRail
                     closed={record.status === "Closed"}
+                    isCompany={Boolean(record.ubo)}
                     view={view}
                     collapsed={railCollapsed}
                     onAction={setAction}
@@ -177,6 +204,21 @@ export default function CaseDetail() {
                 />
             </div>
 
+            {record.ubo && (
+                <UboCheckingModal
+                    open={action === "UBO"}
+                    record={record}
+                    onClose={() => setAction(null)}
+                    onProceed={(match, slug) => {
+                        const documents = [...record.ubo.documents.filter((item) => item.slug !== slug), newDocument(slug)];
+                        // Another company record starts over: its people were not screened yet.
+                        const same = !record.ubo.match || record.ubo.match === match;
+                        save({ ubo: { ...record.ubo, match, documents: same ? documents : [newDocument(slug)], screened: same ? record.ubo.screened : null } });
+                        setAction(null);
+                        openTab(UBO_INFO.key);
+                    }}
+                />
+            )}
             <DecisionModal open={action === "Decision"} onApply={applyDecision} onClose={() => setAction(null)} />
             <AssignModal action={DONE[action] ? action : null} record={record} onApply={applyAssign} onClose={() => setAction(null)} />
         </div>

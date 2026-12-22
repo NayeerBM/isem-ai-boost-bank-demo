@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Badge, Breadcrumb, Button, Layout, Menu, Tooltip } from "antd";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logo from "../assets/images/logo.png";
 import {
     BellIcon,
@@ -124,6 +124,7 @@ function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
 }
 
 export default function AppLayout({ currentRoute, children }) {
+    const { search } = useLocation();
     const [wideCollapsed, setWideCollapsed] = useState(false);
     const [narrowCollapsed, setNarrowCollapsed] = useState(true);
     const collapsed = currentRoute.narrowMenu ? narrowCollapsed : wideCollapsed;
@@ -148,9 +149,9 @@ export default function AppLayout({ currentRoute, children }) {
                 />
                 <main className={`app-layout-content${collapsed ? " app-layout-content-wide" : ""}`}>
                     <Breadcrumb className="breadcrumb" separator=" > ">
-                        {currentRoute.crumbs.slice(0, -1).map(({ label, path }) => (
+                        {currentRoute.crumbs.slice(0, -1).map(({ label, path, keepQuery }) => (
                             <Breadcrumb.Item key={path}>
-                                <Link className="breadcrumb-link" to={path}>{label}</Link>
+                                <Link className="breadcrumb-link" to={keepQuery ? path + search : path}>{label}</Link>
                             </Breadcrumb.Item>
                         ))}
                         <Breadcrumb.Item>

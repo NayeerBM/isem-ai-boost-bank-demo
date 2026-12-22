@@ -24,7 +24,7 @@ const item = (key, tone, icon, disabled = false) => ({
     icon: <span className={`case-rail-icon case-rail-${tone}`}>{icon}</span>,
 });
 
-export default function CaseRail({ closed, view, collapsed, onCollapsedChange, onAction, onView, onExport }) {
+export default function CaseRail({ closed, isCompany, view, collapsed, onCollapsedChange, onAction, onView, onExport }) {
     const navigate = useNavigate();
 
     const items = [
@@ -51,7 +51,7 @@ export default function CaseRail({ closed, view, collapsed, onCollapsedChange, o
     const actions = {
         "Case Decision": () => onAction("Decision"),
         "Manage Exposure": () => navigate(MAINTENANCE_EXPOSURE_PATH),
-        "UBO Screening": () => navigate(KYC_SCREENING_PATH),
+        "UBO Screening": () => (isCompany ? onAction("UBO") : navigate(KYC_SCREENING_PATH)),
         "New Chat": () => message.info("Open Messenger in the header to start a chat."),
         "Activity Logs": () => onView("logs"),
         "Files": () => onView("files"),

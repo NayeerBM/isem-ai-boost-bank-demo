@@ -2,26 +2,21 @@ import { useMemo, useState } from "react";
 import { Button } from "antd";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
-import { EditIcon, FileTextIcon, OfficeIcon, OrgChartIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { EditIcon } from "../../../assets/SVGIcon/SVGLogo";
 import { DOCUMENT_TYPES, findMatches } from "../kycScreeningData";
-import { KYC_SCREENING_PATH, UBO_SEARCH_RESULTS_PATH, UBO_VIEW_SAMPLE_PATH } from "../../../routePaths";
+import { KYC_SCREENING_PATH, UBO_SEARCH_RESULTS_PATH } from "../../../routePaths";
 import { filterRows } from "../../../utils/filterRows";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
 import { withQuery } from "../../../utils/withQuery";
 import FilterModal from "../../../components/FilterModal/FilterModal";
+import DocumentTypeCard from "../../Ubo/DocumentTypeCard";
 import UboConfirmModal from "./UboConfirmModal";
 import useLoading from "../../../hooks/useLoading";
 import "./UboMatchSelection.scss";
 
 const BACK_PATH = withQuery(KYC_SCREENING_PATH, { tab: "history", type: "ubo" });
 const NEW_SEARCH_PATH = withQuery(KYC_SCREENING_PATH, { tab: "search" });
-
-const DOCUMENT_ICONS = {
-    companyProfile: OfficeIcon,
-    businessProfile: FileTextIcon,
-    shareholderAnalysis: OrgChartIcon,
-};
 
 const COLUMNS = [
     {
@@ -47,51 +42,6 @@ const COLUMNS = [
         sorter: (a, b) => a.registrationNo.localeCompare(b.registrationNo),
     },
 ];
-
-function DocumentTypeCard({ type, selected, onSelect }) {
-    const { key, slug, title, description, credit, disabled } = type;
-    const Icon = DOCUMENT_ICONS[key];
-
-    return (
-        <div
-            className={`ubo-document-card${selected ? " ubo-document-card-selected" : ""}${disabled ? " ubo-document-card-disabled" : ""}`}
-            role="radio"
-            aria-checked={selected}
-            aria-disabled={disabled}
-            tabIndex={disabled ? -1 : 0}
-            onClick={() => !disabled && onSelect(key)}
-            onKeyDown={(event) => {
-                if (!disabled && (event.key === "Enter" || event.key === " ")) {
-                    event.preventDefault();
-                    onSelect(key);
-                }
-            }}
-        >
-            <div className="ubo-document-card-info">
-                <Icon color={disabled ? "#7F7F7F" : "#264886"} />
-                <span className="ubo-document-card-title">{title}</span>
-                <p className="ubo-document-card-body">{description}</p>
-            </div>
-
-            {!disabled && (
-                <>
-                    <div className="ubo-document-card-price">
-                        <span className="ubo-document-card-price-label">Total Deductible Credit</span>
-                        <span className="ubo-document-card-price-value">{credit}</span>
-                    </div>
-                    <LinkButton
-                        type="link"
-                        className="ubo-document-card-sample"
-                        to={withQuery(UBO_VIEW_SAMPLE_PATH, { document: slug })}
-                        onClick={(event) => event.stopPropagation()}
-                    >
-                        View Sample
-                    </LinkButton>
-                </>
-            )}
-        </div>
-    );
-}
 
 const FILTER_COLUMNS = [
     { key: "source", label: "Info Source" },
