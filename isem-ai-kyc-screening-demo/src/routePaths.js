@@ -15,3 +15,5 @@ export const BATCH_UPLOAD_PATH = `${BATCH_SCREENING_PATH}/upload`;
 export const QUESTNET_SCREENING_PATH = "/watchlist/questnet-screening";
 export const QUESTNET_NEW_SCREENING_PATH = `${QUESTNET_SCREENING_PATH}/new-screening`;
 export const QUESTNET_SCREENING_DETAIL_PATH = `${QUESTNET_SCREENING_PATH}/screening-detail`;
+export const INTERNAL_UPLOAD_PATH = "/watchlist/internal-upload";
+export const INTERNAL_UPLOAD_ADD_PATH = `${INTERNAL_UPLOAD_PATH}/upload`;

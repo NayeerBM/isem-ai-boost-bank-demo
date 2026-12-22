@@ -9,7 +9,12 @@ import {
     HomeIcon,
     TxMonitoringIcon,
 } from "../assets/SVGIcon/SVGLogo";
-import { BATCH_SCREENING_PATH, KYC_SCREENING_PATH, QUESTNET_SCREENING_PATH } from "../routePaths";
+import {
+    BATCH_SCREENING_PATH,
+    INTERNAL_UPLOAD_PATH,
+    KYC_SCREENING_PATH,
+    QUESTNET_SCREENING_PATH,
+} from "../routePaths";
 
 export const MENU = [
     {
@@ -64,7 +69,7 @@ export const MENU = [
         children: [
             { label: "Case Workflow", path: "/watchlist/case-workflow" },
             { label: "KYC Screening", path: KYC_SCREENING_PATH },
-            { label: "Internal Upload", path: "/watchlist/internal-upload" },
+            { label: "Internal Upload", path: INTERNAL_UPLOAD_PATH },
             { label: "Batch Screening", path: BATCH_SCREENING_PATH },
             { label: "Questnet Screening", path: QUESTNET_SCREENING_PATH },
             { label: "Maintenance", path: "/watchlist/maintenance" },

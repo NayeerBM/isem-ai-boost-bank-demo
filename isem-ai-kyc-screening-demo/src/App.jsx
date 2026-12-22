@@ -9,6 +9,8 @@ import LoginPage from "./LoginPage/LoginPage";
 import QuestnetScreening from "./Watchlist/QuestnetScreening/QuestnetScreening";
 import NewScreening from "./Watchlist/QuestnetScreening/NewScreening/NewScreening";
 import ScreeningDetail from "./Watchlist/QuestnetScreening/ScreeningDetail/ScreeningDetail";
+import InternalUpload from "./Watchlist/InternalUpload/InternalUpload";
+import InternalUploadAdd from "./Watchlist/InternalUpload/InternalUploadAdd/InternalUploadAdd";
 import PendingPage from "./PendingPage/PendingPage";
 import { MENU } from "./AppLayout/menuData";
 import {
@@ -19,6 +21,8 @@ import {
     BATCH_SCREENING_PATH,
     BATCH_UPLOAD_PATH,
     GUIDEBOOK_PATH,
+    INTERNAL_UPLOAD_ADD_PATH,
+    INTERNAL_UPLOAD_PATH,
     KYC_SCREENING_PATH,
     KYC_SEARCH_RESULTS_PATH,
     UBO_MATCH_SELECTION_PATH,
@@ -34,8 +38,9 @@ const WATCHLIST_GROUP = MENU.find((group) => group.crumb === "Watchlist Monitori
 const WATCHLIST_CRUMB = { label: WATCHLIST_GROUP.crumb, path: WATCHLIST_GROUP.children[0].path };
 const KYC_CRUMB = { label: "KYC Screening", path: KYC_SCREENING_PATH };
 const BATCH_CRUMB = { label: "Batch Screening", path: BATCH_SCREENING_PATH };
+const INTERNAL_CRUMB = { label: "Internal Upload", path: INTERNAL_UPLOAD_PATH };
 const QUESTNET_CRUMB = { label: "Questnet Screening", path: QUESTNET_SCREENING_PATH };
-const BUILT_PAGES = [KYC_SCREENING_PATH, BATCH_SCREENING_PATH, QUESTNET_SCREENING_PATH];
+const BUILT_PAGES = [KYC_SCREENING_PATH, INTERNAL_UPLOAD_PATH, BATCH_SCREENING_PATH, QUESTNET_SCREENING_PATH];
 
 const PENDING_MENU_ROUTES = MENU.flatMap((group) => group.children
     .filter((child) => !BUILT_PAGES.includes(child.path))
@@ -114,6 +119,19 @@ const ROUTES = [
         menuPath: QUESTNET_SCREENING_PATH,
         crumbs: [WATCHLIST_CRUMB, QUESTNET_CRUMB, "Screening Detail"],
         Page: ScreeningDetail,
+    },
+    {
+        path: INTERNAL_UPLOAD_PATH,
+        tabsInSearch: true,
+        menuPath: INTERNAL_UPLOAD_PATH,
+        crumbs: [WATCHLIST_CRUMB, "Internal Upload"],
+        Page: InternalUpload,
+    },
+    {
+        path: INTERNAL_UPLOAD_ADD_PATH,
+        menuPath: INTERNAL_UPLOAD_PATH,
+        crumbs: [WATCHLIST_CRUMB, INTERNAL_CRUMB, "Upload"],
+        Page: InternalUploadAdd,
     },
     ...PENDING_MENU_ROUTES,
     ...[

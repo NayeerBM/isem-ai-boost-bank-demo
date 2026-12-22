@@ -1,0 +1,230 @@
+.ingest-modal.ant-modal {
+    .ant-modal-content {
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-popover);
+    }
+
+    .ant-modal-header {
+        padding: 16px 20px 15px;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: var(--radius-card) var(--radius-card) 0 0;
+    }
+
+    .ant-modal-title {
+        color: var(--color-text);
+        font-size: var(--font-size-title);
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+    }
+
+    .ant-modal-close-x {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 52px;
+    }
+
+    .ant-modal-body {
+        max-height: calc(100vh - 92px);
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .kyc-history-pagination {
+        margin-top: 10px;
+    }
+}
+
+.ingest-modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgb(191 207 235 / 20%);
+    color: var(--color-primary);
+    font-size: 10px;
+}
+
+.batch-confirm-modal .ingest-question {
+    width: 400px;
+    padding: 0;
+}
+
+.batch-confirm-modal .ingest-question-buttons {
+    margin-top: 20px;
+}
+
+.ingest-toolbar {
+    display: flex;
+    justify-content: flex-end;
+
+    .ingest-bulk + .kyc-history-search {
+        margin-left: auto;
+    }
+}
+
+.ingest-bulk {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 5px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+
+    &-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        color: var(--color-on-dark);
+        font-size: 10px;
+    }
+
+    &-actions {
+        display: flex;
+        margin: 0 14px 0 4px;
+        border-radius: var(--radius-pill);
+        background: var(--color-surface-muted);
+    }
+
+    &-actions .ant-btn {
+        height: 18px;
+        padding: 0 10px;
+        border: 0;
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 18px;
+        letter-spacing: 0.4px;
+
+        &:hover {
+            background: transparent;
+            color: var(--color-link);
+        }
+    }
+
+    &-clear.ant-btn {
+        display: inline-flex;
+        width: 20px;
+        height: 20px;
+        padding: 0;
+
+        .ingest-modal-close {
+            width: 20px;
+            height: 20px;
+        }
+    }
+}
+
+.ingest-table.kyc-history-table {
+    .ant-table-thead > tr > th {
+        height: 60px;
+    }
+
+    .ant-table-selection-column,
+    .ant-table-tbody > tr > td.ant-table-selection-column {
+        padding: 12px 12px 0 15px;
+        text-align: left;
+    }
+
+    .ant-table-thead > tr > th.ant-table-selection-column {
+        padding: 0 12px 0 15px;
+    }
+
+    .ingest-view-cell {
+        border-left: 1px solid var(--color-border);
+    }
+
+    td.ingest-view-cell .batch-action {
+        margin-top: 12px;
+    }
+
+    .ant-table-tbody > tr.ant-table-row-selected > td {
+        background: var(--color-surface);
+    }
+}
+
+.ingest-decision.ant-select {
+    width: 160px;
+    text-align: left;
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+
+    &:not(.ant-select-customize-input) .ant-select-selector {
+        height: 36px;
+        padding: 0 11px;
+        border-radius: var(--radius-control);
+    }
+
+    .ant-select-selection-item {
+        line-height: 34px;
+    }
+}
+
+.ingest-modal .ant-checkbox-inner {
+    width: 18px;
+    height: 18px;
+    border-color: var(--color-border);
+    border-radius: 4px;
+}
+
+.ingest-modal .ant-checkbox-checked .ant-checkbox-inner,
+.ingest-modal .ant-checkbox-indeterminate .ant-checkbox-inner::after {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+}
+
+.ingest-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 11px;
+    margin-top: 20px;
+}
+
+.ingest-modal-done .ant-modal-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 330px;
+}
+
+.ingest-summary {
+    display: flex;
+    flex-direction: column;
+    height: 84px;
+    margin: 19px 0 20px;
+    font-size: var(--font-size-title);
+    font-weight: 500;
+    line-height: 21px;
+    letter-spacing: 0.2px;
+    text-align: center;
+}
+
+.compare-modal .ingest-toolbar {
+    margin-top: var(--space-4);
+}
+
+.compare-records {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+    margin-top: var(--space-4);
+
+    .compare-record-table .ant-table-thead > tr > th {
+        height: 60px;
+    }
+
+    h3 {
+        margin: 0;
+    }
+}
