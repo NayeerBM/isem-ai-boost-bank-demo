@@ -1,6 +1,7 @@
 import { Layout, Menu, message, Button, Tooltip } from "antd";
 import { useNavigate } from "react-router-dom";
 import {
+    CaseActivityIcon,
     CaseApproveIcon,
     CaseExportIcon,
     CaseExposureIcon,
@@ -43,7 +44,7 @@ export default function CaseRail({ closed, isCompany, view, collapsed, onCollaps
             popupClassName: "case-more-menu",
             children: MORE.map((label) => ({ key: label, label })),
         },
-        item("Activity Logs", "plain", <CaseNoteIcon />),
+        item("Activity Logs", "plain", <CaseActivityIcon />),
         item("Files", "plain", <CaseNoteIcon />),
         item("Export", "plain", <CaseExportIcon />),
     ];

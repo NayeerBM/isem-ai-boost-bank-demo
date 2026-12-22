@@ -22,6 +22,15 @@ import { downloadFile } from "../../../utils/downloadFile";
 import { plainText } from "../../../utils/plainText";
 import { CURRENT_USER, getLogs } from "../caseWorkflowData";
 
+function ShowMore({ open, onChange }) {
+    return (
+        <Button type="link" className={`case-text-link case-show-more${open ? " case-show-more-open" : ""}`} onClick={() => onChange(!open)}>
+            <ChevronRightIcon />
+            <span>{open ? "Collapse All" : "Show More"}</span>
+        </Button>
+    );
+}
+
 const PROGRESS = { "Unassigned": 0, "In Progress": 1, "Closed": 4 };
 const CANNED_RESPONSES = [
     { value: "Name and date of birth do not match the record.", label: "Not a match" },
@@ -185,10 +194,7 @@ function ActivityLogs({ record }) {
                     ? <Button type="text" className="case-logs-title" aria-label="Close the comment box" onClick={() => setWriting(false)}>Activity Logs</Button>
                     : "Activity Logs"}
             </h3>
-            <Button type="link" className={`case-text-link case-show-more${all ? " case-show-more-open" : ""}`} onClick={() => setAll(!all)}>
-                <ChevronRightIcon />
-                <span>{all ? "Collapse All" : "Show More"}</span>
-            </Button>
+            <ShowMore open={all} onChange={setAll} />
             <ul className="case-log-list">
                 {shown.map((log) => (
                     <li key={log.key}>
@@ -239,19 +245,22 @@ function ActivityLogs({ record }) {
 
 function Files() {
     const [files, setFiles] = useState(FIRST_FILES);
+    const [all, setAll] = useState(false);
+    const shown = all ? files : files.slice(0, 2);
     const save = (file) => downloadFile(`${file.name}.txt`, `${file.name}\n${file.info}`);
 
     return (
         <section className="case-logs">
-            <h3 className="case-panel-title">
+            <h3 className="case-panel-title case-files-title">
                 Files
                 <Button type="link" className="case-text-link case-download-all" disabled={!files.length} onClick={() => files.forEach(save)}>
                     <DownloadAllIcon />
                     <span>Download All</span>
                 </Button>
             </h3>
+            <ShowMore open={all} onChange={setAll} />
             <ul className="case-log-list case-file-list">
-                {files.map((file) => (
+                {shown.map((file) => (
                     <li key={file.key}>
                         <div>
                             {file.pinned && (

@@ -366,6 +366,10 @@
     letter-spacing: 0.2px;
 }
 
+.case-files-title {
+    font-size: 16px;
+}
+
 .case-summary {
     flex: none;
     padding: 20px 20px 19px 19px;
@@ -543,8 +547,6 @@
     margin-top: var(--space-4);
 
     svg {
-        width: 14px;
-        height: 14px;
         margin-right: 4px;
         vertical-align: -3px;
         transition: transform 0.3s;
@@ -556,11 +558,12 @@
 }
 
 .case-download-all.ant-btn {
+    display: flex;
+    align-items: center;
     margin-left: auto;
 
     svg {
-        margin-right: 6px;
-        vertical-align: -3px;
+        margin: -3px 1px -3px 0;
     }
 }
 
@@ -612,7 +615,25 @@
 .case-file-actions {
     display: flex;
     flex: none;
-    gap: 0;
+    gap: 5px;
+    margin-top: -1px;
+
+    .batch-action.ant-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+
+        &,
+        &:hover,
+        &:focus {
+            background: var(--color-surface-muted);
+        }
+    }
 }
 
 .case-file-pin {
@@ -676,6 +697,11 @@
 
     .kyc-select {
         width: 100%;
+
+        // devtest: this one keeps antd's blue border on hover.
+        &.ant-select:not(.ant-select-disabled):hover .ant-select-selector {
+            border-color: #40A9FF;
+        }
     }
 }
 
@@ -708,7 +734,7 @@
 .case-comment-send.ant-btn,
 .case-upload-button.ant-btn {
     height: 46px;
-    border: 0;
+    border: 1px solid transparent;
     border-radius: var(--radius-control);
     font-size: var(--font-size-title);
     font-weight: 600;
@@ -719,12 +745,6 @@
         background: var(--color-brand);
         color: var(--color-on-dark);
     }
-}
-
-.case-comment-send.ant-btn {
-    min-width: 75px;
-    padding: 0 16px;
-    border: 1px solid transparent;
 
     &:hover,
     &:focus {
@@ -734,6 +754,11 @@
     &:active {
         border-color: #096DD9;
     }
+}
+
+.case-comment-send.ant-btn {
+    min-width: 75px;
+    padding: 0 16px;
 }
 
 .case-upload {
@@ -790,8 +815,8 @@
     .ant-menu-item-selected {
         background: transparent;
 
-        .case-rail-plain path {
-            stroke: var(--color-brand);
+        .case-rail-plain {
+            box-shadow: inset 0 0 0 1px var(--color-link);
         }
     }
 
