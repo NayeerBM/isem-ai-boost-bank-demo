@@ -8,7 +8,6 @@ import UboMatchSelection from "./Watchlist/KycScreening/UboMatchSelection/UboMat
 import UboResults from "./Watchlist/KycScreening/UboResults/UboResults";
 import ScreeningOverview from "./Watchlist/KycScreening/UboResults/ScreeningOverview";
 import NameResults from "./Watchlist/KycScreening/UboResults/NameResults";
-// import LoginPage from "./LoginPage/LoginPage";
 import QuestnetScreening from "./Watchlist/QuestnetScreening/QuestnetScreening";
 import NewScreening from "./Watchlist/QuestnetScreening/NewScreening/NewScreening";
 import ScreeningDetail from "./Watchlist/QuestnetScreening/ScreeningDetail/ScreeningDetail";
@@ -46,7 +45,7 @@ import {
     UBO_NAME_RESULTS_PATH,
     UBO_SCREENING_OVERVIEW_PATH,
     UBO_SEARCH_RESULTS_PATH,
-    // LOGIN_PATH,
+    LOG_OUT_PATH,
     PEOPLE_PATH,
     SETTINGS_PATH,
     UBO_VIEW_SAMPLE_PATH,
@@ -134,12 +133,6 @@ const ROUTES = [
         crumbs: [WATCHLIST_CRUMB, BATCH_CRUMB, "Upload"],
         Page: BatchUpload,
     },
-    // {
-    //     path: BATCH_FILE_PREVIEW_PATH,
-    //     menuPath: BATCH_SCREENING_PATH,
-    //     crumbs: [WATCHLIST_CRUMB, BATCH_CRUMB, "File Preview"],
-    //     Page: PendingPage,
-    // },
     {
         path: QUESTNET_SCREENING_PATH,
         menuPath: QUESTNET_SCREENING_PATH,
@@ -218,7 +211,6 @@ const ROUTES = [
         [SETTINGS_PATH, "Settings"],
         [GUIDEBOOK_PATH, "Guidebook"],
     ].map(([path, title]) => ({ path, menuPath: null, crumbs: [title], Page: PendingPage })),
-    // { path: LOGIN_PATH, menuPath: null, crumbs: ["Login"], Page: LoginPage, bare: true },
 ];
 
 function RoutePage({ route }) {
@@ -231,8 +223,11 @@ function RoutePage({ route }) {
     }, [title]);
 
     // Pages with tabs in the URL stay mounted, so the tab strip can slide.
-    const page = <Page key={route.tabsInSearch ? pathname : pathname + search} />;
-    return route.bare ? page : <AppLayout currentRoute={route}>{page}</AppLayout>;
+    return (
+        <AppLayout currentRoute={route}>
+            <Page key={route.tabsInSearch ? pathname : pathname + search} />
+        </AppLayout>
+    );
 }
 
 export default function App() {
@@ -243,6 +238,7 @@ export default function App() {
             ))}
             {/* App Usage is the only App Center page designed so far. */}
             <Route path={APP_CENTER_PATH} element={<Navigate to={APP_USAGE_PATH} replace />} />
+            <Route path={LOG_OUT_PATH} element={null} />
             <Route path="*" element={<Navigate to={KYC_SCREENING_PATH} replace />} />
         </Routes>
     );
