@@ -8,7 +8,7 @@ import { getPeople } from "./uboData";
 import "../InternalUpload/IngestFile/IngestFile.scss";
 import "./Ubo.scss";
 
-const STEPS = ["Select Record", "Preview", "Confirmation"];
+const getSteps = (step) => [step ? "Directors & Officers" : "Select Record", "Preview", "Confirmation"];
 
 function ScreeningSteps({ record, toCase, onProceed }) {
     const [step, setStep] = useState(0);
@@ -17,7 +17,7 @@ function ScreeningSteps({ record, toCase, onProceed }) {
 
     return (
         <>
-            <StepProgress steps={STEPS} step={step} />
+            <StepProgress steps={getSteps(step)} step={step} />
 
             {step === 0 && (
                 <PeopleTables
