@@ -17,3 +17,6 @@ export const QUESTNET_NEW_SCREENING_PATH = `${QUESTNET_SCREENING_PATH}/new-scree
 export const QUESTNET_SCREENING_DETAIL_PATH = `${QUESTNET_SCREENING_PATH}/screening-detail`;
 export const INTERNAL_UPLOAD_PATH = "/watchlist/internal-upload";
 export const INTERNAL_UPLOAD_ADD_PATH = `${INTERNAL_UPLOAD_PATH}/upload`;
+export const MAINTENANCE_PATH = "/watchlist/maintenance";
+export const MAINTENANCE_EXPOSURE_PATH = `${MAINTENANCE_PATH}/exposure`;
+export const MAINTENANCE_CATEGORY_PATH = `${MAINTENANCE_PATH}/category`;

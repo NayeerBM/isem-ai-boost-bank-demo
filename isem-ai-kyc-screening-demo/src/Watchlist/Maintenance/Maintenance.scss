@@ -1,0 +1,285 @@
+.maintenance {
+    padding: 60px 0 0 80px;
+
+    &-title {
+        margin: 0;
+        color: var(--color-text);
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 28px;
+    }
+
+    &-cards {
+        display: flex;
+        gap: 90px;
+        margin: 43px 0 0 -17px;
+    }
+}
+
+.maintenance-card.ant-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 284px;
+    height: 138px;
+    padding: 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-card);
+    text-align: left;
+    white-space: normal;
+    transition: border-color 0.3s ease;
+
+    &:hover,
+    &:focus-visible {
+        border-color: var(--color-border);
+        background: transparent;
+    }
+
+    .maintenance-card-icon {
+        margin-top: 16px;
+        color: var(--color-link);
+        height: 24px;
+        font-size: 24px;
+        line-height: 1;
+    }
+
+    strong {
+        margin-top: 20px;
+        color: var(--color-text);
+        font-size: var(--font-size-title);
+        font-weight: 700;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+    }
+
+    .maintenance-card-text {
+        margin: 4px 0 0;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 18px;
+        letter-spacing: 0.4px;
+    }
+}
+
+.maintenance-page {
+    padding-top: 30px;
+
+    .batch-progress.ant-steps {
+        top: 1px;
+        left: 11px;
+    }
+
+    .batch-upload-section {
+        margin-top: 30px;
+    }
+}
+
+.maintenance-divider {
+    height: 1px;
+    margin: 29px 0 30px;
+    border: 0;
+    background: var(--color-border);
+}
+
+.maintenance-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-height: 30px;
+
+    &-end {
+        display: flex;
+        gap: var(--space-1);
+        margin-left: auto;
+    }
+}
+
+.maintenance-chips {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .questnet-chip {
+        display: inline-flex;
+        align-items: center;
+        height: 36px;
+        padding: 0 15px;
+        border: 1px solid var(--color-text);
+        border-radius: var(--radius-card);
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        letter-spacing: 0.4px;
+        white-space: pre;
+    }
+}
+
+.maintenance-table.kyc-history-table {
+    .ant-table-selection-column,
+    .ant-table-tbody > tr > td.ant-table-selection-column {
+        padding: 12px 12px 0 16px;
+        text-align: left;
+    }
+
+    .ant-table-thead > tr > th.ant-table-selection-column {
+        padding-top: 0;
+    }
+
+    .ant-table-tbody > tr {
+        cursor: pointer;
+    }
+
+    .ant-table-tbody > tr.ant-table-row-selected > td {
+        background: var(--color-surface);
+    }
+
+    .ant-radio-inner {
+        width: 18px;
+        height: 18px;
+        border-color: var(--color-border);
+    }
+
+    .ant-radio-checked .ant-radio-inner {
+        border-color: var(--color-primary);
+
+        &::after {
+            background-color: var(--color-primary);
+        }
+    }
+
+    &.maintenance-table-tall .ant-table-thead > tr > th {
+        height: 60px;
+    }
+}
+
+.maintenance-page .batch-table .batch-action .anticon {
+    display: block;
+    color: var(--color-text);
+    font-size: 18px;
+}
+
+.exposure-modal-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+
+    & + & {
+        margin-top: var(--space-4);
+    }
+
+    > .text-label {
+        padding-top: 14px;
+    }
+
+    &:last-of-type > .text-label {
+        padding-top: 0;
+    }
+}
+
+.exposure-modal-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.category-back.ant-btn {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    margin-top: var(--space-4);
+    padding: 0 8px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-muted);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    letter-spacing: 0.4px;
+
+    &:hover {
+        background: var(--color-surface-muted);
+        color: var(--color-text);
+    }
+}
+
+.category-toolbar.kyc-history-actions .category-add.ant-btn {
+    height: 30px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    letter-spacing: 0.4px;
+}
+
+.category-select.kyc-select.ant-select-multiple {
+    .ant-select-selection-item {
+        align-items: center;
+        height: 29px;
+        margin: 2px 4px 2px 0;
+        padding: 0 8px;
+        border: 0;
+        border-radius: 16px;
+        background: rgb(191 207 235 / 20%);
+        color: var(--color-text);
+    }
+
+    .ant-select-selection-item-remove {
+        color: var(--color-primary);
+        font-size: 10px;
+    }
+}
+
+.category-select-dropdown {
+    .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+        background: var(--color-surface-muted);
+        color: var(--color-text);
+        font-weight: 500;
+    }
+
+    .ant-select-item-option-state {
+        color: var(--color-link);
+    }
+}
+
+.kyc-input-number.ant-input-number {
+    width: 100%;
+    height: 46px;
+    border-color: var(--color-border);
+    border-radius: var(--radius-control);
+    font-size: var(--font-size-title);
+    font-weight: 500;
+    letter-spacing: 0.2px;
+
+    .ant-input-number-input {
+        height: 44px;
+        padding: 0 15px;
+    }
+
+    &.ant-input-number-disabled {
+        background: var(--color-surface-muted);
+        color: var(--color-text-secondary);
+    }
+}
+
+.maintenance-table.maintenance-table-middle .ant-table-tbody > tr > td {
+    padding-top: 24px;
+}
+
+.exposure-update {
+    margin-top: 30px;
+
+    .kyc-history-pagination + .maintenance-toolbar,
+    .ant-table-wrapper + .maintenance-toolbar {
+        margin-top: var(--space-4);
+    }
+}
+
+.category-suspended {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.2px;
+}

@@ -13,6 +13,7 @@ import {
     BATCH_SCREENING_PATH,
     INTERNAL_UPLOAD_PATH,
     KYC_SCREENING_PATH,
+    MAINTENANCE_PATH,
     QUESTNET_SCREENING_PATH,
 } from "../routePaths";
 
@@ -72,7 +73,7 @@ export const MENU = [
             { label: "Internal Upload", path: INTERNAL_UPLOAD_PATH },
             { label: "Batch Screening", path: BATCH_SCREENING_PATH },
             { label: "Questnet Screening", path: QUESTNET_SCREENING_PATH },
-            { label: "Maintenance", path: "/watchlist/maintenance" },
+            { label: "Maintenance", path: MAINTENANCE_PATH },
         ],
     },
     {

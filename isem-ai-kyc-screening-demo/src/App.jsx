@@ -11,6 +11,9 @@ import NewScreening from "./Watchlist/QuestnetScreening/NewScreening/NewScreenin
 import ScreeningDetail from "./Watchlist/QuestnetScreening/ScreeningDetail/ScreeningDetail";
 import InternalUpload from "./Watchlist/InternalUpload/InternalUpload";
 import InternalUploadAdd from "./Watchlist/InternalUpload/InternalUploadAdd/InternalUploadAdd";
+import Maintenance from "./Watchlist/Maintenance/Maintenance";
+import Exposure from "./Watchlist/Maintenance/Exposure/Exposure";
+import Category from "./Watchlist/Maintenance/Category/Category";
 import PendingPage from "./PendingPage/PendingPage";
 import { MENU } from "./AppLayout/menuData";
 import {
@@ -23,6 +26,9 @@ import {
     GUIDEBOOK_PATH,
     INTERNAL_UPLOAD_ADD_PATH,
     INTERNAL_UPLOAD_PATH,
+    MAINTENANCE_CATEGORY_PATH,
+    MAINTENANCE_EXPOSURE_PATH,
+    MAINTENANCE_PATH,
     KYC_SCREENING_PATH,
     KYC_SEARCH_RESULTS_PATH,
     UBO_MATCH_SELECTION_PATH,
@@ -39,8 +45,9 @@ const WATCHLIST_CRUMB = { label: WATCHLIST_GROUP.crumb, path: WATCHLIST_GROUP.ch
 const KYC_CRUMB = { label: "KYC Screening", path: KYC_SCREENING_PATH };
 const BATCH_CRUMB = { label: "Batch Screening", path: BATCH_SCREENING_PATH };
 const INTERNAL_CRUMB = { label: "Internal Upload", path: INTERNAL_UPLOAD_PATH };
+const MAINTENANCE_CRUMB = { label: "Maintenance", path: MAINTENANCE_PATH };
 const QUESTNET_CRUMB = { label: "Questnet Screening", path: QUESTNET_SCREENING_PATH };
-const BUILT_PAGES = [KYC_SCREENING_PATH, INTERNAL_UPLOAD_PATH, BATCH_SCREENING_PATH, QUESTNET_SCREENING_PATH];
+const BUILT_PAGES = [KYC_SCREENING_PATH, INTERNAL_UPLOAD_PATH, BATCH_SCREENING_PATH, QUESTNET_SCREENING_PATH, MAINTENANCE_PATH];
 
 const PENDING_MENU_ROUTES = MENU.flatMap((group) => group.children
     .filter((child) => !BUILT_PAGES.includes(child.path))
@@ -132,6 +139,24 @@ const ROUTES = [
         menuPath: INTERNAL_UPLOAD_PATH,
         crumbs: [WATCHLIST_CRUMB, INTERNAL_CRUMB, "Upload"],
         Page: InternalUploadAdd,
+    },
+    {
+        path: MAINTENANCE_PATH,
+        menuPath: MAINTENANCE_PATH,
+        crumbs: [WATCHLIST_CRUMB, "Maintenance"],
+        Page: Maintenance,
+    },
+    {
+        path: MAINTENANCE_EXPOSURE_PATH,
+        menuPath: MAINTENANCE_PATH,
+        crumbs: [WATCHLIST_CRUMB, MAINTENANCE_CRUMB, "Exposure"],
+        Page: Exposure,
+    },
+    {
+        path: MAINTENANCE_CATEGORY_PATH,
+        menuPath: MAINTENANCE_PATH,
+        crumbs: [WATCHLIST_CRUMB, MAINTENANCE_CRUMB, "Category"],
+        Page: Category,
     },
     ...PENDING_MENU_ROUTES,
     ...[
