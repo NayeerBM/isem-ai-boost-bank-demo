@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Button, Input, InputNumber, message } from "antd";
-import { RowEditIcon, SearchIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { Button, Input, message } from "antd";
+import SearchInput from "../../../components/SearchInput";
+import { RowEditIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import LinkButton from "../../../components/LinkButton";
 import MatchChip from "../../../components/MatchChip";
@@ -58,14 +59,11 @@ const matchText = (rows, text) => {
 
 function SearchBox({ label, value, onChange }) {
     return (
-        <Input
-            className="kyc-history-search maintenance-toolbar-end"
-            placeholder="Search"
+        <SearchInput
+            className="maintenance-toolbar-end"
             aria-label={label}
-            prefix={<SearchIcon />}
-            allowClear
             value={value}
-            onChange={(event) => onChange(event.target.value)}
+            onSearch={onChange}
         />
     );
 }
@@ -79,7 +77,7 @@ function pickRow(selected, onSelect) {
 
 function SearchStep({ onNext }) {
     const [name, setName] = useState("");
-    const [caseId, setCaseId] = useState(null);
+    const [caseId, setCaseId] = useState("");
     const [searching, setSearching] = useState(false);
     const [cases, setCases] = useState(null);
     const [query, setQuery] = useState("");
@@ -98,7 +96,7 @@ function SearchStep({ onNext }) {
 
     const reset = () => {
         setName("");
-        setCaseId(null);
+        setCaseId("");
         setCases(null);
         setQuery("");
         setSelected(undefined);
@@ -129,14 +127,14 @@ function SearchStep({ onNext }) {
                     </div>
                     <div className="kyc-field">
                         <label className="text-label" htmlFor="exposure-case">Case ID</label>
-                        <InputNumber
+                        <Input
                             id="exposure-case"
-                            className="kyc-input-number"
+                            className="kyc-input"
+                            type="number"
                             min={0}
-                            controls={false}
                             disabled={Boolean(cases)}
                             value={caseId}
-                            onChange={setCaseId}
+                            onChange={(event) => setCaseId(event.target.value)}
                             onPressEnter={search}
                         />
                     </div>

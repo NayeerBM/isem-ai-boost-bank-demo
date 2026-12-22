@@ -1,4 +1,4 @@
-import { Button, Popover } from "antd";
+import { Avatar, Button, Popover } from "antd";
 import { Link } from "react-router-dom";
 import {
     LogOutIcon,
@@ -30,7 +30,7 @@ export default function UserMenu() {
     const content = (
         <div className="user-menu">
             <div className="user-menu-profile">
-                <span className="user-menu-avatar">{USER.initials}</span>
+                <Avatar className="user-menu-avatar">{USER.initials}</Avatar>
                 <div className="user-menu-names">
                     <span className="user-menu-name">{USER.name}</span>
                     <span className="user-menu-email">{USER.email}</span>
@@ -69,7 +69,7 @@ export default function UserMenu() {
             content={content}
         >
             <Button type="text" className="header-user" aria-label="User menu">
-                <span className="header-avatar">{USER.initials}</span>
+                <Avatar className="header-avatar">{USER.initials}</Avatar>
                 <UserMenuChevronIcon />
             </Button>
         </Popover>

@@ -49,6 +49,6 @@
 }
 
 // The pager shows only once there are rows.
-.data-table-empty + .kyc-history-pagination {
+.data-table.data-table-empty + .kyc-history-pagination {
     display: none;
 }

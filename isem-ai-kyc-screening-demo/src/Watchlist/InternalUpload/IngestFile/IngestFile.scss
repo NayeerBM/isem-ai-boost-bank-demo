@@ -181,10 +181,11 @@
 }
 
 .ingest-modal-done .ant-modal-body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     height: 330px;
+
+    .ant-result {
+        padding: 0;
+    }
 }
 
 .ingest-summary {

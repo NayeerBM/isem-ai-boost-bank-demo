@@ -81,7 +81,7 @@ export default function CaseDetail() {
     const tab = TABS.find((item) => item.key === params.get("tab")) ?? TABS[0];
     const [record, setRecord] = useState(() => findCase(caseId));
     const [compact, setCompact] = useState(false);
-    const [panelOpen, setPanelOpen] = useState(true);
+    const [railCollapsed, setRailCollapsed] = useState(true);
     const [view, setView] = useState("logs");
     const [action, setAction] = useState(null);
 
@@ -108,7 +108,7 @@ export default function CaseDetail() {
     };
 
     return (
-        <div className={`case-detail${panelOpen ? "" : " case-detail-wide"}`}>
+        <div className={`case-detail${railCollapsed ? "" : " case-detail-rail-open"}`}>
             <LiveWatcher />
 
             <div className="case-name">
@@ -165,17 +165,14 @@ export default function CaseDetail() {
             <tab.Tab key={tab.key} record={record} />
 
             <div className="case-side">
-                {panelOpen && <CasePanel record={record} view={view} />}
+                <CasePanel record={record} view={view} />
                 <CaseRail
                     closed={record.status === "Closed"}
                     view={view}
-                    panelOpen={panelOpen}
+                    collapsed={railCollapsed}
                     onAction={setAction}
-                    onView={(next) => {
-                        setView(next);
-                        setPanelOpen(true);
-                    }}
-                    onTogglePanel={() => setPanelOpen(!panelOpen)}
+                    onView={setView}
+                    onCollapsedChange={setRailCollapsed}
                     onExport={exportCase}
                 />
             </div>

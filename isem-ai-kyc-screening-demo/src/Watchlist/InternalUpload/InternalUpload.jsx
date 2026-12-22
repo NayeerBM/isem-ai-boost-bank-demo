@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { Button, Input, message, Tag, Tooltip } from "antd";
+import { Button, message, Tag, Tooltip } from "antd";
 import DataTable from "../../components/DataTable/DataTable";
+import SearchInput from "../../components/SearchInput";
 import { FileSyncOutlined } from "@ant-design/icons";
 import { useSearchParams } from "react-router-dom";
 import {
@@ -9,7 +10,6 @@ import {
     DatabaseImportIcon,
     FileDownloadIcon,
     RowArchiveIcon,
-    SearchIcon,
     TemplateDocumentIcon,
 } from "../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../components/ActionButton";
@@ -173,15 +173,11 @@ export default function InternalUpload() {
     return (
         <div className="internal-upload">
             <div className="kyc-history-actions batch-toolbar">
-                <Input
-                    className="kyc-history-search"
-                    placeholder="Search"
+                <SearchInput
                     aria-label="Search uploads"
-                    prefix={<SearchIcon />}
-                    allowClear
                     value={query}
-                    onChange={(event) => {
-                        setQuery(event.target.value);
+                    onSearch={(text) => {
+                        setQuery(text);
                         setPage(1);
                     }}
                 />

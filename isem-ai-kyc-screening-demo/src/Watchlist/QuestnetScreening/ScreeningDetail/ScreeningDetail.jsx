@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
-import { Button, Empty, Input, Tooltip } from "antd";
+import { Button, Empty, Tooltip } from "antd";
 import DataTable from "../../../components/DataTable/DataTable";
+import SearchInput from "../../../components/SearchInput";
 import { useSearchParams } from "react-router-dom";
-import { SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
 import LinkButton from "../../../components/LinkButton";
 import useLoading from "../../../hooks/useLoading";
 import { QUESTNET_SCREENING_PATH } from "../../../routePaths";
@@ -102,14 +102,10 @@ function DetailTable({ name, table, rows }) {
     return (
         <section className="questnet-table-block">
             <div className="kyc-history-actions questnet-table-actions">
-                <Input
-                    className="kyc-history-search"
-                    placeholder="Search"
+                <SearchInput
                     aria-label={`Search ${table.columns[0][1]}`}
-                    prefix={<SearchIcon />}
-                    allowClear
                     value={query}
-                    onChange={(event) => setQuery(event.target.value)}
+                    onSearch={setQuery}
                 />
                 <FilterModal label={`Filter ${table.columns[0][1]}`} columns={filterColumns} value={filters} onChange={setFilters} />
             </div>

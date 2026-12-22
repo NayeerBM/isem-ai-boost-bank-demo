@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { Button, Input, message } from "antd";
-import { BackArrowIcon, RowDeleteIcon, RowEditIcon, SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { Button, message } from "antd";
+import SearchInput from "../../../components/SearchInput";
+import { BackArrowIcon, RowDeleteIcon, RowEditIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import LinkButton from "../../../components/LinkButton";
 import useLoading from "../../../hooks/useLoading";
@@ -71,14 +72,10 @@ export default function Category() {
                 <span>Back</span>
             </LinkButton>
             <div className="kyc-history-actions batch-toolbar category-toolbar">
-                <Input
-                    className="kyc-history-search"
-                    placeholder="Search"
+                <SearchInput
                     aria-label="Search categories"
-                    prefix={<SearchIcon />}
-                    allowClear
                     value={query}
-                    onChange={(event) => setQuery(event.target.value)}
+                    onSearch={setQuery}
                 />
                 <Button type="text" className="category-add" onClick={() => setForm({})}>Add New</Button>
             </div>

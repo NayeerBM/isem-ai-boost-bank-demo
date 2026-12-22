@@ -1,10 +1,8 @@
 import { useMemo, useState } from "react";
-import { Input, Tag, Tooltip } from "antd";
+import { Tag, Tooltip } from "antd";
 import DataTable from "../../../components/DataTable/DataTable";
-import {
-    SearchIcon,
-    ViewIcon,
-} from "../../../assets/SVGIcon/SVGLogo";
+import SearchInput from "../../../components/SearchInput";
+import { ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import { HISTORY_ROWS, HISTORY_TABS } from "../kycScreeningData";
 import TablePager from "../../../components/TablePager";
 import { PAGE_SIZES } from "../../../utils/pageSizes";
@@ -134,15 +132,11 @@ export default function KycHistory() {
             />
 
             <div className="kyc-history-actions">
-                <Input
-                    className="kyc-history-search"
-                    placeholder="Search"
+                <SearchInput
                     aria-label="Search history"
-                    prefix={<SearchIcon />}
-                    allowClear
                     value={query}
-                    onChange={(event) => {
-                        setQuery(event.target.value);
+                    onSearch={(text) => {
+                        setQuery(text);
                         setPage(1);
                     }}
                 />

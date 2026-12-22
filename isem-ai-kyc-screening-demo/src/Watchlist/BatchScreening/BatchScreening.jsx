@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { Button, Input, message, Tag, Tooltip } from "antd";
+import { Button, message, Tag, Tooltip } from "antd";
 import DataTable from "../../components/DataTable/DataTable";
+import SearchInput from "../../components/SearchInput";
 import { FileSyncOutlined, LoadingOutlined } from "@ant-design/icons";
 import { useSearchParams } from "react-router-dom";
 import useLoading from "../../hooks/useLoading";
@@ -10,7 +11,6 @@ import {
     FileDownloadIcon,
     FileScanIcon,
     RowArchiveIcon,
-    SearchIcon,
     TemplateDocumentIcon,
 } from "../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../components/ActionButton";
@@ -232,15 +232,11 @@ export default function BatchScreening() {
             />
 
             <div className="kyc-history-actions batch-toolbar">
-                <Input
-                    className="kyc-history-search"
-                    placeholder="Search"
+                <SearchInput
                     aria-label="Search batches"
-                    prefix={<SearchIcon />}
-                    allowClear
                     value={query}
-                    onChange={(event) => {
-                        setQuery(event.target.value);
+                    onSearch={(text) => {
+                        setQuery(text);
                         setPage(1);
                     }}
                 />

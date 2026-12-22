@@ -1,13 +1,8 @@
 import { useMemo, useState } from "react";
-import { Button, Input } from "antd";
+import { Button } from "antd";
 import DataTable from "../../../components/DataTable/DataTable";
-import {
-    EditIcon,
-    FileTextIcon,
-    OfficeIcon,
-    OrgChartIcon,
-    SearchIcon,
-} from "../../../assets/SVGIcon/SVGLogo";
+import SearchInput from "../../../components/SearchInput";
+import { EditIcon, FileTextIcon, OfficeIcon, OrgChartIcon } from "../../../assets/SVGIcon/SVGLogo";
 import { DOCUMENT_TYPES, findMatches } from "../kycScreeningData";
 import { KYC_SCREENING_PATH, UBO_SEARCH_RESULTS_PATH, UBO_VIEW_SAMPLE_PATH } from "../../../routePaths";
 import { filterRows } from "../../../utils/filterRows";
@@ -150,13 +145,10 @@ export default function UboMatchSelection() {
                 </div>
 
                 <div className="ubo-match-actions">
-                    <Input
-                        className="kyc-history-search"
-                        placeholder="Search"
+                    <SearchInput
                         aria-label="Search match records"
-                        prefix={<SearchIcon />}
                         value={query}
-                        onChange={(event) => setQuery(event.target.value)}
+                        onSearch={setQuery}
                     />
                     <FilterModal
                         label="Filter match records"

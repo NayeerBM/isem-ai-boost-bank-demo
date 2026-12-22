@@ -1,4 +1,4 @@
-import { Button, Divider, Dropdown, message, Tooltip } from "antd";
+import { Layout, Menu, message, Button, Tooltip } from "antd";
 import { useNavigate } from "react-router-dom";
 import {
     CaseApproveIcon,
@@ -17,42 +17,71 @@ import { KYC_SCREENING_PATH, MAINTENANCE_EXPOSURE_PATH } from "../../../routePat
 
 const MORE = ["Manage Draft Report", "Manage EDD", "Manage Adverse Media"];
 
-function RailButton({ tip, tone = "plain", children, ...props }) {
-    return (
-        <Tooltip title={tip} placement="left">
-            <span>
-                <Button type="text" className={`case-rail-button case-rail-${tone}`} aria-label={tip} {...props}>{children}</Button>
-            </span>
-        </Tooltip>
-    );
-}
+const item = (key, tone, icon, disabled = false) => ({
+    key,
+    label: key,
+    disabled,
+    icon: <span className={`case-rail-icon case-rail-${tone}`}>{icon}</span>,
+});
 
-export default function CaseRail({ closed, view, panelOpen, onAction, onView, onTogglePanel, onExport }) {
+export default function CaseRail({ closed, view, collapsed, onCollapsedChange, onAction, onView, onExport }) {
     const navigate = useNavigate();
 
+    const items = [
+        item("Case Decision", "primary", <CaseApproveIcon />, closed),
+        item("Manage Exposure", "soft", <CaseExposureIcon />),
+        item("UBO Screening", "soft", <strong>UBO</strong>),
+        { type: "divider" },
+        item("Rework", "dark", <CaseReworkIcon />, closed),
+        item("Reassign", "dark", <CaseReassignIcon />, closed),
+        item("Reopen", "dark", <CaseReopenIcon />, !closed),
+        item("Review", "dark", <CaseReviewIcon />, !closed),
+        item("New Chat", "plain", <CaseNewChatIcon />),
+        { type: "divider" },
+        {
+            ...item("More", "plain", <CaseMoreIcon />),
+            popupClassName: "case-more-menu",
+            children: MORE.map((label) => ({ key: label, label })),
+        },
+        item("Activity Logs", "plain", <CaseNoteIcon />),
+        item("Files", "plain", <CaseNoteIcon />),
+        item("Export", "plain", <CaseExportIcon />),
+    ];
+
+    const actions = {
+        "Case Decision": () => onAction("Decision"),
+        "Manage Exposure": () => navigate(MAINTENANCE_EXPOSURE_PATH),
+        "UBO Screening": () => navigate(KYC_SCREENING_PATH),
+        "New Chat": () => message.info("Open Messenger in the header to start a chat."),
+        "Activity Logs": () => onView("logs"),
+        "Files": () => onView("files"),
+        "Export": onExport,
+    };
+
+    const click = ({ key }) => {
+        if (actions[key]) actions[key]();
+        else if (MORE.includes(key)) message.info(`${key} is not available yet.`);
+        else onAction(key);
+    };
+
+    const toggle = (
+        <Button type="text" className="case-rail-toggle" aria-label={collapsed ? "Expand" : "Collapse"} onClick={() => onCollapsedChange(!collapsed)}>
+            <SidebarCollapseIcon />
+            {!collapsed && <span>Collapse</span>}
+        </Button>
+    );
+
     return (
-        <nav className="case-rail" aria-label="Case actions">
-            <RailButton tip="Case Decision" tone="primary" disabled={closed} onClick={() => onAction("Decision")}><CaseApproveIcon /></RailButton>
-            <RailButton tip="Manage Exposure" tone="soft" onClick={() => navigate(MAINTENANCE_EXPOSURE_PATH)}><CaseExposureIcon /></RailButton>
-            <RailButton tip="UBO Screening" tone="soft" onClick={() => navigate(KYC_SCREENING_PATH)}><strong>UBO</strong></RailButton>
-            <Divider />
-            <RailButton tip="Rework" tone="dark" disabled={closed} onClick={() => onAction("Rework")}><CaseReworkIcon /></RailButton>
-            <RailButton tip="Reassign" tone="dark" disabled={closed} onClick={() => onAction("Reassign")}><CaseReassignIcon /></RailButton>
-            <RailButton tip="Reopen" tone="dark" disabled={!closed} onClick={() => onAction("Reopen")}><CaseReopenIcon /></RailButton>
-            <RailButton tip="Review" tone="dark" disabled={!closed} onClick={() => onAction("Review")}><CaseReviewIcon /></RailButton>
-            <RailButton tip="New Chat" onClick={() => message.info("Open Messenger in the header to start a chat.")}><CaseNewChatIcon /></RailButton>
-            <Divider />
-            <Dropdown
-                placement="bottomRight"
-                overlayClassName="case-more-menu"
-                menu={{ items: MORE.map((label) => ({ key: label, label })), onClick: ({ key }) => message.info(`${key} is not available yet.`) }}
-            >
-                <Button type="text" className="case-rail-button case-rail-plain" aria-label="More"><CaseMoreIcon /></Button>
-            </Dropdown>
-            <RailButton tip="Activity Logs" aria-pressed={view === "logs"} onClick={() => onView("logs")}><CaseNoteIcon /></RailButton>
-            <RailButton tip="Files" aria-pressed={view === "files"} onClick={() => onView("files")}><CaseNoteIcon /></RailButton>
-            <RailButton tip="Export" onClick={onExport}><CaseExportIcon /></RailButton>
-            <RailButton tip={panelOpen ? "Hide Panel" : "Show Panel"} tone="toggle" onClick={onTogglePanel}><SidebarCollapseIcon /></RailButton>
-        </nav>
+        <Layout.Sider className="case-rail" theme="light" width={200} collapsedWidth={76} collapsed={collapsed} trigger={null}>
+            <Menu
+                mode="inline"
+                items={items}
+                inlineIndent={20}
+                selectedKeys={[view === "files" ? "Files" : "Activity Logs"]}
+                onClick={click}
+                aria-label="Case actions"
+            />
+            {collapsed ? <Tooltip title="Expand" placement="left">{toggle}</Tooltip> : toggle}
+        </Layout.Sider>
     );
 }

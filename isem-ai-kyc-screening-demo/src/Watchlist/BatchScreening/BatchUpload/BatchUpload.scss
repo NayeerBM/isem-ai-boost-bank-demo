@@ -2,7 +2,7 @@
     padding-top: 30px;
 }
 
-// antd Steps (progressDot) laid out as Figma: three 172px steps, 12px dots,
+// antd Steps (icons, labels below) laid out as Figma: three 172px steps, 12px dots,
 // 160px lines from dot to dot, 10px labels 6px below.
 .batch-progress.ant-steps {
     position: relative;
@@ -15,7 +15,7 @@
         overflow: visible;
     }
 
-    .ant-steps-item-tail {
+    .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail {
         top: 5.5px;
         width: 160px;
         margin: 0 0 0 92px;
@@ -34,19 +34,19 @@
         background: var(--color-link);
     }
 
-    // Same chain as antd's dot rules so these win over them.
-    &.ant-steps-dot .ant-steps-item .ant-steps-item-icon {
+    &.ant-steps-label-vertical .ant-steps-item .ant-steps-item-icon {
         top: 0;
         width: 12px;
         height: 12px;
-        margin: 0 0 0 80px;
+        margin: 0 0 0 79.5px;
         line-height: 12px;
     }
 
-    .ant-steps-item-icon > .ant-steps-icon,
-    .ant-steps-icon-dot {
+    .ant-steps-item-icon > .ant-steps-icon {
         top: 0;
         display: block;
+        font-size: 12px;
+        line-height: 12px;
     }
 
     .ant-steps-item-content {
@@ -202,21 +202,21 @@
     }
 }
 
-.batch-result {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.batch-result.ant-result {
     margin-top: 30px;
     padding: 44px var(--space-5) 44.5px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
-    text-align: center;
+}
 
-    &-icon {
-        display: block;
+.batch-result.ant-result,
+.ingest-modal-done .ant-result {
+    .ant-result-icon {
+        margin: 0;
+        line-height: 0;
     }
 
-    &-title {
+    .ant-result-title {
         margin: 9.5px 0 0;
         color: var(--color-text);
         font-size: 18px;
@@ -224,13 +224,24 @@
         line-height: 23px;
     }
 
-    &-text {
+    .ant-result-subtitle {
         margin: 10px 0 0;
         color: var(--color-text);
         font-size: var(--font-size-title);
         font-weight: 500;
         line-height: 1.5;
         letter-spacing: 0.2px;
+    }
+
+    .ant-result-extra {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 0;
+
+        > * {
+            margin-right: 0;
+        }
     }
 
     .batch-result-button.ant-btn {

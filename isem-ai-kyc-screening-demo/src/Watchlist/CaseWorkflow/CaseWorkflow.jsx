@@ -1,14 +1,15 @@
 import { useMemo, useState } from "react";
-import { Button, Checkbox, Input, message, Popover, Tooltip } from "antd";
+import { Button, Checkbox, Drawer, message, Tooltip } from "antd";
 import DataTable from "../../components/DataTable/DataTable";
+import SearchInput from "../../components/SearchInput";
 import { useSearchParams } from "react-router-dom";
 import {
     ClosedCaseIcon,
     ColumnsIcon,
     EddFormIcon,
     ExportIcon,
+    ModalCloseIcon,
     RowEditIcon,
-    SearchIcon,
 } from "../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../components/ActionButton";
 import FilterModal from "../../components/FilterModal/FilterModal";
@@ -83,6 +84,8 @@ const FILTER_COLUMNS = [
     { key: "clientNo", label: "Client No." },
     { key: "subStatus", label: "Sub Status" },
 ];
+const ALL_KEYS = COLUMNS.map(({ key }) => key);
+const FIXED_KEY = "caseId";
 const EXPORT_KEYS = ["masterCaseId", "caseId", "createdDate", "masterNo", "clientNo", "name", "status", "subStatus", "osDays", "assignee", "level"];
 
 export default function CaseWorkflow() {
@@ -93,7 +96,8 @@ export default function CaseWorkflow() {
     const [filters, setFilters] = useState([]);
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
-    const [shown, setShown] = useState(COLUMNS.map((column) => column.key));
+    const [shown, setShown] = useState(ALL_KEYS);
+    const [columnsOpen, setColumnsOpen] = useState(false);
     const loading = useLoading(`${tab}-${closed}`);
     const source = getCases();
 
@@ -138,15 +142,11 @@ export default function CaseWorkflow() {
             <SegmentTabs label="Cases" items={CASE_TABS} value={tab} onChange={changeTab} />
 
             <div className="kyc-history-actions batch-toolbar">
-                <Input
-                    className="kyc-history-search"
-                    placeholder="Search"
+                <SearchInput
                     aria-label="Search cases"
-                    prefix={<SearchIcon />}
-                    allowClear
                     value={query}
-                    onChange={(event) => {
-                        setQuery(event.target.value);
+                    onSearch={(text) => {
+                        setQuery(text);
                         setPage(1);
                     }}
                 />
@@ -159,24 +159,16 @@ export default function CaseWorkflow() {
                         setPage(1);
                     }}
                 />
-                <Popover
-                    trigger="click"
-                    placement="bottomRight"
-                    showArrow={false}
-                    overlayClassName="case-columns"
-                    title="Show/Hide Columns"
-                    content={(
-                        <Checkbox.Group
-                            options={COLUMNS.map(({ key }) => ({ value: key, label: LABELS[key], disabled: key === "caseId" }))}
-                            value={shown}
-                            onChange={setShown}
-                        />
-                    )}
-                >
-                    <Tooltip title="Show/Hide Columns">
-                        <Button type="text" className="kyc-history-filter" aria-label="Show or hide columns"><ColumnsIcon /></Button>
-                    </Tooltip>
-                </Popover>
+                <Tooltip title="Show/Hide Columns">
+                    <Button
+                        type="text"
+                        className={`kyc-history-filter${shown.length < COLUMNS.length ? " batch-tool-active" : ""}`}
+                        aria-label="Show or hide columns"
+                        onClick={() => setColumnsOpen(true)}
+                    >
+                        <ColumnsIcon />
+                    </Button>
+                </Tooltip>
                 <Tooltip title={closed ? "Hide Closed" : "Show Closed"}>
                     <Button
                         type="text"
@@ -209,6 +201,28 @@ export default function CaseWorkflow() {
                 }}
             />
             <TablePager page={page} pageSize={pageSize} total={rows.length} onPage={setPage} onPageSize={setPageSize} />
+
+            <Drawer
+                className="case-columns"
+                title="Show/Hide Columns"
+                width={378}
+                open={columnsOpen}
+                closeIcon={<ModalCloseIcon />}
+                onClose={() => setColumnsOpen(false)}
+            >
+                <Checkbox
+                    checked={shown.length === COLUMNS.length}
+                    indeterminate={shown.length < COLUMNS.length}
+                    onChange={(event) => setShown(event.target.checked ? ALL_KEYS : [FIXED_KEY])}
+                >
+                    Select All
+                </Checkbox>
+                <Checkbox.Group
+                    options={COLUMNS.map(({ key }) => ({ value: key, label: LABELS[key], disabled: key === FIXED_KEY }))}
+                    value={shown}
+                    onChange={setShown}
+                />
+            </Drawer>
         </div>
     );
 }

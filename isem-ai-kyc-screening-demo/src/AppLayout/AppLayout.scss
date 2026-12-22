@@ -58,17 +58,26 @@
     }
 }
 
-.header-dot {
-    position: absolute;
-    top: 4px;
-    left: 12px;
-    width: 6px;
-    height: 6px;
-    border: 1px solid var(--color-surface);
-    border-radius: 50%;
-    background: var(--color-danger);
+.header-icon {
+    .ant-badge {
+        display: block;
+        font-size: 0;
+    }
 
-    &-chat {
+    .ant-badge-dot {
+        top: 4px;
+        right: auto;
+        left: 12px;
+        width: 6px;
+        min-width: 6px;
+        height: 6px;
+        border: 1px solid var(--color-surface);
+        background: var(--color-danger);
+        box-shadow: none;
+        transform: none;
+    }
+
+    .header-badge-chat .ant-badge-dot {
         left: 14px;
         border-color: var(--color-surface-muted);
     }
@@ -104,7 +113,7 @@
     }
 }
 
-.header-user > .header-avatar {
+.header-user > .header-avatar.ant-avatar {
     display: inline-flex;
     align-items: center;
     justify-content: center;

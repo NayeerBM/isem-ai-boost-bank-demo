@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Input, message, Steps, Switch, Tag, Upload } from "antd";
+import { Button, Input, message, Modal, Steps, Switch, Tag, Upload } from "antd";
 import {
     ChevronRightIcon,
     DownloadAllIcon,
@@ -81,6 +81,19 @@ function Summary({ record }) {
 function AiSummary({ record }) {
     const [open, setOpen] = useState(true);
     const [full, setFull] = useState(false);
+    const summary = (
+        <>
+            <strong>Observation:</strong>
+            {` Client has been flagged by GR001 in the last 2 months; the case has been open for ${record.osDays} day(s). `}
+            {"Client's change in behaviour score is 80 which is classified as medium. Name and date of birth should be checked against the matched records before a decision is made."}
+        </>
+    );
+    const tag = (
+        <Tag className="case-ai-tag">
+            <PreliminaryIcon />
+            Preliminary Feature
+        </Tag>
+    );
 
     return (
         <section className="case-ai">
@@ -91,18 +104,29 @@ function AiSummary({ record }) {
             </h3>
             {open && (
                 <>
-                    <p className={full ? "" : "case-ai-short"}>
-                        <strong>Observation:</strong>
-                        {` Client has been flagged by GR001 in the last 2 months; the case has been open for ${record.osDays} day(s). `}
-                        {"Client's change in behaviour score is 80 which is classified as medium. Name and date of birth should be checked against the matched records before a decision is made."}
-                    </p>
-                    <Button type="primary" className="case-ai-more" onClick={() => setFull(!full)}>{full ? "Show Less" : "Read More"}</Button>
-                    <Tag className="case-ai-tag">
-                        <PreliminaryIcon />
-                        Preliminary Feature
-                    </Tag>
+                    <p className="case-ai-short">{summary}</p>
+                    <Button type="primary" className="case-ai-more" onClick={() => setFull(true)}>Read More</Button>
+                    {tag}
                 </>
             )}
+            <Modal
+                className="ingest-modal case-ai-modal"
+                open={full}
+                width="80%"
+                footer={null}
+                closable={false}
+                destroyOnClose
+                onCancel={() => setFull(false)}
+                title={(
+                    <div className="case-ai-modal-title">
+                        <SparkleIcon />
+                        AI Investigation Summary
+                        {tag}
+                    </div>
+                )}
+            >
+                <p>{summary}</p>
+            </Modal>
         </section>
     );
 }

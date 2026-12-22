@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
-import { Input, Tooltip } from "antd";
+import { Tooltip } from "antd";
 import DataTable from "../../components/DataTable/DataTable";
+import SearchInput from "../../components/SearchInput";
 import useLoading from "../../hooks/useLoading";
-import { FileDownloadIcon, SearchIcon, ViewIcon } from "../../assets/SVGIcon/SVGLogo";
+import { FileDownloadIcon, ViewIcon } from "../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../components/ActionButton";
 import TablePager from "../../components/TablePager";
 import { PAGE_SIZES } from "../../utils/pageSizes";
@@ -91,15 +92,11 @@ export default function QuestnetScreening() {
     return (
         <div className="questnet-screening">
             <div className="kyc-history-actions batch-toolbar">
-                <Input
-                    className="kyc-history-search"
-                    placeholder="Search"
+                <SearchInput
                     aria-label="Search screenings"
-                    prefix={<SearchIcon />}
-                    allowClear
                     value={query}
-                    onChange={(event) => {
-                        setQuery(event.target.value);
+                    onSearch={(text) => {
+                        setQuery(text);
                         setPage(1);
                     }}
                 />

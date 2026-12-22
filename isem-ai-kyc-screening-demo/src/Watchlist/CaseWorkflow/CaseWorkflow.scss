@@ -21,25 +21,54 @@
 }
 
 .case-columns {
-    .ant-popover-inner {
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-card);
+    .ant-drawer-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--color-border);
     }
 
-    .ant-popover-title {
-        padding: 10px 16px;
-        font-size: var(--font-size-body);
+    .ant-drawer-header-title {
+        flex-direction: row-reverse;
+    }
+
+    .ant-drawer-close {
+        margin: 0;
+        padding: 0;
+        line-height: 0;
+    }
+
+    .ant-drawer-title {
+        font-size: var(--font-size-title);
         font-weight: 700;
+    }
+
+    .ant-drawer-body {
+        padding: 20px;
     }
 
     .ant-checkbox-group {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 12px;
+        padding: 12px 0 0 20px;
     }
 
     .ant-checkbox-wrapper {
         margin: 0;
         font-size: var(--font-size-body);
+        font-weight: 500;
+    }
+
+    .ant-checkbox-checked .ant-checkbox-inner,
+    .ant-checkbox-indeterminate .ant-checkbox-inner::after {
+        border-color: var(--color-primary);
+        background-color: var(--color-primary);
+    }
+
+    .ant-checkbox-disabled.ant-checkbox-checked .ant-checkbox-inner {
+        opacity: 0.4;
+
+        &::after {
+            border-color: var(--color-on-dark);
+        }
     }
 }

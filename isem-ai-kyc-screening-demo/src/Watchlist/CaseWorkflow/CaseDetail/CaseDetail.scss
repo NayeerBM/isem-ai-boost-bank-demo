@@ -4,9 +4,10 @@
 
 .case-detail {
     margin-right: 476px;
+    transition: margin 0.2s;
 
-    &.case-detail-wide {
-        margin-right: 77px;
+    &.case-detail-rail-open {
+        margin-right: 600px;
     }
 
     .maintenance-table.kyc-history-table {
@@ -83,7 +84,7 @@
 
 .case-cards {
     display: grid;
-    grid-template-columns: 1fr 130px;
+    grid-template-columns: minmax(0, 1fr) 130px;
     gap: 16px;
     margin-top: var(--space-4);
 }
@@ -102,7 +103,7 @@
 
 .case-info {
     display: grid;
-    grid-template-columns: 181px 189px 170px 1fr;
+    grid-template-columns: minmax(0, 181fr) minmax(0, 189fr) minmax(0, 170fr) minmax(0, 138fr);
     grid-template-rows: 60px 1fr;
     padding: 15px 19px;
 
@@ -113,6 +114,7 @@
 
     dd {
         margin: 4px 0 0;
+        overflow-wrap: anywhere;
     }
 }
 
@@ -663,65 +665,88 @@
     }
 }
 
-.case-rail {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    width: 76px;
-    padding: 20px 0;
-    overflow-y: auto;
+.case-rail.ant-layout-sider {
     border-left: 1px solid var(--color-border);
+    background: var(--color-surface);
 
-    > span {
+    .ant-layout-sider-children {
         display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px 0;
+        overflow: hidden auto;
     }
 
-    > span:last-child {
-        margin-top: auto;
+    .ant-menu {
+        width: 100%;
+        border: 0;
+        background: transparent;
     }
 
-    .ant-divider {
+    .ant-menu > .ant-menu-item,
+    .ant-menu > .ant-menu-submenu > .ant-menu-submenu-title {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 36px;
+        margin: 0 0 10px;
+        padding: 0 19px;
+        color: var(--color-text);
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 36px;
+
+        &::after,
+        .ant-menu-submenu-arrow {
+            display: none;
+        }
+    }
+
+    .ant-menu-item-selected {
+        background: transparent;
+
+        .case-rail-plain path {
+            stroke: var(--color-brand);
+        }
+    }
+
+    .ant-menu-item-disabled .case-rail-icon {
+        opacity: 0.4;
+    }
+
+    .ant-menu-item-divider {
         width: 36px;
-        min-width: 36px;
-        margin: 0;
+        margin: 0 19px 10px;
         border-color: var(--color-border);
+    }
+
+    .ant-menu-sub .ant-menu-item {
+        height: 28px;
+        margin-bottom: 4px;
     }
 }
 
-.case-rail-button.ant-btn {
+.case-rail .case-rail-icon.ant-menu-item-icon {
+    display: inline-flex;
     flex: none;
+    align-items: center;
+    justify-content: center;
     width: 36px;
     height: 36px;
-    padding: 0;
-    border: 0;
+    overflow: hidden;
     border-radius: 8px;
-
-    svg {
-        display: block;
-    }
+    line-height: 1;
 
     strong {
         font-size: 10px;
     }
 
-    &[disabled] {
-        opacity: 0.4;
-        pointer-events: none;
-    }
-
     &.case-rail-plain {
         background: var(--color-surface-muted);
-        color: var(--color-text);
-    }
-
-    &.case-rail-plain[aria-pressed="true"] path {
-        stroke: var(--color-brand);
     }
 
     &.case-rail-primary {
         background: var(--color-primary);
-        color: var(--color-on-dark);
     }
 
     &.case-rail-soft {
@@ -731,16 +756,55 @@
 
     &.case-rail-dark {
         background: var(--color-text);
-        color: var(--color-on-dark);
     }
+}
 
-    &.case-rail-toggle {
-        padding: 8px;
+.case-rail-toggle.ant-btn {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 8px 27px;
+    border: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body);
+
+    &:hover,
+    &:focus {
         background: transparent;
     }
 }
 
-.case-more-menu,
+.case-ai-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    > svg {
+        color: #2B70FF;
+    }
+
+    .case-ai-tag.ant-tag {
+        margin-left: auto;
+    }
+}
+
+.case-more-menu {
+    .ant-menu {
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+    }
+
+    .ant-menu-item {
+        height: 28px;
+        margin: 0;
+        font-size: var(--font-size-body);
+        line-height: 28px;
+        text-align: right;
+    }
+}
+
 .case-watchers {
     .ant-dropdown-menu {
         border: 1px solid var(--color-border);

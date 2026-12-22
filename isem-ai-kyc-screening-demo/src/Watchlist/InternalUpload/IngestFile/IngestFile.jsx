@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
-import { Button, Input, Modal, Select } from "antd";
+import { Button, Modal, Result, Select } from "antd";
 import DataTable from "../../../components/DataTable/DataTable";
-import { ModalCloseIcon, SearchIcon, UploadDoneIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
+import SearchInput from "../../../components/SearchInput";
+import { ModalCloseIcon, UploadDoneIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import TablePager from "../../../components/TablePager";
 import { PAGE_SIZES } from "../../../utils/pageSizes";
@@ -84,15 +85,11 @@ function ReviewTable({ rows, setRows, onBack, onConfirm }) {
                         </Button>
                     </div>
                 )}
-                <Input
-                    className="kyc-history-search"
-                    placeholder="Search"
+                <SearchInput
                     aria-label="Search duplicates"
-                    prefix={<SearchIcon />}
-                    allowClear
                     value={query}
-                    onChange={(event) => {
-                        setQuery(event.target.value);
+                    onSearch={(text) => {
+                        setQuery(text);
                         setPage(1);
                     }}
                 />
@@ -181,16 +178,20 @@ export default function IngestFile({ open, onDone, onClose }) {
                 onCancel={leave}
                 className="ingest-modal ingest-modal-done"
             >
-                <UploadDoneIcon />
-                <h2 className="batch-result-title">All Done!</h2>
-                <p className="ingest-summary">
-                    {DECISIONS.map((decision) => (
-                        <span key={decision}>
-                            {`${decision}: ${rows.filter((row) => row.decision === decision).length} record(s)`}
+                <Result
+                    icon={<UploadDoneIcon />}
+                    title="All Done!"
+                    subTitle={(
+                        <span className="ingest-summary">
+                            {DECISIONS.map((decision) => (
+                                <span key={decision}>
+                                    {`${decision}: ${rows.filter((row) => row.decision === decision).length} record(s)`}
+                                </span>
+                            ))}
                         </span>
-                    ))}
-                </p>
-                <Button type="primary" className="kyc-primary-button" onClick={leave}>Done</Button>
+                    )}
+                    extra={<Button type="primary" className="kyc-primary-button" onClick={leave}>Done</Button>}
+                />
             </Modal>
         </>
     );

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Breadcrumb, Button, Layout, Menu, Tooltip } from "antd";
+import { Badge, Breadcrumb, Button, Layout, Menu, Tooltip } from "antd";
 import { Link } from "react-router-dom";
 import logo from "../assets/images/logo.png";
 import {
@@ -101,8 +101,7 @@ function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
             <div className="app-header-actions">
                 <Tooltip title="Notification" placement="bottom">
                     <Button type="text" className="header-icon" aria-label="Notifications">
-                        <BellIcon />
-                        <span className="header-dot" />
+                        <Badge dot><BellIcon /></Badge>
                     </Button>
                 </Tooltip>
                 <Tooltip title="Messenger" placement="bottom">
@@ -113,9 +112,8 @@ function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
                         aria-expanded={chatOpen}
                         onClick={onChatToggle}
                     >
-                        <MessageIcon />
+                        <Badge dot className="header-badge-chat"><MessageIcon /></Badge>
                         <span className="header-ai">AI</span>
-                        <span className="header-dot header-dot-chat" />
                     </Button>
                 </Tooltip>
                 <MoreMenu currentPath={currentPath} />

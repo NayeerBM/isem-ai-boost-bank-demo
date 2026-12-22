@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Input, Modal } from "antd";
+import { Modal } from "antd";
 import DataTable from "../../../components/DataTable/DataTable";
-import { ModalCloseIcon, SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
+import SearchInput from "../../../components/SearchInput";
+import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import MatchChip from "../../../components/MatchChip";
 import SegmentTabs from "../../../components/SegmentTabs";
 import StackedTitle from "../../../components/StackedTitle";
@@ -76,14 +77,10 @@ export default function ViewComparison({ row, onClose }) {
             <SegmentTabs label="Comparison" items={TABS} value={tab} onChange={changeTab} />
             {data && tab !== "watchlist" && (
                 <div className="ingest-toolbar">
-                    <Input
-                        className="kyc-history-search"
-                        placeholder="Search"
+                    <SearchInput
                         aria-label="Search fields"
-                        prefix={<SearchIcon />}
-                        allowClear
                         value={query}
-                        onChange={(event) => setQuery(event.target.value)}
+                        onSearch={setQuery}
                     />
                 </div>
             )}

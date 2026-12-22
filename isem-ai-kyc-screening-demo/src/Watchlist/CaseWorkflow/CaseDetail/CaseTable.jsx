@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Input } from "antd";
 import DataTable from "../../../components/DataTable/DataTable";
-import { SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
+import SearchInput from "../../../components/SearchInput";
 import FilterModal from "../../../components/FilterModal/FilterModal";
 import TablePager from "../../../components/TablePager";
 import useLoading from "../../../hooks/useLoading";
@@ -58,14 +57,10 @@ export default function CaseTable({ name, columns, rows, action, selected, onSel
     return (
         <section className="case-block">
             <div className="kyc-history-actions batch-toolbar">
-                <Input
-                    className="kyc-history-search"
-                    placeholder="Search"
+                <SearchInput
                     aria-label={`Search ${name}`}
-                    prefix={<SearchIcon />}
-                    allowClear
                     value={query}
-                    onChange={(event) => change(setQuery)(event.target.value)}
+                    onSearch={change(setQuery)}
                 />
                 <FilterModal label={`Filter ${name}`} columns={filterColumns} value={filters} onChange={change(setFilters)} />
             </div>
