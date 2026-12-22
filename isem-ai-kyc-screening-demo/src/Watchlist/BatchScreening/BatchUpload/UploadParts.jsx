@@ -1,14 +1,14 @@
-import { Button, Radio, Result, Steps, Tooltip, Upload } from "antd";
+import { Button, Radio, Result, Steps, Tooltip } from "antd";
+import FileDrop from "../../../components/FileDrop";
 import DataTable from "../../../components/DataTable/DataTable";
 import {
-    DeleteIcon,
     InfoCircleIcon,
     StepDoneIcon,
     UploadDoneIcon,
     UploadErrorIcon,
-    UploadPicIcon,
 } from "../../../assets/SVGIcon/SVGLogo";
 import { column } from "../../../utils/tableColumns";
+import { TEMPLATE_NOTE } from "./uploadText";
 import "../../KycScreening/KycSearch/KycSearch.scss";
 import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
 import "../../KycScreening/KycHistory/KycHistory.scss";
@@ -68,46 +68,28 @@ export function UploadSection({ title, children, note }) {
     );
 }
 
-export function FileDrop({ files, onChange }) {
+export function UploadFileSection({ files, onChange }) {
     return (
-        <div className="kyc-upload batch-upload-files">
-            <Upload.Dragger
-                className="kyc-upload-drop"
-                accept=".xlsx"
-                multiple
-                showUploadList={false}
-                beforeUpload={(file) => {
-                    if (file.name.toLowerCase().endsWith(".xlsx")) {
-                        onChange((list) => [...list, file]);
-                    }
-                    return false;
-                }}
-            >
-                <div className="kyc-upload-content">
-                    <UploadPicIcon className="kyc-upload-pic" />
-                    <div className="kyc-upload-text">
-                        <strong>Upload File</strong>
-                        <span>Drop or Select your files here</span>
-                        <small>Only .xlsx format is allowed</small>
-                    </div>
-                </div>
-            </Upload.Dragger>
-            <ul className="kyc-upload-list">
-                {files.map((file) => (
-                    <li key={file.uid}>
-                        <span>{file.name}</span>
-                        <Button
-                            type="text"
-                            className="kyc-upload-delete"
-                            aria-label={`Remove ${file.name}`}
-                            onClick={() => onChange((list) => list.filter((item) => item.uid !== file.uid))}
-                        >
-                            <DeleteIcon />
-                        </Button>
-                    </li>
-                ))}
-            </ul>
-        </div>
+        <UploadSection
+            title="Upload File"
+            note={(
+                <>
+                    Data uploaded must be in specific format for the upload process to be completed.
+                    Large file size will require more time to be processed.
+                    <br />
+                    <br />
+                    {TEMPLATE_NOTE}
+                </>
+            )}
+        >
+            <FileDrop
+                className="batch-upload-files"
+                files={files}
+                formats={[".xlsx"]}
+                hint="Only .xlsx format is allowed"
+                onChange={onChange}
+            />
+        </UploadSection>
     );
 }
 

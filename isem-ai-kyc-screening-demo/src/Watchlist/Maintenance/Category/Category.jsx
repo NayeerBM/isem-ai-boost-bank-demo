@@ -1,17 +1,17 @@
 import { useState } from "react";
 import { Button, message } from "antd";
 import SearchInput from "../../../components/SearchInput";
-import { BackArrowIcon, RowDeleteIcon, RowEditIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import LinkButton from "../../../components/LinkButton";
+import PagedTable from "../../../components/PagedTable";
+import BatchConfirmModal from "../../BatchScreening/BatchConfirmModal";
+import CategoryForm from "./CategoryForm";
 import useLoading from "../../../hooks/useLoading";
+import { BackArrowIcon, RowDeleteIcon, RowEditIcon } from "../../../assets/SVGIcon/SVGLogo";
 import { MAINTENANCE_PATH } from "../../../routePaths";
 import { searchRows } from "../../../utils/searchRows";
 import { actionColumn, column } from "../../../utils/tableColumns";
-import BatchConfirmModal from "../../BatchScreening/BatchConfirmModal";
-import PagedTable from "../PagedTable";
 import { getCategories, removeCategory } from "../maintenanceData";
-import CategoryForm from "./CategoryForm";
 
 const COLUMNS = [
     column("number", "Filtering No.", 268),

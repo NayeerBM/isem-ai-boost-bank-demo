@@ -1,19 +1,18 @@
 import { useState } from "react";
-import { Button, Checkbox, message, Modal, Select, Tag, Tooltip } from "antd";
-import { HeadlineLinkIcon, InfoCircleIcon, ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { Button, Checkbox, message, Select, Tag, Tooltip } from "antd";
+import AppModal from "../../../components/AppModal";
 import RichText from "../../../components/RichText/RichText";
+import RecordTable from "../../../components/RecordTable";
+import { HeadlineLinkIcon, InfoCircleIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { toOptions } from "../../../utils/toOptions";
 import { plainText } from "../../../utils/plainText";
 import { column } from "../../../utils/tableColumns";
-import RecordTable from "../../../components/RecordTable";
 import { getHeadlines } from "../caseWorkflowData";
-import "../../InternalUpload/IngestFile/IngestFile.scss";
 
 const DECISIONS = ["Approve", "Reject", "Escalate"];
 const LEVELS = ["Level 1", "Level 2", "Level 3"];
 const USERS = ["abdullah", "aisyah", "kumar"];
 const LOCATIONS = ["Shah Alam", "Kuala Lumpur", "Singapore"];
-
-const toOptions = (list) => list.map((value) => ({ value, label: value }));
 
 function InfoRow({ label, value }) {
     return (
@@ -21,22 +20,6 @@ function InfoRow({ label, value }) {
             <dt>{label}</dt>
             <dd>{value}</dd>
         </div>
-    );
-}
-
-function CaseModal({ width = 500, children, ...props }) {
-    return (
-        <Modal
-            width={width}
-            centered
-            destroyOnClose
-            footer={null}
-            closeIcon={<ModalCloseIcon />}
-            className="ingest-modal"
-            {...props}
-        >
-            {children}
-        </Modal>
     );
 }
 
@@ -131,9 +114,9 @@ function DecisionSteps({ onApply, onClose }) {
 
 export function DecisionModal({ open, onApply, onClose }) {
     return (
-        <CaseModal open={open} title="Case Decision" onCancel={onClose} className="ingest-modal case-decision-modal">
+        <AppModal destroyOnClose open={open} title="Case Decision" onCancel={onClose} className="case-decision-modal">
             <DecisionSteps onApply={onApply} onClose={onClose} />
-        </CaseModal>
+        </AppModal>
     );
 }
 
@@ -186,15 +169,15 @@ function AssignForm({ action, record, onApply }) {
 
 export function AssignModal({ action, record, onApply, onClose }) {
     return (
-        <CaseModal open={Boolean(action)} title={`${action ?? ""} Case`} width={670} onCancel={onClose}>
+        <AppModal destroyOnClose open={Boolean(action)} title={`${action ?? ""} Case`} width={670} onCancel={onClose}>
             {action && <AssignForm action={action} record={record} onApply={onApply} />}
-        </CaseModal>
+        </AppModal>
     );
 }
 
 export function CaseDetailsModal({ row, name, onClose }) {
     return (
-        <CaseModal open={Boolean(row)} title="Case Details" width={1010} onCancel={onClose}>
+        <AppModal destroyOnClose open={Boolean(row)} title="Case Details" width={1010} onCancel={onClose}>
             {row && (
                 <>
                     <h2 className="case-modal-title">{row.caseId}</h2>
@@ -205,7 +188,7 @@ export function CaseDetailsModal({ row, name, onClose }) {
                     </dl>
                 </>
             )}
-        </CaseModal>
+        </AppModal>
     );
 }
 
@@ -224,8 +207,8 @@ const HEADLINE_COLUMNS = [
 
 export function HeadlineModal({ match, onClose }) {
     return (
-        <CaseModal open={Boolean(match)} title="Headline Details" width={1010} onCancel={onClose}>
+        <AppModal destroyOnClose open={Boolean(match)} title="Headline Details" width={1010} onCancel={onClose}>
             {match && <RecordTable name="headlines" columns={HEADLINE_COLUMNS} rows={getHeadlines(match)} />}
-        </CaseModal>
+        </AppModal>
     );
 }

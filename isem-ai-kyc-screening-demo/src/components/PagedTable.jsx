@@ -1,10 +1,10 @@
-import DataTable from "../../components/DataTable/DataTable";
 import { useState } from "react";
-import TablePager from "../../components/TablePager";
-import { PAGE_SIZES } from "../../utils/pageSizes";
-import "../KycScreening/KycHistory/KycHistory.scss";
-import "../BatchScreening/BatchScreening.scss";
-import "./Maintenance.scss";
+import DataTable from "./DataTable/DataTable";
+import TablePager from "./TablePager";
+import { PAGE_SIZES } from "../utils/pageSizes";
+import "../Watchlist/KycScreening/KycHistory/KycHistory.scss";
+import "../Watchlist/BatchScreening/BatchScreening.scss";
+import "../Watchlist/Maintenance/Maintenance.scss";
 
 export default function PagedTable({ rows, className = "", ...props }) {
     const [page, setPage] = useState(1);

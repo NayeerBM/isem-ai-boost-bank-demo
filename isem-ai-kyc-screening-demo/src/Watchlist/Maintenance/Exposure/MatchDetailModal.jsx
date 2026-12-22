@@ -1,7 +1,5 @@
-import { Modal } from "antd";
-import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
+import AppModal from "../../../components/AppModal";
 import MatchChip from "../../../components/MatchChip";
-import "../../InternalUpload/IngestFile/IngestFile.scss";
 
 const FIELDS = [
     ["source", "Info Source"],
@@ -20,15 +18,11 @@ const FIELDS = [
 
 export default function MatchDetailModal({ row, onClose }) {
     return (
-        <Modal
+        <AppModal
             open={Boolean(row)}
             title="Match Record"
             width={670}
-            centered
-            footer={null}
-            closeIcon={<ModalCloseIcon />}
             onCancel={onClose}
-            className="ingest-modal"
         >
             {row && (
                 <dl className="case-modal-info">
@@ -40,6 +34,6 @@ export default function MatchDetailModal({ row, onClose }) {
                     ))}
                 </dl>
             )}
-        </Modal>
+        </AppModal>
     );
 }

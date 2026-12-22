@@ -1,14 +1,19 @@
 import { useState } from "react";
-import { Button, Collapse, DatePicker, Image, Input, Popover, Select, Switch, Upload } from "antd";
+import { Button, Collapse, DatePicker, Image, Input, Popover, Select, Switch } from "antd";
+import { useNavigate } from "react-router-dom";
+import FileDrop from "../../../components/FileDrop";
+import { ACTION_DELAY } from "../../../hooks/useLoading";
 import {
     CancelIcon,
-    DeleteIcon,
     InfoCircleIcon,
     PlusIcon,
     SettingConfigIcon,
     SubtractIcon,
-    UploadPicIcon,
 } from "../../../assets/SVGIcon/SVGLogo";
+import samplePassport from "../../../assets/images/sample-passport.png";
+import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
+import { toOptions } from "../../../utils/toOptions";
+import { withQuery } from "../../../utils/withQuery";
 import {
     COUNT_OPTIONS,
     COUNTRY_OPTIONS,
@@ -24,11 +29,6 @@ import {
     SANCTION_COUNTRY_OPTIONS,
     SPECIAL_INTEREST_OPTIONS,
 } from "../kycScreeningData";
-import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
-import { useNavigate } from "react-router-dom";
-import { ACTION_DELAY } from "../../../hooks/useLoading";
-import { withQuery } from "../../../utils/withQuery";
-import samplePassport from "../../../assets/images/sample-passport.png";
 import "./KycSearch.scss";
 
 function Field({ id, label, children, ...inputProps }) {
@@ -52,7 +52,7 @@ function SelectField({ id, label, options, multiple, ...props }) {
                 maxTagCount="responsive"
                 showArrow
                 showSearch
-                options={options.map((value) => ({ value, label: value }))}
+                options={toOptions(options)}
                 {...props}
             />
         </Field>
@@ -216,42 +216,12 @@ function CategoryFilterFields() {
 function SearchImageUpload() {
     const [files, setFiles] = useState(SAMPLE_ATTACHMENTS);
     return (
-        <div className="kyc-upload">
-            <Upload.Dragger
-                className="kyc-upload-drop"
-                accept=".jpg,.jpeg,.png"
-                multiple
-                showUploadList={false}
-                beforeUpload={(file) => {
-                    setFiles((list) => [...list, file.name]);
-                    return false;
-                }}
-            >
-                <div className="kyc-upload-content">
-                    <UploadPicIcon className="kyc-upload-pic" />
-                    <div className="kyc-upload-text">
-                        <strong>Upload File</strong>
-                        <span>Drop or Select your files here</span>
-                        <small>Formats allowed are .jpg, .jpeg, .png</small>
-                    </div>
-                </div>
-            </Upload.Dragger>
-            <ul className="kyc-upload-list">
-                {files.map((name, index) => (
-                    <li key={`${name}-${index}`}>
-                        <span>{name}</span>
-                        <Button
-                            type="text"
-                            className="kyc-upload-delete"
-                            aria-label={`Remove ${name}`}
-                            onClick={() => setFiles((list) => list.filter((_, i) => i !== index))}
-                        >
-                            <DeleteIcon />
-                        </Button>
-                    </li>
-                ))}
-            </ul>
-        </div>
+        <FileDrop
+            files={files}
+            formats={[".jpg", ".jpeg", ".png"]}
+            hint="Formats allowed are .jpg, .jpeg, .png"
+            onChange={setFiles}
+        />
     );
 }
 

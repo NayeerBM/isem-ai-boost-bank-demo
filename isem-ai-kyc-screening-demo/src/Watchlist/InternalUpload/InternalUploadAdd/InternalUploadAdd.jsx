@@ -2,22 +2,22 @@ import { useState } from "react";
 import { Button, message, Select } from "antd";
 import { useNavigate } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
-import { ACTION_DELAY } from "../../../hooks/useLoading";
-import { INTERNAL_UPLOAD_PATH } from "../../../routePaths";
 import {
     ChoiceGroup,
     DoneCard,
     ErrorCard,
-    FileDrop,
     StepProgress,
+    UploadFileSection,
     UploadSection,
 } from "../../BatchScreening/BatchUpload/UploadParts";
+import { ACTION_DELAY } from "../../../hooks/useLoading";
+import { INTERNAL_UPLOAD_PATH } from "../../../routePaths";
+import { toOptions } from "../../../utils/toOptions";
+import { TEMPLATE_NOTE, UPLOAD_STEPS } from "../../BatchScreening/BatchUpload/uploadText";
 import { dropBadFiles, findFileErrors } from "../../BatchScreening/BatchUpload/uploadCheck";
 import { addUploads, SOURCE_OPTIONS } from "../internalUploadData";
 
-const STEPS = ["Upload Type", "Upload File", "Validation"];
 const OUTPUT_TYPES = ["Database", "Scan"];
-const TEMPLATE_NOTE = "Template file is downloadable on the overview page.";
 
 export default function InternalUploadAdd() {
     const navigate = useNavigate();
@@ -59,7 +59,7 @@ export default function InternalUploadAdd() {
 
     return (
         <div className="batch-upload">
-            <StepProgress steps={STEPS} step={step} />
+            <StepProgress steps={UPLOAD_STEPS} step={step} />
 
             {step === 0 && (
                 <>
@@ -75,7 +75,7 @@ export default function InternalUploadAdd() {
                                 popupClassName="kyc-select-dropdown"
                                 placeholder="Please Select"
                                 allowClear
-                                options={SOURCE_OPTIONS.map((value) => ({ value, label: value }))}
+                                options={toOptions(SOURCE_OPTIONS)}
                                 value={source}
                                 onChange={setSource}
                             />
@@ -91,20 +91,7 @@ export default function InternalUploadAdd() {
 
             {step === 1 && (
                 <>
-                    <UploadSection
-                        title="Upload File"
-                        note={(
-                            <>
-                                Data uploaded must be in specific format for the upload process to be completed.
-                                Large file size will require more time to be processed.
-                                <br />
-                                <br />
-                                {TEMPLATE_NOTE}
-                            </>
-                        )}
-                    >
-                        <FileDrop files={files} onChange={setFiles} />
-                    </UploadSection>
+                    <UploadFileSection files={files} onChange={setFiles} />
                     <div className="batch-upload-buttons">
                         <Button className="kyc-secondary-button" onClick={() => setStep(0)}>Back</Button>
                         <Button type="primary" className="kyc-primary-button" loading={saving} onClick={save}>Upload</Button>

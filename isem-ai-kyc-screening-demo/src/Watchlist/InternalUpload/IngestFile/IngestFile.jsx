@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { Button, Modal, Result, Select } from "antd";
+import AppModal from "../../../components/AppModal";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
-import { ModalCloseIcon, UploadDoneIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import TablePager from "../../../components/TablePager";
+import ViewComparison from "./ViewComparison";
+import { ModalCloseIcon, UploadDoneIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { toOptions } from "../../../utils/toOptions";
 import { PAGE_SIZES } from "../../../utils/pageSizes";
 import { searchRows } from "../../../utils/searchRows";
 import { column } from "../../../utils/tableColumns";
-import ViewComparison from "./ViewComparison";
 import { DECISIONS, getDuplicates } from "./duplicateData";
 import "../../KycScreening/UboMatchSelection/UboConfirmModal.scss";
 import "../../BatchScreening/BatchConfirmModal.scss";
@@ -16,8 +18,6 @@ import "../../BatchScreening/BatchScreening.scss";
 import "./IngestFile.scss";
 
 const SEARCH_KEYS = ["existingUid", "existingName", "newUid", "newName"];
-
-const ROUND_CLOSE = <ModalCloseIcon />;
 
 function ReviewTable({ rows, setRows, onBack, onConfirm }) {
     const [query, setQuery] = useState("");
@@ -58,7 +58,7 @@ function ReviewTable({ rows, setRows, onBack, onConfirm }) {
                 <Select
                     className="ingest-decision"
                     aria-label={`Action for ${row.existingUid}`}
-                    options={DECISIONS.map((value) => ({ value, label: value }))}
+                    options={toOptions(DECISIONS)}
                     value={decision}
                     onChange={(value) => decide([row.key], value)}
                 />
@@ -79,7 +79,7 @@ function ReviewTable({ rows, setRows, onBack, onConfirm }) {
                             ))}
                         </div>
                         <Button type="text" className="ingest-bulk-clear" aria-label="Clear selection" onClick={() => setSelected([])}>
-                            {ROUND_CLOSE}
+                            <ModalCloseIcon />
                         </Button>
                     </div>
                 )}
@@ -153,28 +153,21 @@ export default function IngestFile({ open, onDone, onClose }) {
                 </div>
             </Modal>
 
-            <Modal
+            <AppModal
                 open={open && step === "review"}
                 title="Ingest File"
                 width={1010}
-                centered
-                footer={null}
-                closeIcon={ROUND_CLOSE}
                 onCancel={onClose}
-                className="ingest-modal"
             >
                 <ReviewTable rows={rows} setRows={setRows} onBack={() => setStep("ask")} onConfirm={finish} />
-            </Modal>
+            </AppModal>
 
-            <Modal
+            <AppModal
                 open={open && step === "done"}
                 title="Ingest File"
                 width={670}
-                centered
-                footer={null}
-                closeIcon={ROUND_CLOSE}
                 onCancel={leave}
-                className="ingest-modal ingest-modal-done"
+                className="ingest-modal-done"
             >
                 <Result
                     icon={<UploadDoneIcon />}
@@ -190,7 +183,7 @@ export default function IngestFile({ open, onDone, onClose }) {
                     )}
                     extra={<Button type="primary" className="kyc-primary-button" onClick={leave}>Done</Button>}
                 />
-            </Modal>
+            </AppModal>
         </>
     );
 }

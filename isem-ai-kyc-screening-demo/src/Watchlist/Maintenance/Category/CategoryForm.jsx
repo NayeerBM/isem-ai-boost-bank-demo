@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Button, Input, InputNumber, message, Modal, Select, Switch } from "antd";
-import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import { DoneCard, StepProgress, UploadSection } from "../../BatchScreening/BatchUpload/UploadParts";
 import { ACTION_DELAY } from "../../../hooks/useLoading";
+import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { toOptions } from "../../../utils/toOptions";
 import { ALL_PEP, ALL_SIC, PEP_LIST, SANCTION_LIST, saveCategory, SIC_LIST } from "../maintenanceData";
 import "../../KycScreening/UboMatchSelection/UboConfirmModal.scss";
 
@@ -26,7 +27,7 @@ function MultiSelect({ id, label, options, ...props }) {
                 allowClear
                 placeholder="Please Select"
                 clearIcon={<ModalCloseIcon />}
-                options={options.map((value) => ({ value, label: value }))}
+                options={toOptions(options)}
                 {...props}
             />
         </div>

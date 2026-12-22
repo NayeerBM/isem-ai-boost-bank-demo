@@ -1,14 +1,13 @@
 import { useState } from "react";
-import { Button, Modal } from "antd";
-import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { Button } from "antd";
+import AppModal from "../../../components/AppModal";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
+import UboConfirmModal from "../../KycScreening/UboMatchSelection/UboConfirmModal";
+import DocumentTypeCard from "../../Ubo/DocumentTypeCard";
 import { searchRows } from "../../../utils/searchRows";
 import { column } from "../../../utils/tableColumns";
 import { DOCUMENT_TYPES, findMatches } from "../../KycScreening/kycScreeningData";
-import UboConfirmModal from "../../KycScreening/UboMatchSelection/UboConfirmModal";
-import DocumentTypeCard from "../../Ubo/DocumentTypeCard";
-import "../../InternalUpload/IngestFile/IngestFile.scss";
 
 const COLUMNS = [
     column("source", "Info Source", 306, { render: (source) => <span className="ubo-match-source">{source}</span> }),
@@ -76,18 +75,15 @@ function CheckingForm({ record, onProceed }) {
 
 export default function UboCheckingModal({ open, record, onProceed, onClose }) {
     return (
-        <Modal
+        <AppModal
             open={open}
             title="UBO Checking"
             width={1010}
-            centered
             destroyOnClose
-            footer={null}
-            closeIcon={<ModalCloseIcon />}
             onCancel={onClose}
-            className="ingest-modal ubo-checking-modal"
+            className="ubo-checking-modal"
         >
             <CheckingForm record={record} onProceed={onProceed} />
-        </Modal>
+        </AppModal>
     );
 }

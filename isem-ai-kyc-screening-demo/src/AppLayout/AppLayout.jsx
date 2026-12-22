@@ -1,6 +1,9 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Badge, Breadcrumb, Button, Layout, Menu, Tooltip } from "antd";
 import { Link, useLocation } from "react-router-dom";
+import Chatbot from "./Chatbot/Chatbot";
+import MoreMenu from "./HeaderMenus/MoreMenu";
+import UserMenu from "./HeaderMenus/UserMenu";
 import logo from "../assets/images/logo.png";
 import {
     BellIcon,
@@ -9,9 +12,6 @@ import {
     SidebarCollapseIcon,
 } from "../assets/SVGIcon/SVGLogo";
 import { KYC_SCREENING_PATH } from "../routePaths";
-import Chatbot from "./Chatbot/Chatbot";
-import MoreMenu from "./HeaderMenus/MoreMenu";
-import UserMenu from "./HeaderMenus/UserMenu";
 import { findGroup, MENU } from "./menuData";
 import "./AppLayout.scss";
 
@@ -22,7 +22,7 @@ function Sidebar({ currentPath, collapsed, onCollapsedChange }) {
     const activeGroup = findGroup(currentPath)?.label ?? null;
     const [opened, setOpened] = useState(null);
     const defaultKeys = !collapsed && activeGroup ? [activeGroup] : [];
-    const openKeys = opened?.path === currentPath && opened.collapsed === collapsed ? opened.keys : defaultKeys;
+    const openKeys = opened && opened.path === currentPath && opened.collapsed === collapsed ? opened.keys : defaultKeys;
 
     const items = MENU.map(({ label, Icon, children, chevron = true }) => {
         const active = label === activeGroup;

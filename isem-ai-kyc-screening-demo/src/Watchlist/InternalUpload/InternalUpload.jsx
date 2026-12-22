@@ -1,9 +1,19 @@
 import { useState } from "react";
-import { Button, message, Tag, Tooltip } from "antd";
-import DataTable from "../../components/DataTable/DataTable";
-import SearchInput from "../../components/SearchInput";
+import { Button, message, Tooltip } from "antd";
 import { FileSyncOutlined } from "@ant-design/icons";
 import { useSearchParams } from "react-router-dom";
+import StatusTag from "../../components/StatusTag";
+import ToolButton from "../../components/ToolButton";
+import DataTable from "../../components/DataTable/DataTable";
+import SearchInput from "../../components/SearchInput";
+import ActionButton from "../../components/ActionButton";
+import FilterModal from "../../components/FilterModal/FilterModal";
+import LinkButton from "../../components/LinkButton";
+import TablePager from "../../components/TablePager";
+import BatchConfirmModal from "../BatchScreening/BatchConfirmModal";
+import IngestFile from "./IngestFile/IngestFile";
+import useLoading from "../../hooks/useLoading";
+import useTable from "../../hooks/useTable";
 import {
     BatchArchiveToolIcon,
     BatchUploadIcon,
@@ -12,17 +22,9 @@ import {
     RowArchiveIcon,
     TemplateDocumentIcon,
 } from "../../assets/SVGIcon/SVGLogo";
-import ActionButton from "../../components/ActionButton";
-import FilterModal from "../../components/FilterModal/FilterModal";
-import LinkButton from "../../components/LinkButton";
-import TablePager from "../../components/TablePager";
-import useLoading from "../../hooks/useLoading";
-import useTable from "../../hooks/useTable";
 import { INTERNAL_UPLOAD_ADD_PATH } from "../../routePaths";
 import { downloadFile } from "../../utils/downloadFile";
 import { actionColumn, column, toFilterColumns } from "../../utils/tableColumns";
-import BatchConfirmModal from "../BatchScreening/BatchConfirmModal";
-import IngestFile from "./IngestFile/IngestFile";
 import {
     archiveUpload,
     getUploads,
@@ -44,11 +46,7 @@ const COLUMNS = [
     column("fileSize", "File Size (Bytes)", 133, { type: "Number" }),
     column("uploadedDate", "Uploaded Date", 134, { type: "Date" }),
     column("uploadedBy", "Uploaded by", 133),
-    column("status", "Status", 133, {
-        render: (status) => (
-            <Tag className={`batch-status batch-status-${status.toLowerCase().replace(" ", "-")}`}>{status}</Tag>
-        ),
-    }),
+    column("status", "Status", 133, { render: (status) => <StatusTag status={status} /> }),
 ];
 const FILTER_COLUMNS = toFilterColumns(COLUMNS);
 
@@ -140,25 +138,22 @@ export default function InternalUpload() {
             <div className="kyc-history-actions batch-toolbar">
                 <SearchInput aria-label="Search uploads" {...searchProps} />
                 <FilterModal label="Filter uploads" {...filterProps} />
-                <Tooltip title={archived ? "Hide Archived" : "Show Archived"}>
-                    <Button
-                        className={`kyc-history-filter batch-tool${archived ? " batch-tool-active" : ""}`}
-                        aria-label={archived ? "Hide archived uploads" : "Show archived uploads"}
-                        aria-pressed={archived}
-                        onClick={toggleArchived}
-                    >
-                        <BatchArchiveToolIcon />
-                    </Button>
-                </Tooltip>
-                <Tooltip title="Download Template">
-                    <Button
-                        className="kyc-history-filter batch-tool"
-                        aria-label="Download template"
-                        onClick={() => downloadFile("internal_upload_template.csv", `${TEMPLATE_HEADER}\n`)}
-                    >
-                        <TemplateDocumentIcon />
-                    </Button>
-                </Tooltip>
+                <ToolButton
+                    label={archived ? "Hide archived uploads" : "Show archived uploads"}
+                    tip={archived ? "Hide Archived" : "Show Archived"}
+                    active={archived}
+                    aria-pressed={archived}
+                    onClick={toggleArchived}
+                >
+                    <BatchArchiveToolIcon />
+                </ToolButton>
+                <ToolButton
+                    label="Download template"
+                    tip="Download Template"
+                    onClick={() => downloadFile("internal_upload_template.csv", `${TEMPLATE_HEADER}\n`)}
+                >
+                    <TemplateDocumentIcon />
+                </ToolButton>
                 <Tooltip title="Database Import">
                     <span className="internal-import">
                         <Button

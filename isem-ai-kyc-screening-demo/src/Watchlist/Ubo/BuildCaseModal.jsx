@@ -1,15 +1,14 @@
 import { useState } from "react";
-import { Button, Modal, Radio } from "antd";
+import { Button, Radio } from "antd";
 import { useNavigate } from "react-router-dom";
-import { ModalCloseIcon } from "../../assets/SVGIcon/SVGLogo";
+import AppModal from "../../components/AppModal";
 import SearchInput from "../../components/SearchInput";
+import PeopleTables from "./PeopleTables";
 import { CASE_DETAIL_PATH } from "../../routePaths";
 import { withQuery } from "../../utils/withQuery";
 import { addCase } from "../CaseWorkflow/caseWorkflowData";
-import PeopleTables from "./PeopleTables";
 import { getPeople } from "./uboData";
 import "../BatchScreening/BatchUpload/BatchUpload.scss";
-import "../InternalUpload/IngestFile/IngestFile.scss";
 import "./Ubo.scss";
 
 const SUBJECTS = [{ value: "company", label: "This Company" }, { value: "entity", label: "Individual Entity" }];
@@ -75,21 +74,18 @@ export default function BuildCaseModal({ open, record, person, ubo, onClose }) {
     };
 
     return (
-        <Modal
+        <AppModal
             open={open}
             title="Build Case"
             width={choosing ? 500 : 1010}
-            centered
             destroyOnClose
-            footer={null}
-            closeIcon={<ModalCloseIcon />}
             onCancel={onClose}
             afterClose={() => setEntity(false)}
-            className="ingest-modal ubo-build-modal"
+            className="ubo-build-modal"
         >
             {choosing
                 ? <SubjectStep onNext={(subject) => (subject === "entity" ? setEntity(true) : build({ name: record.name, ubo }))} />
                 : <EntityStep record={record} person={person} onBack={ubo && (() => setEntity(false))} onBuild={build} />}
-        </Modal>
+        </AppModal>
     );
 }

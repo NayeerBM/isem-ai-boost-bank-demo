@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Button, Modal } from "antd";
-import { ConfirmAlertIcon, ModalCloseIcon } from "../../assets/SVGIcon/SVGLogo";
+import { Button } from "antd";
+import AppModal from "../../components/AppModal";
 import SearchInput from "../../components/SearchInput";
 import { StepProgress } from "../BatchScreening/BatchUpload/UploadParts";
 import PeopleTables from "./PeopleTables";
+import { ConfirmAlertIcon } from "../../assets/SVGIcon/SVGLogo";
 import { getPeople } from "./uboData";
-import "../InternalUpload/IngestFile/IngestFile.scss";
 import "./Ubo.scss";
 
 const getSteps = (step) => [step ? "Directors & Officers" : "Select Record", "Preview", "Confirmation"];
@@ -67,18 +67,15 @@ function ScreeningSteps({ record, toCase, onProceed }) {
 
 export default function NameScreeningModal({ open, onClose, ...props }) {
     return (
-        <Modal
+        <AppModal
             open={open}
             title="Name Screening"
             width={1010}
-            centered
             destroyOnClose
-            footer={null}
-            closeIcon={<ModalCloseIcon />}
             onCancel={onClose}
-            className="ingest-modal ubo-screening-modal"
+            className="ubo-screening-modal"
         >
             <ScreeningSteps {...props} />
-        </Modal>
+        </AppModal>
     );
 }

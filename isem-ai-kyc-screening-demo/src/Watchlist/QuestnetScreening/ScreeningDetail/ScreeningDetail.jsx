@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { Button, Empty } from "antd";
+import { useSearchParams } from "react-router-dom";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
-import { useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
+import FilterModal from "../../../components/FilterModal/FilterModal";
+import SegmentTabs from "../../../components/SegmentTabs";
 import useLoading from "../../../hooks/useLoading";
 import { QUESTNET_SCREENING_PATH } from "../../../routePaths";
 import { filterRows } from "../../../utils/filterRows";
 import { searchRows } from "../../../utils/searchRows";
 import { tooltipColumn } from "../../../utils/tableColumns";
-import FilterModal from "../../../components/FilterModal/FilterModal";
 import {
     DETAIL_TABS,
     findScreening,
@@ -19,7 +20,6 @@ import {
 } from "../questnetScreeningData";
 import "../../KycScreening/KycHistory/KycHistory.scss";
 import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
-import SegmentTabs from "../../../components/SegmentTabs";
 import "./ScreeningDetail.scss";
 
 const DATE = /^\d{2}-\d{2}-\d{4}$/;

@@ -1,16 +1,16 @@
 import { useMemo, useState } from "react";
 import { Tag, Tooltip } from "antd";
-import { FileDownloadIcon, InfoCircleIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import SegmentTabs from "../../../components/SegmentTabs";
-import { downloadFile } from "../../../utils/downloadFile";
-import { chipColumn, column, stackedColumn } from "../../../utils/tableColumns";
-import MatchDetailModal from "../../Maintenance/Exposure/MatchDetailModal";
-import { getMatches } from "../../Maintenance/maintenanceData";
-import { getAdverseMedia, getHistory, getKyc, getModuleCases, getRedFlagRows, KYC_TABS } from "../caseWorkflowData";
 import RecordTable from "../../../components/RecordTable";
+import MatchDetailModal from "../../Maintenance/Exposure/MatchDetailModal";
 import { CaseDetailsModal, HeadlineModal } from "./CaseModals";
 import HistoryChart from "./HistoryChart";
+import { FileDownloadIcon, InfoCircleIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { downloadFile } from "../../../utils/downloadFile";
+import { chipColumn, column, stackedColumn } from "../../../utils/tableColumns";
+import { getMatches } from "../../Maintenance/maintenanceData";
+import { getAdverseMedia, getHistory, getKyc, getModuleCases, getRedFlagRows, KYC_TABS } from "../caseWorkflowData";
 
 const tag = (value) => <Tag className={`case-tag case-tag-${value.toLowerCase().replace(" ", "-")}`}>{value}</Tag>;
 

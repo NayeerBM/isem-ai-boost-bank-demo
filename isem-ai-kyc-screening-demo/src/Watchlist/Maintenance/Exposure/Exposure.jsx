@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { Button, Input, message } from "antd";
 import SearchInput from "../../../components/SearchInput";
-import { RowEditIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import LinkButton from "../../../components/LinkButton";
+import PagedTable from "../../../components/PagedTable";
+import { DoneCard, StepProgress } from "../../BatchScreening/BatchUpload/UploadParts";
+import MatchDetailModal from "./MatchDetailModal";
+import UpdateRecordModal from "./UpdateRecordModal";
 import useLoading, { ACTION_DELAY } from "../../../hooks/useLoading";
+import { RowEditIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import { MAINTENANCE_PATH } from "../../../routePaths";
 import { searchRows } from "../../../utils/searchRows";
 import { actionColumn, chipColumn, column, stackedColumn } from "../../../utils/tableColumns";
-import { DoneCard, StepProgress } from "../../BatchScreening/BatchUpload/UploadParts";
-import PagedTable from "../PagedTable";
 import { findCases, getMatches, getRedFlags, updateMatch } from "../maintenanceData";
-import MatchDetailModal from "./MatchDetailModal";
-import UpdateRecordModal from "./UpdateRecordModal";
 
 const STEPS = ["Search Record", "Update Record", "Validation"];
 

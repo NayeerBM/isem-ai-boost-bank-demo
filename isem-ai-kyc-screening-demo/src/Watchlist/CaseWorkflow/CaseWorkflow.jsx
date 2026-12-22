@@ -1,8 +1,16 @@
 import { useState } from "react";
-import { Button, Checkbox, Drawer, message, Tooltip } from "antd";
+import { Checkbox, Drawer, message, Tooltip } from "antd";
+import { useSearchParams } from "react-router-dom";
+import ToolButton from "../../components/ToolButton";
 import DataTable from "../../components/DataTable/DataTable";
 import SearchInput from "../../components/SearchInput";
-import { useSearchParams } from "react-router-dom";
+import ActionButton from "../../components/ActionButton";
+import FilterModal from "../../components/FilterModal/FilterModal";
+import SegmentTabs from "../../components/SegmentTabs";
+import StackedTitle from "../../components/StackedTitle";
+import TablePager from "../../components/TablePager";
+import useLoading from "../../hooks/useLoading";
+import useTable from "../../hooks/useTable";
 import {
     ClosedCaseIcon,
     ColumnsIcon,
@@ -11,13 +19,6 @@ import {
     ModalCloseIcon,
     RowEditIcon,
 } from "../../assets/SVGIcon/SVGLogo";
-import ActionButton from "../../components/ActionButton";
-import FilterModal from "../../components/FilterModal/FilterModal";
-import SegmentTabs from "../../components/SegmentTabs";
-import StackedTitle from "../../components/StackedTitle";
-import TablePager from "../../components/TablePager";
-import useLoading from "../../hooks/useLoading";
-import useTable from "../../hooks/useTable";
 import { CASE_DETAIL_PATH } from "../../routePaths";
 import { downloadFile } from "../../utils/downloadFile";
 import { actionColumn, column, stackedColumn, toFilterColumns } from "../../utils/tableColumns";
@@ -96,31 +97,29 @@ export default function CaseWorkflow() {
             <div className="kyc-history-actions batch-toolbar">
                 <SearchInput aria-label="Search cases" {...searchProps} />
                 <FilterModal label="Filter cases" {...filterProps} />
-                <Tooltip title="Show/Hide Columns">
-                    <Button
-                        className={`kyc-history-filter batch-tool${shown.length < COLUMNS.length ? " batch-tool-active" : ""}`}
-                        aria-label="Show or hide columns"
-                        onClick={() => setColumnsOpen(true)}
-                    >
-                        <ColumnsIcon />
-                    </Button>
-                </Tooltip>
-                <Tooltip title={closed ? "Hide Closed" : "Show Closed"}>
-                    <Button
-                        className={`kyc-history-filter batch-tool${closed ? " batch-tool-active" : ""}`}
-                        aria-label={closed ? "Hide closed cases" : "Show closed cases"}
-                        aria-pressed={closed}
-                        onClick={() => {
-                            setClosed(!closed);
-                            pagerProps.onPage(1);
-                        }}
-                    >
-                        <ClosedCaseIcon />
-                    </Button>
-                </Tooltip>
-                <Tooltip title="Export">
-                    <Button className="kyc-history-filter batch-tool" aria-label="Export cases" onClick={exportRows}><ExportIcon /></Button>
-                </Tooltip>
+                <ToolButton
+                    label="Show or hide columns"
+                    tip="Show/Hide Columns"
+                    active={shown.length < COLUMNS.length}
+                    onClick={() => setColumnsOpen(true)}
+                >
+                    <ColumnsIcon />
+                </ToolButton>
+                <ToolButton
+                    label={closed ? "Hide closed cases" : "Show closed cases"}
+                    tip={closed ? "Hide Closed" : "Show Closed"}
+                    active={closed}
+                    aria-pressed={closed}
+                    onClick={() => {
+                        setClosed(!closed);
+                        pagerProps.onPage(1);
+                    }}
+                >
+                    <ClosedCaseIcon />
+                </ToolButton>
+                <ToolButton label="Export cases" tip="Export" onClick={exportRows}>
+                    <ExportIcon />
+                </ToolButton>
             </div>
 
             <DataTable

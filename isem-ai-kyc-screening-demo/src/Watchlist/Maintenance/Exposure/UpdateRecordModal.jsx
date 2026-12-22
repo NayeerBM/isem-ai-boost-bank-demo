@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Button, Input, message, Modal, Select } from "antd";
-import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { Button, Input, message, Select } from "antd";
+import AppModal from "../../../components/AppModal";
 import RichText from "../../../components/RichText/RichText";
-import { plainText } from "../../../utils/plainText";
 import { ACTION_DELAY } from "../../../hooks/useLoading";
+import { toOptions } from "../../../utils/toOptions";
+import { plainText } from "../../../utils/plainText";
 import { EXPOSURES } from "../maintenanceData";
 import "../../KycScreening/KycSearch/KycSearch.scss";
-import "../../InternalUpload/IngestFile/IngestFile.scss";
 
 function UpdateForm({ row, onSave }) {
     const [values, setValues] = useState({
@@ -47,7 +47,7 @@ function UpdateForm({ row, onSave }) {
                     className="kyc-select"
                     popupClassName="kyc-select-dropdown"
                     placeholder="Please Select"
-                    options={EXPOSURES.map((value) => ({ value, label: value }))}
+                    options={toOptions(EXPOSURES)}
                     value={values.exposure}
                     onChange={(exposure) => update({ exposure })}
                 />
@@ -65,18 +65,14 @@ function UpdateForm({ row, onSave }) {
 
 export default function UpdateRecordModal({ row, onSave, onClose }) {
     return (
-        <Modal
+        <AppModal
             open={Boolean(row)}
             title="Update Record"
             width={670}
-            centered
             destroyOnClose
-            footer={null}
-            closeIcon={<ModalCloseIcon />}
             onCancel={onClose}
-            className="ingest-modal"
         >
             {row && <UpdateForm key={row.key} row={row} onSave={onSave} />}
-        </Modal>
+        </AppModal>
     );
 }

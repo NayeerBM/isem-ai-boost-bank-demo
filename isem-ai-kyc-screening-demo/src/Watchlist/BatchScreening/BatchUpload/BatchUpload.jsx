@@ -2,17 +2,16 @@ import { useState } from "react";
 import { Button, message } from "antd";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
+import { ChoiceGroup, DoneCard, ErrorCard, StepProgress, UploadFileSection, UploadSection } from "./UploadParts";
+import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { BATCH_SCREENING_PATH } from "../../../routePaths";
 import { withQuery } from "../../../utils/withQuery";
-import { ACTION_DELAY } from "../../../hooks/useLoading";
+import { TEMPLATE_NOTE, UPLOAD_STEPS } from "./uploadText";
 import { addUploadedBatch, BATCH_TABS } from "../batchScreeningData";
-import { ChoiceGroup, DoneCard, ErrorCard, FileDrop, StepProgress, UploadSection } from "./UploadParts";
 import { dropBadFiles, findFileErrors } from "./uploadCheck";
 
-const STEPS = ["Upload Type", "Upload File", "Validation"];
 const SCREEN_TYPES = ["Company", "Watchlist", "No Screening"];
 const OUTPUT_TYPES = ["File", "System", "Both"];
-const TEMPLATE_NOTE = "Template file is downloadable on the overview page.";
 
 export default function BatchUpload() {
     const navigate = useNavigate();
@@ -53,7 +52,7 @@ export default function BatchUpload() {
 
     return (
         <div className="batch-upload">
-            <StepProgress steps={STEPS} step={step} />
+            <StepProgress steps={UPLOAD_STEPS} step={step} />
 
             {step === 0 && (
                 <>
@@ -83,20 +82,7 @@ export default function BatchUpload() {
 
             {step === 1 && (
                 <>
-                    <UploadSection
-                        title="Upload File"
-                        note={(
-                            <>
-                                Data uploaded must be in specific format for the upload process to be completed.
-                                Large file size will require more time to be processed.
-                                <br />
-                                <br />
-                                {TEMPLATE_NOTE}
-                            </>
-                        )}
-                    >
-                        <FileDrop files={files} onChange={setFiles} />
-                    </UploadSection>
+                    <UploadFileSection files={files} onChange={setFiles} />
                     <div className="batch-upload-buttons">
                         <Button className="kyc-secondary-button" onClick={() => setStep(0)}>Back</Button>
                         <Button type="primary" className="kyc-primary-button" disabled={!files.length} loading={saving} onClick={save}>Save</Button>

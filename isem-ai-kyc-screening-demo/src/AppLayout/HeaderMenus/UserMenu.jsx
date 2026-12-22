@@ -1,4 +1,5 @@
 import { Avatar, Button, Popover } from "antd";
+import LinkButton from "../../components/LinkButton";
 import {
     LogOutIcon,
     UserMenuBriefcaseIcon,
@@ -6,7 +7,6 @@ import {
     UserMenuMapPinIcon,
     UserMenuUserIcon,
 } from "../../assets/SVGIcon/SVGLogo";
-import LinkButton from "../../components/LinkButton";
 import { LOG_OUT_PATH } from "../../routePaths";
 import "./HeaderMenus.scss";
 

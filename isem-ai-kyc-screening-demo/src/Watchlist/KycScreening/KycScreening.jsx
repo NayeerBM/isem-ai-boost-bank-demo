@@ -1,8 +1,8 @@
 import { useState } from "react";
-import KycSearch from "./KycSearch/KycSearch";
-import KycHistory from "./KycHistory/KycHistory";
 import { useSearchParams } from "react-router-dom";
 import SegmentTabs from "../../components/SegmentTabs";
+import KycSearch from "./KycSearch/KycSearch";
+import KycHistory from "./KycHistory/KycHistory";
 import "./KycScreening.scss";
 
 const TABS = [

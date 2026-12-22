@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Modal } from "antd";
+import AppModal from "../../../components/AppModal";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
-import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import SegmentTabs from "../../../components/SegmentTabs";
 import { searchRows } from "../../../utils/searchRows";
 import { chipColumn, column, stackedColumn } from "../../../utils/tableColumns";
@@ -54,16 +53,13 @@ export default function ViewComparison({ row, onClose }) {
     };
 
     return (
-        <Modal
+        <AppModal
             open={Boolean(row)}
             title="View Comparison"
             width={1010}
-            centered
-            footer={null}
-            closeIcon={<ModalCloseIcon />}
             onCancel={onClose}
             afterClose={() => changeTab(TABS[0].key)}
-            className="ingest-modal compare-modal"
+            className="compare-modal"
         >
             <SegmentTabs label="Comparison" items={TABS} value={tab} onChange={changeTab} />
             {data && tab !== "watchlist" && (
@@ -90,6 +86,6 @@ export default function ViewComparison({ row, onClose }) {
                     <RecordTable title="Duplicate Record" rows={data.duplicateRecords} />
                 </div>
             )}
-        </Modal>
+        </AppModal>
     );
 }

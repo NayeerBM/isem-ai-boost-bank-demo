@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Button, Input, message, Upload } from "antd";
+import { Button, Input, message } from "antd";
 import { useNavigate } from "react-router-dom";
-import { DeleteIcon, UploadPicIcon } from "../../../assets/SVGIcon/SVGLogo";
+import FileDrop from "../../../components/FileDrop";
 import LinkButton from "../../../components/LinkButton";
 import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { QUESTNET_SCREENING_DETAIL_PATH, QUESTNET_SCREENING_PATH } from "../../../routePaths";
@@ -55,42 +55,13 @@ export default function NewScreening() {
                     </div>
                 ))}
 
-                <div className="kyc-upload questnet-upload">
-                    <Upload.Dragger
-                        className="kyc-upload-drop"
-                        accept={FORMATS.join(",")}
-                        multiple
-                        showUploadList={false}
-                        beforeUpload={(file) => {
-                            setFiles((list) => [...list, file]);
-                            return false;
-                        }}
-                    >
-                        <div className="kyc-upload-content">
-                            <UploadPicIcon className="kyc-upload-pic" />
-                            <div className="kyc-upload-text">
-                                <strong>Upload File</strong>
-                                <span>Drop or Select your files here</span>
-                                <small>{`Formats allowed are ${FORMATS.join(", ")}`}</small>
-                            </div>
-                        </div>
-                    </Upload.Dragger>
-                    <ul className="kyc-upload-list">
-                        {files.map((file) => (
-                            <li key={file.uid}>
-                                <span>{file.name}</span>
-                                <Button
-                                    type="text"
-                                    className="kyc-upload-delete"
-                                    aria-label={`Remove ${file.name}`}
-                                    onClick={() => setFiles((list) => list.filter((item) => item.uid !== file.uid))}
-                                >
-                                    <DeleteIcon />
-                                </Button>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                <FileDrop
+                    className="questnet-upload"
+                    files={files}
+                    formats={FORMATS}
+                    hint={`Formats allowed are ${FORMATS.join(", ")}`}
+                    onChange={setFiles}
+                />
 
                 <div className="questnet-new-buttons">
                     <LinkButton className="kyc-secondary-button" to={QUESTNET_SCREENING_PATH}>Cancel</LinkButton>

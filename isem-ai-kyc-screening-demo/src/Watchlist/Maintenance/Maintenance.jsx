@@ -1,5 +1,5 @@
-import { CategoryIcon, ExposureIcon } from "../../assets/SVGIcon/SVGLogo";
 import LinkButton from "../../components/LinkButton";
+import { CategoryIcon, ExposureIcon } from "../../assets/SVGIcon/SVGLogo";
 import { MAINTENANCE_CATEGORY_PATH, MAINTENANCE_EXPOSURE_PATH } from "../../routePaths";
 import "./Maintenance.scss";
 

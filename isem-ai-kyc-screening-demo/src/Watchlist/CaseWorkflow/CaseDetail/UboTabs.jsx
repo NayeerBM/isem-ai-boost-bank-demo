@@ -1,19 +1,19 @@
 import { useState } from "react";
 import { Button } from "antd";
-import { FileDownloadIcon, InfoCircleIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import RecordTable from "../../../components/RecordTable";
 import SegmentTabs from "../../../components/SegmentTabs";
-import { downloadFile } from "../../../utils/downloadFile";
-import { column } from "../../../utils/tableColumns";
-import { findMatches } from "../../KycScreening/kycScreeningData";
 import MatchDetailModal from "../../Maintenance/Exposure/MatchDetailModal";
 import BuildCaseModal from "../../Ubo/BuildCaseModal";
 import NameScreeningModal from "../../Ubo/NameScreeningModal";
-import { hitColumns, matchColumns, noMatchColumns } from "../../Ubo/resultColumns";
 import StatCards from "../../Ubo/StatCards";
-import { DOCUMENTS, documentText, getHits, getUboRecord, screenPeople, UBO_TABS } from "../../Ubo/uboData";
 import UboSection from "../../Ubo/UboSections";
+import { FileDownloadIcon, InfoCircleIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { downloadFile } from "../../../utils/downloadFile";
+import { column } from "../../../utils/tableColumns";
+import { findMatches } from "../../KycScreening/kycScreeningData";
+import { hitColumns, matchColumns, noMatchColumns } from "../../Ubo/resultColumns";
+import { DOCUMENTS, documentText, getHits, getUboRecord, screenPeople, UBO_TABS } from "../../Ubo/uboData";
 import "../../Ubo/Ubo.scss";
 
 const TABLE_WIDTH = 864;

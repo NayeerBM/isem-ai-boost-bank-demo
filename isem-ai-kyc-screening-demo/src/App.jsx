@@ -21,11 +21,7 @@ import Category from "./Watchlist/Maintenance/Category/Category";
 import AppUsage from "./AppCenter/AppUsage/AppUsage";
 import UboUsage from "./AppCenter/UboUsage/UboUsage";
 import PendingPage from "./PendingPage/PendingPage";
-import { MENU } from "./AppLayout/menuData";
 import {
-    QUESTNET_SCREENING_PATH,
-    QUESTNET_NEW_SCREENING_PATH,
-    QUESTNET_SCREENING_DETAIL_PATH,
     APP_CENTER_PATH,
     APP_USAGE_PATH,
     APP_USAGE_UBO_PATH,
@@ -36,20 +32,24 @@ import {
     GUIDEBOOK_PATH,
     INTERNAL_UPLOAD_ADD_PATH,
     INTERNAL_UPLOAD_PATH,
+    KYC_SCREENING_PATH,
+    KYC_SEARCH_RESULTS_PATH,
+    LOG_OUT_PATH,
     MAINTENANCE_CATEGORY_PATH,
     MAINTENANCE_EXPOSURE_PATH,
     MAINTENANCE_PATH,
-    KYC_SCREENING_PATH,
-    KYC_SEARCH_RESULTS_PATH,
+    PEOPLE_PATH,
+    QUESTNET_NEW_SCREENING_PATH,
+    QUESTNET_SCREENING_DETAIL_PATH,
+    QUESTNET_SCREENING_PATH,
+    SETTINGS_PATH,
     UBO_MATCH_SELECTION_PATH,
     UBO_NAME_RESULTS_PATH,
     UBO_SCREENING_OVERVIEW_PATH,
     UBO_SEARCH_RESULTS_PATH,
-    LOG_OUT_PATH,
-    PEOPLE_PATH,
-    SETTINGS_PATH,
     UBO_VIEW_SAMPLE_PATH,
 } from "./routePaths";
+import { MENU } from "./AppLayout/menuData";
 import "./App.scss";
 
 const WATCHLIST_GROUP = MENU.find((group) => group.crumb === "Watchlist Monitoring");
@@ -59,159 +59,60 @@ const MATCH_CRUMB = { label: "Match Selection", path: UBO_MATCH_SELECTION_PATH, 
 const RESULTS_CRUMB = { label: "Results", path: UBO_SEARCH_RESULTS_PATH, keepQuery: true };
 const OVERVIEW_CRUMB = { label: "Name Screening Overview", path: UBO_SCREENING_OVERVIEW_PATH, keepQuery: true };
 const APP_CENTER_CRUMB = { label: "App Center", path: APP_CENTER_PATH };
+const APP_USAGE_CRUMB = { label: "App Usage", path: APP_USAGE_PATH };
 const BATCH_CRUMB = { label: "Batch Screening", path: BATCH_SCREENING_PATH };
 const CASE_CRUMB = { label: "Case Workflow", path: CASE_WORKFLOW_PATH };
 const INTERNAL_CRUMB = { label: "Internal Upload", path: INTERNAL_UPLOAD_PATH };
 const MAINTENANCE_CRUMB = { label: "Maintenance", path: MAINTENANCE_PATH };
 const QUESTNET_CRUMB = { label: "Questnet Screening", path: QUESTNET_SCREENING_PATH };
-const BUILT_PAGES = [CASE_WORKFLOW_PATH, KYC_SCREENING_PATH, INTERNAL_UPLOAD_PATH, BATCH_SCREENING_PATH, QUESTNET_SCREENING_PATH, MAINTENANCE_PATH];
 
-const PENDING_MENU_ROUTES = MENU.flatMap((group) => group.children
-    .filter((child) => !BUILT_PAGES.includes(child.path))
-    .map((child) => ({
-        path: child.path,
-        menuPath: child.path,
-        crumbs: [{ label: group.crumb, path: group.children[0].path }, child.label],
+function watchlistRoute(path, Page, crumbs, options) {
+    const menuPath = path.split("/").slice(0, 3).join("/");
+    return { path, Page, crumbs: [WATCHLIST_CRUMB, ...crumbs], menuPath, ...options };
+}
+
+const BUILT_ROUTES = [
+    watchlistRoute(KYC_SCREENING_PATH, KycScreening, ["KYC Screening"]),
+    watchlistRoute(UBO_MATCH_SELECTION_PATH, UboMatchSelection, [KYC_CRUMB, "Match Selection"]),
+    watchlistRoute(KYC_SEARCH_RESULTS_PATH, PendingPage, [KYC_CRUMB, "Search Results"]),
+    watchlistRoute(UBO_SEARCH_RESULTS_PATH, UboResults, [KYC_CRUMB, MATCH_CRUMB, "Results"], { tabsInSearch: true }),
+    watchlistRoute(
+        UBO_SCREENING_OVERVIEW_PATH,
+        ScreeningOverview,
+        [KYC_CRUMB, MATCH_CRUMB, RESULTS_CRUMB, "Name Screening Overview"],
+        { tabsInSearch: true },
+    ),
+    watchlistRoute(UBO_NAME_RESULTS_PATH, NameResults, [KYC_CRUMB, MATCH_CRUMB, RESULTS_CRUMB, OVERVIEW_CRUMB, "Name Results"]),
+    watchlistRoute(UBO_VIEW_SAMPLE_PATH, PendingPage, [KYC_CRUMB, "View Sample"]),
+    watchlistRoute(BATCH_SCREENING_PATH, BatchScreening, ["Batch Screening"], { tabsInSearch: true }),
+    watchlistRoute(BATCH_UPLOAD_PATH, BatchUpload, [BATCH_CRUMB, "Upload"]),
+    watchlistRoute(QUESTNET_SCREENING_PATH, QuestnetScreening, ["Questnet Screening"]),
+    watchlistRoute(QUESTNET_NEW_SCREENING_PATH, NewScreening, [QUESTNET_CRUMB, "New Screening"]),
+    watchlistRoute(QUESTNET_SCREENING_DETAIL_PATH, ScreeningDetail, [QUESTNET_CRUMB, "Screening Detail"], { tabsInSearch: true }),
+    watchlistRoute(CASE_WORKFLOW_PATH, CaseWorkflow, ["Case Workflow"], { tabsInSearch: true }),
+    watchlistRoute(CASE_DETAIL_PATH, CaseDetail, [CASE_CRUMB, "Case Detail"], { tabsInSearch: true, narrowMenu: true }),
+    watchlistRoute(INTERNAL_UPLOAD_PATH, InternalUpload, ["Internal Upload"], { tabsInSearch: true }),
+    watchlistRoute(INTERNAL_UPLOAD_ADD_PATH, InternalUploadAdd, [INTERNAL_CRUMB, "Upload"]),
+    watchlistRoute(MAINTENANCE_PATH, Maintenance, ["Maintenance"]),
+    watchlistRoute(MAINTENANCE_EXPOSURE_PATH, Exposure, [MAINTENANCE_CRUMB, "Exposure"]),
+    watchlistRoute(MAINTENANCE_CATEGORY_PATH, Category, [MAINTENANCE_CRUMB, "Category"]),
+    { path: APP_USAGE_PATH, Page: AppUsage, crumbs: [APP_CENTER_CRUMB, "App Usage"] },
+    { path: APP_USAGE_UBO_PATH, Page: UboUsage, crumbs: [APP_CENTER_CRUMB, APP_USAGE_CRUMB, "UBO Screening"] },
+    { path: PEOPLE_PATH, Page: PendingPage, crumbs: ["People"] },
+    { path: SETTINGS_PATH, Page: PendingPage, crumbs: ["Settings"] },
+    { path: GUIDEBOOK_PATH, Page: PendingPage, crumbs: ["Guidebook"] },
+];
+
+const PENDING_ROUTES = MENU.flatMap(({ crumb, children }) => children
+    .filter(({ path }) => !BUILT_ROUTES.some((route) => route.path === path))
+    .map(({ path, label }) => ({
+        path,
         Page: PendingPage,
+        crumbs: [{ label: crumb, path: children[0].path }, label],
+        menuPath: path,
     })));
 
-const ROUTES = [
-    {
-        path: KYC_SCREENING_PATH,
-        menuPath: KYC_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, "KYC Screening"],
-        Page: KycScreening,
-    },
-    {
-        path: UBO_MATCH_SELECTION_PATH,
-        menuPath: KYC_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, "Match Selection"],
-        Page: UboMatchSelection,
-    },
-    {
-        path: KYC_SEARCH_RESULTS_PATH,
-        menuPath: KYC_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, "Search Results"],
-        Page: PendingPage,
-    },
-    {
-        path: UBO_SEARCH_RESULTS_PATH,
-        tabsInSearch: true,
-        menuPath: KYC_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, MATCH_CRUMB, "Results"],
-        Page: UboResults,
-    },
-    {
-        path: UBO_SCREENING_OVERVIEW_PATH,
-        tabsInSearch: true,
-        menuPath: KYC_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, MATCH_CRUMB, RESULTS_CRUMB, "Name Screening Overview"],
-        Page: ScreeningOverview,
-    },
-    {
-        path: UBO_NAME_RESULTS_PATH,
-        menuPath: KYC_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, MATCH_CRUMB, RESULTS_CRUMB, OVERVIEW_CRUMB, "Name Results"],
-        Page: NameResults,
-    },
-    {
-        path: UBO_VIEW_SAMPLE_PATH,
-        menuPath: KYC_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, KYC_CRUMB, "View Sample"],
-        Page: PendingPage,
-    },
-    {
-        path: BATCH_SCREENING_PATH,
-        tabsInSearch: true,
-        menuPath: BATCH_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, "Batch Screening"],
-        Page: BatchScreening,
-    },
-    {
-        path: BATCH_UPLOAD_PATH,
-        menuPath: BATCH_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, BATCH_CRUMB, "Upload"],
-        Page: BatchUpload,
-    },
-    {
-        path: QUESTNET_SCREENING_PATH,
-        menuPath: QUESTNET_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, "Questnet Screening"],
-        Page: QuestnetScreening,
-    },
-    {
-        path: QUESTNET_NEW_SCREENING_PATH,
-        menuPath: QUESTNET_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, QUESTNET_CRUMB, "New Screening"],
-        Page: NewScreening,
-    },
-    {
-        path: QUESTNET_SCREENING_DETAIL_PATH,
-        tabsInSearch: true,
-        menuPath: QUESTNET_SCREENING_PATH,
-        crumbs: [WATCHLIST_CRUMB, QUESTNET_CRUMB, "Screening Detail"],
-        Page: ScreeningDetail,
-    },
-    {
-        path: CASE_WORKFLOW_PATH,
-        tabsInSearch: true,
-        menuPath: CASE_WORKFLOW_PATH,
-        crumbs: [WATCHLIST_CRUMB, "Case Workflow"],
-        Page: CaseWorkflow,
-    },
-    {
-        path: CASE_DETAIL_PATH,
-        tabsInSearch: true,
-        narrowMenu: true,
-        menuPath: CASE_WORKFLOW_PATH,
-        crumbs: [WATCHLIST_CRUMB, CASE_CRUMB, "Case Detail"],
-        Page: CaseDetail,
-    },
-    {
-        path: INTERNAL_UPLOAD_PATH,
-        tabsInSearch: true,
-        menuPath: INTERNAL_UPLOAD_PATH,
-        crumbs: [WATCHLIST_CRUMB, "Internal Upload"],
-        Page: InternalUpload,
-    },
-    {
-        path: INTERNAL_UPLOAD_ADD_PATH,
-        menuPath: INTERNAL_UPLOAD_PATH,
-        crumbs: [WATCHLIST_CRUMB, INTERNAL_CRUMB, "Upload"],
-        Page: InternalUploadAdd,
-    },
-    {
-        path: MAINTENANCE_PATH,
-        menuPath: MAINTENANCE_PATH,
-        crumbs: [WATCHLIST_CRUMB, "Maintenance"],
-        Page: Maintenance,
-    },
-    {
-        path: MAINTENANCE_EXPOSURE_PATH,
-        menuPath: MAINTENANCE_PATH,
-        crumbs: [WATCHLIST_CRUMB, MAINTENANCE_CRUMB, "Exposure"],
-        Page: Exposure,
-    },
-    {
-        path: MAINTENANCE_CATEGORY_PATH,
-        menuPath: MAINTENANCE_PATH,
-        crumbs: [WATCHLIST_CRUMB, MAINTENANCE_CRUMB, "Category"],
-        Page: Category,
-    },
-    { path: APP_USAGE_PATH, menuPath: null, crumbs: [APP_CENTER_CRUMB, "App Usage"], Page: AppUsage },
-    {
-        path: APP_USAGE_UBO_PATH,
-        menuPath: null,
-        crumbs: [APP_CENTER_CRUMB, { label: "App Usage", path: APP_USAGE_PATH }, "UBO Screening"],
-        Page: UboUsage,
-    },
-    ...PENDING_MENU_ROUTES,
-    ...[
-        [PEOPLE_PATH, "People"],
-        [SETTINGS_PATH, "Settings"],
-        [GUIDEBOOK_PATH, "Guidebook"],
-    ].map(([path, title]) => ({ path, menuPath: null, crumbs: [title], Page: PendingPage })),
-];
+const ROUTES = [...BUILT_ROUTES, ...PENDING_ROUTES];
 
 function RoutePage({ route }) {
     const { pathname, search } = useLocation();

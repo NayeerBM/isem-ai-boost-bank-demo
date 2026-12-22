@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { Button, Empty, Modal } from "antd";
+import { Button, Empty } from "antd";
 import { useHref, useNavigate } from "react-router-dom";
-import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
+import AppModal from "../../../components/AppModal";
 import SegmentTabs from "../../../components/SegmentTabs";
+import DocumentHeader from "../../Ubo/DocumentHeader";
+import NameScreeningModal from "../../Ubo/NameScreeningModal";
+import UboSection from "../../Ubo/UboSections";
 import { KYC_SCREENING_PATH, UBO_SCREENING_OVERVIEW_PATH } from "../../../routePaths";
 import { downloadFile } from "../../../utils/downloadFile";
 import { withQuery } from "../../../utils/withQuery";
-import DocumentHeader from "../../Ubo/DocumentHeader";
-import NameScreeningModal from "../../Ubo/NameScreeningModal";
 import { DOCUMENTS, documentText, getPeople, newDocument, UBO_TABS } from "../../Ubo/uboData";
-import UboSection from "../../Ubo/UboSections";
 import useUboQuery from "./useUboQuery";
 import "../KycSearch/KycSearch.scss";
 import "../UboMatchSelection/UboMatchSelection.scss";
@@ -68,15 +68,10 @@ export default function UboResults() {
 
             <NameScreeningModal open={open === "screening"} record={record} onProceed={screen} onClose={() => setOpen(null)} />
 
-            <Modal
+            <AppModal
                 open={open === "search"}
                 title="New Search"
-                width={500}
-                centered
-                footer={null}
-                closeIcon={<ModalCloseIcon />}
                 onCancel={() => setOpen(null)}
-                className="ingest-modal"
                 wrapClassName="ubo-confirm-modal"
             >
                 <p className="ubo-confirm-modal-text">
@@ -86,7 +81,7 @@ export default function UboResults() {
                     <Button className="kyc-secondary-button" onClick={() => setOpen(null)}>Back</Button>
                     <Button type="primary" className="kyc-primary-button" onClick={() => navigate(withQuery(KYC_SCREENING_PATH, { tab: "search" }))}>Proceed</Button>
                 </div>
-            </Modal>
+            </AppModal>
         </>
     );
 }

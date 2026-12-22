@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { Button, message, Modal, Select, Steps, Switch, Tag, Upload } from "antd";
 import moment from "moment";
+import ActionButton from "../../../components/ActionButton";
+import RichText from "../../../components/RichText/RichText";
+import RichTextView from "../../../components/RichText/RichTextView";
+import { ACTION_DELAY } from "../../../hooks/useLoading";
 import {
     ChevronRightIcon,
     DownloadAllIcon,
@@ -15,10 +19,6 @@ import {
     SummaryProgressIcon,
     ViewIcon,
 } from "../../../assets/SVGIcon/SVGLogo";
-import ActionButton from "../../../components/ActionButton";
-import RichText from "../../../components/RichText/RichText";
-import RichTextView from "../../../components/RichText/RichTextView";
-import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { downloadFile } from "../../../utils/downloadFile";
 import { plainText } from "../../../utils/plainText";
 import { CURRENT_USER, getLogs } from "../caseWorkflowData";

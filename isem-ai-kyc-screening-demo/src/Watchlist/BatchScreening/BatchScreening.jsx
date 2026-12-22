@@ -1,9 +1,18 @@
 import { useState } from "react";
-import { Button, message, Tag, Tooltip } from "antd";
-import DataTable from "../../components/DataTable/DataTable";
-import SearchInput from "../../components/SearchInput";
+import { message } from "antd";
 import { FileSyncOutlined, LoadingOutlined } from "@ant-design/icons";
 import { useSearchParams } from "react-router-dom";
+import StatusTag from "../../components/StatusTag";
+import ToolButton from "../../components/ToolButton";
+import DataTable from "../../components/DataTable/DataTable";
+import SearchInput from "../../components/SearchInput";
+import ActionButton from "../../components/ActionButton";
+import TablePager from "../../components/TablePager";
+import FilterModal from "../../components/FilterModal/FilterModal";
+import LinkButton from "../../components/LinkButton";
+import SegmentTabs from "../../components/SegmentTabs";
+import BatchConfirmModal from "./BatchConfirmModal";
+import FilePreview from "./FilePreview/FilePreview";
 import useLoading from "../../hooks/useLoading";
 import useTable from "../../hooks/useTable";
 import {
@@ -14,16 +23,10 @@ import {
     RowArchiveIcon,
     TemplateDocumentIcon,
 } from "../../assets/SVGIcon/SVGLogo";
-import ActionButton from "../../components/ActionButton";
-import TablePager from "../../components/TablePager";
-import FilterModal from "../../components/FilterModal/FilterModal";
 import { BATCH_UPLOAD_PATH } from "../../routePaths";
 import { downloadFile } from "../../utils/downloadFile";
 import { actionColumn, column, toFilterColumns } from "../../utils/tableColumns";
 import { withQuery } from "../../utils/withQuery";
-import LinkButton from "../../components/LinkButton";
-import BatchConfirmModal from "./BatchConfirmModal";
-import FilePreview from "./FilePreview/FilePreview";
 import {
     archiveBatch,
     BATCH_STATUS,
@@ -33,7 +36,6 @@ import {
     unarchiveBatch,
 } from "./batchScreeningData";
 import "../KycScreening/KycHistory/KycHistory.scss";
-import SegmentTabs from "../../components/SegmentTabs";
 import "./BatchScreening.scss";
 
 const TEMPLATE_HEADER = {
@@ -41,11 +43,7 @@ const TEMPLATE_HEADER = {
     name: "Name,ID Type,ID Number,Date of Birth,Nationality",
 };
 
-const STATUS_COLUMN = {
-    render: (status) => (
-        <Tag className={`batch-status batch-status-${status.toLowerCase().replace(" ", "-")}`}>{status}</Tag>
-    ),
-};
+const STATUS_COLUMN = { render: (status) => <StatusTag status={status} /> };
 
 const VIEW_COLUMNS = {
     list: [
@@ -184,25 +182,22 @@ export default function BatchScreening() {
             <div className="kyc-history-actions batch-toolbar">
                 <SearchInput aria-label="Search batches" {...searchProps} />
                 <FilterModal label="Filter batches" {...filterProps} />
-                <Tooltip title={archived ? "Hide Archived" : "Show Archived"}>
-                    <Button
-                        className={`kyc-history-filter batch-tool${archived ? " batch-tool-active" : ""}`}
-                        aria-label={archived ? "Back to batch list" : "Show archived batches"}
-                        aria-pressed={archived}
-                        onClick={toggleArchived}
-                    >
-                        <BatchArchiveToolIcon />
-                    </Button>
-                </Tooltip>
-                <Tooltip title="Download Template">
-                    <Button
-                        className="kyc-history-filter batch-tool"
-                        aria-label="Download template"
-                        onClick={() => downloadFile(`batch_${tab}_screening_template.csv`, `${TEMPLATE_HEADER[tab]}\n`)}
-                    >
-                        <TemplateDocumentIcon />
-                    </Button>
-                </Tooltip>
+                <ToolButton
+                    label={archived ? "Back to batch list" : "Show archived batches"}
+                    tip={archived ? "Hide Archived" : "Show Archived"}
+                    active={archived}
+                    aria-pressed={archived}
+                    onClick={toggleArchived}
+                >
+                    <BatchArchiveToolIcon />
+                </ToolButton>
+                <ToolButton
+                    label="Download template"
+                    tip="Download Template"
+                    onClick={() => downloadFile(`batch_${tab}_screening_template.csv`, `${TEMPLATE_HEADER[tab]}\n`)}
+                >
+                    <TemplateDocumentIcon />
+                </ToolButton>
                 <LinkButton className="batch-upload-button" to={withQuery(BATCH_UPLOAD_PATH, { tab })}>
                     <BatchUploadIcon />
                     <span>Upload</span>

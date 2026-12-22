@@ -279,4 +279,4 @@ export const PURPOSE_OPTIONS = [
 export const SAMPLE_ATTACHMENTS = [
     "Attachment_Name_1.pdf",
     "Attachment_NameName_2.pdf",
-];
+].map((name) => ({ uid: name, name }));

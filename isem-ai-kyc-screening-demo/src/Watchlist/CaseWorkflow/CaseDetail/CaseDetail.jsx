@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { Avatar, Button, Dropdown, Empty, message, Select, Switch, Tooltip } from "antd";
-import { EddFormIcon, LiveArrowIcon, LiveWatcherIcon, OpenTabIcon, TimerIcon } from "../../../assets/SVGIcon/SVGLogo";
 import { useSearchParams } from "react-router-dom";
 import SegmentTabs from "../../../components/SegmentTabs";
-import { downloadFile } from "../../../utils/downloadFile";
-import { CURRENT_USER, findCase, SUB_STATUS, updateCase } from "../caseWorkflowData";
 import { AssignModal, DecisionModal } from "./CaseModals";
 import CasePanel from "./CasePanel";
 import CaseRail from "./CaseRail";
 import { AdverseMediaTab, CaseHistoryTab, KycTab, OngoingCasesTab, RedFlagsTab } from "./CaseTabs";
 import UboCheckingModal from "./UboCheckingModal";
 import { UboFlagsTab, UboInfoTab } from "./UboTabs";
+import { EddFormIcon, LiveArrowIcon, LiveWatcherIcon, OpenTabIcon, TimerIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { toOptions } from "../../../utils/toOptions";
+import { downloadFile } from "../../../utils/downloadFile";
+import { CURRENT_USER, findCase, SUB_STATUS, updateCase } from "../caseWorkflowData";
 import { newDocument } from "../../Ubo/uboData";
 import "../../KycScreening/KycSearch/KycSearch.scss";
 import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
@@ -148,7 +149,7 @@ export default function CaseDetail() {
                                 aria-label="Sub status"
                                 dropdownMatchSelectWidth={false}
                                 disabled={record.status === "Closed"}
-                                options={SUB_STATUS.map((value) => ({ value, label: value }))}
+                                options={toOptions(SUB_STATUS)}
                                 value={record.subStatus}
                                 onChange={(subStatus) => {
                                     save({ subStatus });

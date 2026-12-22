@@ -1,19 +1,19 @@
 import { useState } from "react";
 import { Tag, Tooltip } from "antd";
+import { useSearchParams } from "react-router-dom";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
-import { ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
-import { HISTORY_ROWS, HISTORY_TABS } from "../kycScreeningData";
 import TablePager from "../../../components/TablePager";
 import FilterModal from "../../../components/FilterModal/FilterModal";
-import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
-import { useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
-import { withQuery } from "../../../utils/withQuery";
-import { actionColumn, column, toFilterColumns } from "../../../utils/tableColumns";
+import SegmentTabs from "../../../components/SegmentTabs";
 import useLoading from "../../../hooks/useLoading";
 import useTable from "../../../hooks/useTable";
-import SegmentTabs from "../../../components/SegmentTabs";
+import { ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
+import { withQuery } from "../../../utils/withQuery";
+import { actionColumn, column, toFilterColumns } from "../../../utils/tableColumns";
+import { HISTORY_ROWS, HISTORY_TABS } from "../kycScreeningData";
 import "./KycHistory.scss";
 
 const COLUMNS = [

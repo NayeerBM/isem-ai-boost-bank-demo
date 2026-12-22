@@ -1,20 +1,20 @@
 import { useState } from "react";
 import { Button } from "antd";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
-import { EditIcon } from "../../../assets/SVGIcon/SVGLogo";
-import { DOCUMENT_TYPES, findMatches } from "../kycScreeningData";
-import { KYC_SCREENING_PATH, UBO_SEARCH_RESULTS_PATH } from "../../../routePaths";
-import { filterRows } from "../../../utils/filterRows";
-import { searchRows } from "../../../utils/searchRows";
-import { column, toFilterColumns } from "../../../utils/tableColumns";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
-import { withQuery } from "../../../utils/withQuery";
 import FilterModal from "../../../components/FilterModal/FilterModal";
 import DocumentTypeCard from "../../Ubo/DocumentTypeCard";
 import UboConfirmModal from "./UboConfirmModal";
 import useLoading from "../../../hooks/useLoading";
+import { EditIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { KYC_SCREENING_PATH, UBO_SEARCH_RESULTS_PATH } from "../../../routePaths";
+import { filterRows } from "../../../utils/filterRows";
+import { searchRows } from "../../../utils/searchRows";
+import { column, toFilterColumns } from "../../../utils/tableColumns";
+import { withQuery } from "../../../utils/withQuery";
+import { DOCUMENT_TYPES, findMatches } from "../kycScreeningData";
 import "./UboMatchSelection.scss";
 
 const BACK_PATH = withQuery(KYC_SCREENING_PATH, { tab: "history", type: "ubo" });
