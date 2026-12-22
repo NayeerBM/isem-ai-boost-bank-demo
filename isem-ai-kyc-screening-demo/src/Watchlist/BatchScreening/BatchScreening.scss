@@ -140,3 +140,12 @@
     }
 }
 
+
+.internal-import {
+    display: flex;
+
+    .ant-btn[disabled] {
+        opacity: 0.4;
+        pointer-events: none;
+    }
+}

@@ -215,15 +215,17 @@ export default function InternalUpload() {
                     </Button>
                 </Tooltip>
                 <Tooltip title="Database Import">
-                    <Button
-                        type="text"
-                        className="kyc-history-filter batch-tool"
-                        aria-label="Import pending files to the database"
-                        disabled={archived}
-                        onClick={openImport}
-                    >
-                        <DatabaseImportIcon />
-                    </Button>
+                    <span className="internal-import">
+                        <Button
+                            type="text"
+                            className="kyc-history-filter batch-tool"
+                            aria-label="Import pending files to the database"
+                            disabled={archived}
+                            onClick={openImport}
+                        >
+                            <DatabaseImportIcon />
+                        </Button>
+                    </span>
                 </Tooltip>
                 <LinkButton type="text" className="batch-upload-button" to={INTERNAL_UPLOAD_ADD_PATH}>
                     <BatchUploadIcon />
