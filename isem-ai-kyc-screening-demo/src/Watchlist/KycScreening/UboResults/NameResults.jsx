@@ -13,7 +13,6 @@ import { withQuery } from "../../../utils/withQuery";
 import { hitColumns } from "../../Ubo/resultColumns";
 import { getHits, screenPeople } from "../../Ubo/uboData";
 import useUboQuery from "./useUboQuery";
-import "../KycSearch/KycSearch.scss";
 import "../UboMatchSelection/UboMatchSelection.scss";
 import "../../Ubo/Ubo.scss";
 
@@ -36,7 +35,7 @@ export default function NameResults() {
     return (
         <>
             <div>
-                <LinkButton className="category-back" to={withQuery(UBO_SCREENING_OVERVIEW_PATH, query)}>
+                <LinkButton className="back-button" to={withQuery(UBO_SCREENING_OVERVIEW_PATH, query)}>
                     <BackArrowIcon />
                     Back
                 </LinkButton>

@@ -3,9 +3,6 @@ import { searchRows } from "../../utils/searchRows";
 import { sortBy } from "../../utils/tableColumns";
 import { fitColumns, PEOPLE_COLUMNS } from "./uboColumns";
 import { CATEGORY_LABELS } from "./uboData";
-import "../KycScreening/KycHistory/KycHistory.scss";
-import "../BatchScreening/BatchScreening.scss";
-import "../Maintenance/Maintenance.scss";
 
 function modalColumns(category, width) {
     const columns = PEOPLE_COLUMNS[category].filter(({ key }) => key !== "no").map((item) => ({ ...item, width: 1 }));
@@ -30,7 +27,7 @@ export default function PeopleTables({ record, query = "", only, type, selected 
                     {index === 0 && actions}
                 </div>
                 <DataTable
-                    className={`kyc-history-table batch-table maintenance-table maintenance-table-tall${type && category !== "directors" ? " maintenance-table-middle" : ""}`}
+                    className={`app-table batch-table maintenance-table maintenance-table-tall${type && category !== "directors" ? " maintenance-table-middle" : ""}`}
                     columns={modalColumns(category, type ? 920 : 930)}
                     dataSource={rows}
                     pagination={false}

@@ -35,7 +35,6 @@ import {
     setBatchStatus,
     unarchiveBatch,
 } from "./batchScreeningData";
-import "../KycScreening/KycHistory/KycHistory.scss";
 import "./BatchScreening.scss";
 
 const TEMPLATE_HEADER = {
@@ -179,7 +178,7 @@ export default function BatchScreening() {
                 onChange={changeTab}
             />
 
-            <div className="kyc-history-actions batch-toolbar">
+            <div className="table-toolbar batch-toolbar">
                 <SearchInput aria-label="Search batches" {...searchProps} />
                 <FilterModal label="Filter batches" {...filterProps} />
                 <ToolButton
@@ -205,7 +204,7 @@ export default function BatchScreening() {
             </div>
 
             <DataTable
-                className="kyc-history-table batch-table"
+                className="app-table batch-table"
                 loading={loading}
                 columns={[...VIEW_COLUMNS[view], actionColumn(renderAction)]}
                 {...tableProps}

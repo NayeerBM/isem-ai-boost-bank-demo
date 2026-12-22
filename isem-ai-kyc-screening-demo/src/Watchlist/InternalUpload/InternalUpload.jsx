@@ -32,7 +32,6 @@ import {
     unarchiveUpload,
     UPLOAD_STATUS,
 } from "./internalUploadData";
-import "../KycScreening/KycHistory/KycHistory.scss";
 import "../BatchScreening/BatchScreening.scss";
 
 const INGEST_TIME = 4000;
@@ -135,7 +134,7 @@ export default function InternalUpload() {
 
     return (
         <div className="internal-upload">
-            <div className="kyc-history-actions batch-toolbar">
+            <div className="table-toolbar batch-toolbar">
                 <SearchInput aria-label="Search uploads" {...searchProps} />
                 <FilterModal label="Filter uploads" {...filterProps} />
                 <ToolButton
@@ -157,7 +156,7 @@ export default function InternalUpload() {
                 <Tooltip title="Database Import">
                     <span className="internal-import">
                         <Button
-                            className="kyc-history-filter batch-tool"
+                            className="tool-button batch-tool"
                             aria-label="Import pending files to the database"
                             disabled={archived}
                             onClick={openImport}
@@ -173,7 +172,7 @@ export default function InternalUpload() {
             </div>
 
             <DataTable
-                className="kyc-history-table batch-table"
+                className="app-table batch-table"
                 loading={loading}
                 columns={[...COLUMNS, actionColumn(renderAction)]}
                 {...tableProps}

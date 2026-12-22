@@ -40,7 +40,7 @@ export function actionColumn(render) {
         width: 90,
         align: "center",
         fixed: "right",
-        className: "kyc-history-action batch-action-cell",
+        className: "table-action batch-action-cell",
         render,
     };
 }

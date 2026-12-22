@@ -6,9 +6,6 @@ import useLoading from "../hooks/useLoading";
 import useTable from "../hooks/useTable";
 import { actionColumn, sortBy } from "../utils/tableColumns";
 import { PAGE_SIZES } from "../utils/pageSizes";
-import "../Watchlist/KycScreening/KycHistory/KycHistory.scss";
-import "../Watchlist/BatchScreening/BatchScreening.scss";
-import "../Watchlist/Maintenance/Maintenance.scss";
 
 const DATE = /^\d{2}-\d{2}-\d{4}$/;
 
@@ -29,14 +26,14 @@ export default function RecordTable({ name, columns, rows, action, extra, plain,
     return (
         <section className="record-table">
             {!plain && (
-                <div className="kyc-history-actions batch-toolbar">
+                <div className="table-toolbar batch-toolbar">
                     <SearchInput aria-label={`Search ${name}`} {...searchProps} />
                     <FilterModal label={`Filter ${name}`} {...filterProps} />
                     {extra}
                 </div>
             )}
             <DataTable
-                className={`kyc-history-table batch-table maintenance-table ${className}`}
+                className={`app-table batch-table maintenance-table ${className}`}
                 loading={loading}
                 columns={tableColumns}
                 scroll={scrollX && { x: scrollX }}

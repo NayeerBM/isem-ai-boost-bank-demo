@@ -1,41 +1,3 @@
-.ingest-modal.ant-modal {
-    .ant-modal-content {
-        border-radius: var(--radius-card);
-        box-shadow: var(--shadow-popover);
-    }
-
-    .ant-modal-header {
-        padding: 16px 20px 15px;
-        border-bottom: 1px solid var(--color-border);
-        border-radius: var(--radius-card) var(--radius-card) 0 0;
-    }
-
-    .ant-modal-title {
-        color: var(--color-text);
-        font-size: var(--font-size-title);
-        font-weight: 700;
-        line-height: 20px;
-        letter-spacing: 0.2px;
-    }
-
-    .ant-modal-close-x {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 52px;
-    }
-
-    .ant-modal-body {
-        max-height: calc(100vh - 92px);
-        padding: 20px;
-        overflow-y: auto;
-    }
-
-    .kyc-history-pagination {
-        margin-top: 10px;
-    }
-}
-
 .batch-confirm-modal .ingest-question {
     width: 400px;
     padding: 0;
@@ -49,7 +11,7 @@
     display: flex;
     justify-content: flex-end;
 
-    .ingest-bulk + .kyc-history-search {
+    .ingest-bulk + .search-box {
         margin-left: auto;
     }
 }
@@ -114,7 +76,7 @@
     }
 }
 
-.ingest-table.kyc-history-table {
+.ingest-table.app-table {
     .ant-table-thead > tr > th {
         height: 60px;
     }
@@ -160,19 +122,6 @@
     }
 }
 
-.ingest-modal .ant-checkbox-inner {
-    width: 18px;
-    height: 18px;
-    border-color: var(--color-border);
-    border-radius: 4px;
-}
-
-.ingest-modal .ant-checkbox-checked .ant-checkbox-inner,
-.ingest-modal .ant-checkbox-indeterminate .ant-checkbox-inner::after {
-    border-color: var(--color-primary);
-    background-color: var(--color-primary);
-}
-
 .ingest-buttons {
     display: flex;
     justify-content: center;
@@ -180,7 +129,7 @@
     margin-top: 20px;
 }
 
-.ingest-modal-done .ant-modal-body {
+.app-modal-done .ant-modal-body {
     height: 330px;
 
     .ant-result {
@@ -215,31 +164,6 @@
     }
 
     h3 {
-        margin: 0;
-    }
-}
-
-.case-modal-info {
-    margin: 0 0 var(--space-4);
-    padding: 9px 19px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    font-size: var(--font-size-body);
-    font-weight: 500;
-    letter-spacing: 0.4px;
-
-    > div {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 32px;
-    }
-
-    dt {
-        font-weight: 500;
-    }
-
-    dd {
         margin: 0;
     }
 }

@@ -1,3 +1,139 @@
+.ubo-document {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding-top: 29px;
+    border-top: 1px solid var(--color-border);
+
+    &-intro {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        width: 250px;
+
+        .text-title {
+            margin: 0;
+            line-height: 20px;
+        }
+    }
+
+    &-description {
+        margin: 0;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.4px;
+    }
+
+    &-cards {
+        display: flex;
+        justify-content: space-between;
+        width: 807px;
+    }
+}
+
+.ubo-document-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-5);
+    width: 258px;
+    height: 289px;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    cursor: pointer;
+
+    &-selected {
+        border-color: var(--color-link);
+    }
+
+    &-disabled {
+        cursor: default;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary-off);
+    }
+
+    &-info {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+
+        svg {
+            display: block;
+        }
+    }
+
+    &-title {
+        margin-top: var(--space-5);
+        color: var(--color-text);
+        font-size: var(--font-size-title);
+        font-weight: 600;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+    }
+
+    &-disabled &-title {
+        color: var(--color-text-secondary);
+    }
+
+    &-body {
+        margin: var(--space-1) 0 0;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.3px;
+    }
+
+    &-price {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        width: 100%;
+
+        &-label {
+            color: var(--color-text);
+            font-size: var(--font-size-body);
+            font-weight: 500;
+            line-height: 1.5;
+            letter-spacing: 0.3px;
+        }
+
+        &-value {
+            color: var(--color-text);
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 0.2px;
+        }
+    }
+
+    &-sample.ant-btn {
+        height: 21px;
+        padding: 0;
+        border: 0;
+        color: var(--color-link);
+        font-size: var(--font-size-title);
+        font-weight: 600;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+        text-decoration: underline;
+
+        > span {
+            text-decoration: underline;
+        }
+
+        &:hover,
+        &:focus {
+            color: var(--color-link);
+        }
+    }
+}
+
 .ubo-card-single.questnet-card-list {
     grid-template-columns: 1fr;
 }
@@ -140,7 +276,7 @@
 .ubo-name-records {
     padding-top: 1px;
 
-    .record-table .maintenance-table.kyc-history-table {
+    .record-table .maintenance-table.app-table {
         margin-top: 17px;
     }
 }
@@ -225,7 +361,7 @@
         margin-bottom: 20px;
     }
 
-    .maintenance-table.kyc-history-table {
+    .maintenance-table.app-table {
         margin-top: 0;
     }
 
@@ -335,7 +471,7 @@
         margin: 40px 0 16px;
     }
 
-    .maintenance-table.kyc-history-table {
+    .maintenance-table.app-table {
         margin-top: 0;
     }
 

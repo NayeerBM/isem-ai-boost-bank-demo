@@ -12,9 +12,6 @@ import { PAGE_SIZES } from "../../../utils/pageSizes";
 import { searchRows } from "../../../utils/searchRows";
 import { column } from "../../../utils/tableColumns";
 import { DECISIONS, getDuplicates } from "./duplicateData";
-import "../../KycScreening/UboMatchSelection/UboConfirmModal.scss";
-import "../../BatchScreening/BatchConfirmModal.scss";
-import "../../BatchScreening/BatchScreening.scss";
 import "./IngestFile.scss";
 
 const SEARCH_KEYS = ["existingUid", "existingName", "newUid", "newName"];
@@ -93,7 +90,7 @@ function ReviewTable({ rows, setRows, onBack, onConfirm }) {
                 />
             </div>
             <DataTable
-                className="kyc-history-table batch-table ingest-table"
+                className="app-table batch-table ingest-table"
                 columns={columns}
                 dataSource={shown}
                 tableLayout="fixed"
@@ -134,12 +131,12 @@ export default function IngestFile({ open, onDone, onClose }) {
                 closable={false}
                 footer={null}
                 onCancel={onClose}
-                wrapClassName="ubo-confirm-modal batch-confirm-modal"
+                wrapClassName="confirm-modal batch-confirm-modal"
             >
-                <p className="ubo-confirm-modal-text batch-confirm-modal-text ingest-question">
+                <p className="confirm-modal-text batch-confirm-modal-text ingest-question">
                     Duplicates detected. Skip to ignore duplicates and process new records only.
                 </p>
-                <div className="ubo-confirm-modal-buttons ingest-question-buttons">
+                <div className="confirm-modal-buttons ingest-question-buttons">
                     <Button
                         className="kyc-secondary-button"
                         onClick={() => {
@@ -167,7 +164,7 @@ export default function IngestFile({ open, onDone, onClose }) {
                 title="Ingest File"
                 width={670}
                 onCancel={leave}
-                className="ingest-modal-done"
+                className="app-modal-done"
             >
                 <Result
                     icon={<UploadDoneIcon />}

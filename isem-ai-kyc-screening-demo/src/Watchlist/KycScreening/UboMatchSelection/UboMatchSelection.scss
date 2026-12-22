@@ -110,64 +110,14 @@
     }
 }
 
-.ubo-match-table {
-    margin-top: var(--space-4);
-
-    .ant-table {
-        overflow: hidden;
-        border-radius: var(--radius-card);
-        color: var(--color-text);
-
-        &::after {
-            position: absolute;
-            inset: 0;
-            z-index: 3;
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-card);
-            pointer-events: none;
-            content: "";
-        }
-    }
-
+.ubo-match-table.app-table {
     .ant-table-thead > tr > th {
         height: 60px;
         padding: 0 12px 0 0;
-        border-bottom: 1px solid var(--color-border);
-        background: var(--color-surface-muted);
-        color: var(--color-text);
-        font-size: var(--font-size-body);
-        font-weight: 700;
-        line-height: 1.5;
-        letter-spacing: 0.4px;
-
-        &::before {
-            display: none;
-        }
-
-        &.ant-table-column-has-sorters:hover {
-            background: rgb(0 0 0 / 4%);
-        }
-    }
-
-    .ant-table-column-sorter {
-        color: var(--color-text-placeholder);
-        font-size: 12px;
-    }
-
-    .ant-table-column-sorter-up.active,
-    .ant-table-column-sorter-down.active {
-        color: var(--color-link);
     }
 
     .ant-table-tbody > tr > td {
-        height: 66px;
         padding: 12px 0 0;
-        border-bottom: 0;
-        vertical-align: top;
-        font-size: var(--font-size-body);
-        font-weight: 500;
-        line-height: 1.5;
-        letter-spacing: 0.4px;
     }
 
     .ant-table-tbody > tr {
@@ -178,10 +128,6 @@
         background: var(--color-surface);
     }
 
-    .ant-table-tbody > tr:hover > td {
-        background: var(--color-surface-muted);
-    }
-
     .ant-table-selection-column {
         padding: 0 0 0 20px;
         text-align: left;
@@ -189,167 +135,5 @@
 
     .ant-table-tbody > tr > td.ant-table-selection-column {
         padding: 12px 0 0 20px;
-    }
-}
-
-.ubo-document {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 30px;
-    padding-top: 29px;
-    border-top: 1px solid var(--color-border);
-
-    &-intro {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2);
-        width: 250px;
-
-        .text-title {
-            margin: 0;
-            line-height: 20px;
-        }
-    }
-
-    &-description {
-        margin: 0;
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-body);
-        font-weight: 500;
-        line-height: 1.5;
-        letter-spacing: 0.4px;
-    }
-
-    &-cards {
-        display: flex;
-        justify-content: space-between;
-        width: 807px;
-    }
-}
-
-.ubo-document-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: var(--space-5);
-    width: 258px;
-    height: 289px;
-    padding: 20px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    cursor: pointer;
-
-    &-selected {
-        border-color: var(--color-link);
-    }
-
-    &-disabled {
-        cursor: default;
-    }
-
-    &:focus-visible {
-        outline: 2px solid var(--color-primary-off);
-    }
-
-    &-info {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-
-        svg {
-            display: block;
-        }
-    }
-
-    &-title {
-        margin-top: var(--space-5);
-        color: var(--color-text);
-        font-size: var(--font-size-title);
-        font-weight: 600;
-        line-height: 20px;
-        letter-spacing: 0.2px;
-    }
-
-    &-disabled &-title {
-        color: var(--color-text-secondary);
-    }
-
-    &-body {
-        margin: var(--space-1) 0 0;
-        color: var(--color-text-secondary);
-        font-size: var(--font-size-body);
-        font-weight: 500;
-        line-height: 1.5;
-        letter-spacing: 0.3px;
-    }
-
-    &-price {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-1);
-        width: 100%;
-
-        &-label {
-            color: var(--color-text);
-            font-size: var(--font-size-body);
-            font-weight: 500;
-            line-height: 1.5;
-            letter-spacing: 0.3px;
-        }
-
-        &-value {
-            color: var(--color-text);
-            font-size: 30px;
-            font-weight: 700;
-            line-height: 1.4;
-            letter-spacing: 0.2px;
-        }
-    }
-
-    &-sample.ant-btn {
-        height: 21px;
-        padding: 0;
-        border: 0;
-        color: var(--color-link);
-        font-size: var(--font-size-title);
-        font-weight: 600;
-        line-height: 1.5;
-        letter-spacing: 0.2px;
-        text-decoration: underline;
-
-        > span {
-            text-decoration: underline;
-        }
-
-        &:hover,
-        &:focus {
-            color: var(--color-link);
-        }
-    }
-}
-
-.kyc-secondary-button.ant-btn {
-    width: 100px;
-    height: 46px;
-    padding: 0;
-    border: 1px solid var(--color-primary);
-    border-radius: var(--radius-control);
-    background: var(--color-surface);
-    color: var(--color-primary);
-    font-size: var(--font-size-title);
-    font-weight: 600;
-    line-height: 44px;
-    letter-spacing: 0.2px;
-    box-shadow: none;
-
-    &:hover,
-    &:focus {
-        border-color: var(--color-primary);
-        background: var(--color-surface);
-        color: var(--color-primary);
-    }
-
-    &:hover {
-        color: var(--color-text);
     }
 }

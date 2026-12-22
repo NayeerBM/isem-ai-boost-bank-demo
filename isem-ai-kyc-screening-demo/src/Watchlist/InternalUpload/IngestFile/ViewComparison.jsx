@@ -32,7 +32,7 @@ function RecordTable({ title, rows }) {
         <section>
             <h3 className="text-title">{title}</h3>
             <DataTable
-                className="kyc-history-table compare-table compare-record-table"
+                className="app-table compare-table compare-record-table"
                 columns={RECORD_COLUMNS}
                 dataSource={rows}
                 tableLayout="fixed"
@@ -73,7 +73,7 @@ export default function ViewComparison({ row, onClose }) {
             )}
             {data && (
                 <DataTable
-                    className="kyc-history-table compare-table"
+                    className="app-table compare-table"
                     columns={FIELD_COLUMNS}
                     dataSource={searchRows(data[tab], query, SEARCH_KEYS)}
                     tableLayout="fixed"

@@ -13,7 +13,6 @@ import { withQuery } from "../../../utils/withQuery";
 import { matchColumns, noMatchColumns } from "../../Ubo/resultColumns";
 import { screenPeople } from "../../Ubo/uboData";
 import useUboQuery from "./useUboQuery";
-import "../KycSearch/KycSearch.scss";
 import "../UboMatchSelection/UboMatchSelection.scss";
 
 const TABS = [
@@ -38,7 +37,7 @@ export default function ScreeningOverview() {
     return (
         <>
             <div>
-                <LinkButton className="category-back" to={withQuery(UBO_SEARCH_RESULTS_PATH, { ...query, tab: "directors" })}>
+                <LinkButton className="back-button" to={withQuery(UBO_SEARCH_RESULTS_PATH, { ...query, tab: "directors" })}>
                     <BackArrowIcon />
                     Back
                 </LinkButton>

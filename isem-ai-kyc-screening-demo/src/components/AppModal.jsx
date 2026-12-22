@@ -1,6 +1,5 @@
 import { Modal } from "antd";
 import { ModalCloseIcon } from "../assets/SVGIcon/SVGLogo";
-import "../Watchlist/InternalUpload/IngestFile/IngestFile.scss";
 
 export default function AppModal({ width = 500, className = "", children, ...props }) {
     return (
@@ -9,7 +8,7 @@ export default function AppModal({ width = 500, className = "", children, ...pro
             centered
             footer={null}
             closeIcon={<ModalCloseIcon />}
-            className={`ingest-modal ${className}`}
+            className={`app-modal ${className}`}
             {...props}
         >
             {children}

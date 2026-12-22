@@ -8,6 +8,7 @@ import DocumentTypeCard from "../../Ubo/DocumentTypeCard";
 import { searchRows } from "../../../utils/searchRows";
 import { column } from "../../../utils/tableColumns";
 import { DOCUMENT_TYPES, findMatches } from "../../KycScreening/kycScreeningData";
+import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
 
 const COLUMNS = [
     column("source", "Info Source", 306, { render: (source) => <span className="ubo-match-source">{source}</span> }),
@@ -36,7 +37,7 @@ function CheckingForm({ record, onProceed }) {
                 <SearchInput aria-label="Search company records" value={query} onSearch={setQuery} />
             </div>
             <DataTable
-                className="kyc-history-table batch-table maintenance-table maintenance-table-tall"
+                className="app-table batch-table maintenance-table maintenance-table-tall"
                 columns={COLUMNS}
                 dataSource={searchRows(matches, query, SEARCH_KEYS)}
                 tableLayout="fixed"

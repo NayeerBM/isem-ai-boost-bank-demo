@@ -116,85 +116,7 @@
     }
 }
 
-.maintenance-table.kyc-history-table {
-    .ant-table-selection-column,
-    .ant-table-tbody > tr > td.ant-table-selection-column {
-        padding: 12px 12px 0 16px;
-        text-align: left;
-    }
-
-    .ant-table-thead > tr > th.ant-table-selection-column {
-        padding-top: 0;
-    }
-
-    .ant-table-tbody > tr {
-        cursor: pointer;
-    }
-
-    .ant-table-tbody > tr.ant-table-row-selected > td {
-        background: var(--color-surface);
-    }
-
-    &.maintenance-table-tall .ant-table-thead > tr > th {
-        height: 60px;
-    }
-}
-
-.batch-table .batch-action svg {
-    display: block;
-}
-
-.exposure-modal-row {
-    display: grid;
-    grid-template-columns: 180px minmax(0, 1fr);
-
-    & + & {
-        margin-top: var(--space-4);
-    }
-
-    > .text-label {
-        padding-top: 14px;
-    }
-
-    &:last-of-type > .text-label {
-        padding-top: 0;
-    }
-}
-
-.exposure-modal-footer {
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
-}
-
-.category-back.ant-btn {
-    display: inline-flex;
-    vertical-align: top;
-    align-items: center;
-    gap: 4px;
-    height: 30px;
-    margin-top: var(--space-4);
-    padding: 0 6px;
-    border: 0 solid currentcolor;
-    border-radius: var(--radius-pill);
-    background: var(--color-surface-muted);
-    font-size: var(--font-size-body);
-    font-weight: 500;
-    letter-spacing: 0.4px;
-
-    &:focus {
-        background: var(--color-surface-muted);
-        color: #40A9FF;
-    }
-
-    &:hover {
-        border-color: currentcolor;
-        background: var(--color-surface-muted);
-        color: rgb(0 0 0 / 85%);
-    }
-}
-
-.category-toolbar.kyc-history-actions .category-add.ant-btn {
+.category-toolbar.table-toolbar .category-add.ant-btn {
     height: 30px;
     padding: 0 8px;
     border: 0 solid;
@@ -262,14 +184,10 @@
     }
 }
 
-.maintenance-table.maintenance-table-middle .ant-table-tbody > tr > td {
-    padding-top: 24px;
-}
-
 .exposure-update {
     margin-top: 30px;
 
-    .kyc-history-pagination + .maintenance-toolbar,
+    .app-pagination + .maintenance-toolbar,
     .ant-table-wrapper + .maintenance-toolbar {
         margin-top: var(--space-4);
     }
@@ -283,35 +201,4 @@
     font-weight: 500;
     line-height: 18px;
     letter-spacing: 0.2px;
-}
-
-.record-table {
-    margin-top: var(--space-4);
-
-    .batch-toolbar {
-        margin-top: 0;
-    }
-
-    .maintenance-table.kyc-history-table {
-        margin-top: var(--space-4);
-    }
-}
-
-.toolbar-pill.ant-btn {
-    height: 30px;
-    padding: 0 8px;
-    border: 0;
-    border-radius: var(--radius-pill);
-    background: var(--color-text);
-    color: var(--color-on-dark);
-    font-size: var(--font-size-body);
-    font-weight: 500;
-    letter-spacing: 0.4px;
-
-    &:hover,
-    &:focus {
-        border-color: currentcolor;
-        background: var(--color-text);
-        color: var(--color-on-dark);
-    }
 }

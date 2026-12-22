@@ -11,9 +11,6 @@ import { downloadFile } from "../../../utils/downloadFile";
 import { withQuery } from "../../../utils/withQuery";
 import { DOCUMENTS, documentText, getPeople, newDocument, UBO_TABS } from "../../Ubo/uboData";
 import useUboQuery from "./useUboQuery";
-import "../KycSearch/KycSearch.scss";
-import "../UboMatchSelection/UboMatchSelection.scss";
-import "../UboMatchSelection/UboConfirmModal.scss";
 
 const TABLE_WIDTH = 1158;
 
@@ -72,12 +69,12 @@ export default function UboResults() {
                 open={open === "search"}
                 title="New Search"
                 onCancel={() => setOpen(null)}
-                wrapClassName="ubo-confirm-modal"
+                wrapClassName="confirm-modal"
             >
-                <p className="ubo-confirm-modal-text">
+                <p className="confirm-modal-text">
                     You are about to perform a new UBO screening. Please ensure you have the full document successfully downloaded before proceeding.
                 </p>
-                <div className="ubo-confirm-modal-buttons">
+                <div className="confirm-modal-buttons">
                     <Button className="kyc-secondary-button" onClick={() => setOpen(null)}>Back</Button>
                     <Button type="primary" className="kyc-primary-button" onClick={() => navigate(withQuery(KYC_SCREENING_PATH, { tab: "search" }))}>Proceed</Button>
                 </div>

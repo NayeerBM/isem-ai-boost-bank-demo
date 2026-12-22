@@ -4,8 +4,6 @@ import moment from "moment";
 import { FilterIcon, ModalCloseIcon, ModalResetIcon, RemoveIcon } from "../../assets/SVGIcon/SVGLogo";
 import { CONDITION_LABELS, CONDITIONS } from "../../utils/filterRows";
 import { DATE_FORMAT } from "../../utils/formatDate";
-import "../../Watchlist/KycScreening/KycSearch/KycSearch.scss";
-import "../../Watchlist/KycScreening/KycHistory/KycHistory.scss";
 import "./FilterModal.scss";
 
 const OPERATORS = [
@@ -84,7 +82,7 @@ export default function FilterModal({ label, columns, value, onChange }) {
         <>
             <Tooltip title="Filter">
                 <Button
-                    className={`kyc-history-filter${value.length ? " filter-button-active" : ""}`}
+                    className={`tool-button${value.length ? " filter-button-active" : ""}`}
                     aria-label={label}
                     onClick={show}
                 >

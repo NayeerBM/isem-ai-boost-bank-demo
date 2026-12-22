@@ -13,8 +13,6 @@ import { actionColumn, toFilterColumns, tooltipColumn } from "../../utils/tableC
 import { withQuery } from "../../utils/withQuery";
 import { getScreenings } from "./questnetScreeningData";
 import { screeningReport } from "./questnetReport";
-import "../KycScreening/KycHistory/KycHistory.scss";
-import "../BatchScreening/BatchScreening.scss";
 import "./QuestnetScreening.scss";
 
 const COLUMNS = [
@@ -57,7 +55,7 @@ export default function QuestnetScreening() {
 
     return (
         <div className="questnet-screening">
-            <div className="kyc-history-actions batch-toolbar">
+            <div className="table-toolbar batch-toolbar">
                 <SearchInput aria-label="Search screenings" {...searchProps} />
                 <FilterModal label="Filter screenings" {...filterProps} />
                 <LinkButton className="questnet-new-button" to={QUESTNET_NEW_SCREENING_PATH}>
@@ -66,7 +64,7 @@ export default function QuestnetScreening() {
             </div>
 
             <DataTable
-                className="kyc-history-table batch-table questnet-table"
+                className="app-table batch-table questnet-table"
                 loading={loading}
                 columns={columns}
                 {...tableProps}

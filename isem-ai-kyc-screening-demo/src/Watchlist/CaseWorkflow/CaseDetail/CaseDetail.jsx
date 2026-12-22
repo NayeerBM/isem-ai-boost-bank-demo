@@ -13,12 +13,6 @@ import { toOptions } from "../../../utils/toOptions";
 import { downloadFile } from "../../../utils/downloadFile";
 import { CURRENT_USER, findCase, SUB_STATUS, updateCase } from "../caseWorkflowData";
 import { newDocument } from "../../Ubo/uboData";
-import "../../KycScreening/KycSearch/KycSearch.scss";
-import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
-import "../../KycScreening/KycHistory/KycHistory.scss";
-import "../../BatchScreening/BatchScreening.scss";
-import "../../Maintenance/Maintenance.scss";
-import "../CaseWorkflow.scss";
 import "./CaseDetail.scss";
 
 const TABS = [

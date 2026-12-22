@@ -53,11 +53,11 @@ export default function Category() {
 
     return (
         <div className="category maintenance-list">
-            <LinkButton className="category-back" to={MAINTENANCE_PATH}>
+            <LinkButton className="back-button" to={MAINTENANCE_PATH}>
                 <BackArrowIcon />
                 <span>Back</span>
             </LinkButton>
-            <div className="kyc-history-actions batch-toolbar category-toolbar">
+            <div className="table-toolbar batch-toolbar category-toolbar">
                 <SearchInput
                     aria-label="Search categories"
                     value={query}

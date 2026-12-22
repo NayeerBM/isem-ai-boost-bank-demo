@@ -9,9 +9,6 @@ import {
 } from "../../../assets/SVGIcon/SVGLogo";
 import { column } from "../../../utils/tableColumns";
 import { TEMPLATE_NOTE } from "./uploadText";
-import "../../KycScreening/KycSearch/KycSearch.scss";
-import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
-import "../../KycScreening/KycHistory/KycHistory.scss";
 import "./BatchUpload.scss";
 
 const ERROR_COLUMNS = [column("fileName", "File Name", 205), column("message", "Message")];
@@ -60,7 +57,7 @@ export function UploadSection({ title, children, note }) {
     return (
         <section className="batch-upload-section">
             <div className="batch-upload-intro">
-                <h2 className="batch-upload-title">{title}</h2>
+                <h2 className="text-title">{title}</h2>
                 <p className="batch-upload-note">{note}</p>
             </div>
             <div className="batch-upload-body">{children}</div>
@@ -115,7 +112,7 @@ export function ErrorCard({ errors, onRevise }) {
             extra={(
                 <>
                     <DataTable
-                        className="kyc-history-table batch-error-table"
+                        className="app-table batch-error-table"
                         columns={ERROR_COLUMNS}
                         dataSource={errors}
                         tableLayout="fixed"

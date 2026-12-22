@@ -12,7 +12,6 @@ import {
     UsageUboIcon,
 } from "../../assets/SVGIcon/SVGLogo";
 import { APP_USAGE_UBO_PATH } from "../../routePaths";
-import "../../Watchlist/Maintenance/Maintenance.scss";
 import "./AppUsage.scss";
 
 const USAGES = [
@@ -32,7 +31,7 @@ export default function AppUsage() {
     return (
         <>
             <div>
-                <Button className="category-back" onClick={() => navigate(-1)}>
+                <Button className="back-button" onClick={() => navigate(-1)}>
                     <BackArrowIcon />
                     Back
                 </Button>

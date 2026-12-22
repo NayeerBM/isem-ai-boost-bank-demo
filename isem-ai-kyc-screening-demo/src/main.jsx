@@ -2,6 +2,9 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { HashRouter } from "react-router-dom";
 import "antd/dist/antd.css";
+import "./styles/form.scss";
+import "./styles/table.scss";
+import "./styles/modal.scss";
 import App from "./App";
 import "./index.scss";
 

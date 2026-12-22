@@ -1,5 +1,6 @@
+import StatusTag from "../../../components/StatusTag";
 import { useState } from "react";
-import { Tag, Tooltip } from "antd";
+import { Tooltip } from "antd";
 import { useSearchParams } from "react-router-dom";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
@@ -21,7 +22,7 @@ const COLUMNS = [
     column("screenedDate", "Screened Date", 270, { type: "Date" }),
     column("screenedBy", "Screened by", 266),
     column("status", "Document Status", 266, {
-        render: (status) => <Tag className={`kyc-status kyc-status-${status.toLowerCase()}`}>{status}</Tag>,
+        render: (status) => <StatusTag status={status} />,
     }),
 ];
 const FILTER_COLUMNS = toFilterColumns(COLUMNS);
@@ -49,7 +50,7 @@ export default function KycHistory() {
                 <Tooltip title="View">
                     <LinkButton
                         type="text"
-                        className="kyc-history-view"
+                        className="table-view"
                         aria-label={`View ${row.parameter}`}
                         to={VIEW_PATHS[tab](row)}
                     >
@@ -57,7 +58,7 @@ export default function KycHistory() {
                     </LinkButton>
                 </Tooltip>
             )),
-            className: "kyc-history-action",
+            className: "table-action",
         },
     ];
 
@@ -76,14 +77,14 @@ export default function KycHistory() {
                 onChange={changeTab}
             />
 
-            <div className="kyc-history-actions">
+            <div className="table-toolbar">
                 <SearchInput aria-label="Search history" {...searchProps} />
 
                 <FilterModal label="Filter history" {...filterProps} />
             </div>
 
             <DataTable
-                className="kyc-history-table"
+                className="app-table"
                 loading={loading}
                 columns={columns}
                 {...tableProps}

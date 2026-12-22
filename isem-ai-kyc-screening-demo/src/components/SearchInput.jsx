@@ -12,7 +12,7 @@ export default function SearchInput({ className = "", value, ...props }) {
 
     return (
         <Input.Search
-            className={`kyc-history-search ${className}`}
+            className={`search-box ${className}`}
             placeholder="Search"
             prefix={<SearchIcon />}
             allowClear

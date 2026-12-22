@@ -138,12 +138,12 @@ function AssignForm({ action, record, onApply }) {
 
     return (
         <>
-            <dl className="case-modal-info">
+            <dl className="modal-info">
                 {[["Case ID", record.caseId], ["Current Assignee", record.assignee], ["Current Case Level", record.level]]
                     .map(([label, value]) => <InfoRow key={label} label={label} value={value} />)}
             </dl>
             {action !== "Review" && [["location", "Location", LOCATIONS], ["assignee", "New Assignee", USERS]].map(([key, label, list]) => (
-                <div key={key} className="exposure-modal-row">
+                <div key={key} className="modal-form-row">
                     <label className="text-label" htmlFor={`case-${key}`}>{label}</label>
                     <Select
                         id={`case-${key}`}
@@ -156,11 +156,11 @@ function AssignForm({ action, record, onApply }) {
                     />
                 </div>
             ))}
-            <div className="exposure-modal-row">
+            <div className="modal-form-row">
                 <span className="text-label">Justification</span>
                 <RichText value={values.justification} onChange={(justification) => update({ justification })} />
             </div>
-            <div className="exposure-modal-footer">
+            <div className="modal-form-footer">
                 <Button type="primary" className="kyc-primary-button" onClick={submit}>Submit</Button>
             </div>
         </>
@@ -182,7 +182,7 @@ export function CaseDetailsModal({ row, name, onClose }) {
                 <>
                     <h2 className="case-modal-title">{row.caseId}</h2>
                     <p className="case-modal-name">{name}</p>
-                    <dl className="case-modal-info">
+                    <dl className="modal-info">
                         {[["Case Status", row.status], ["Sub Status", row.subStatus], ["Created Date", row.createdDate], ["Completed Date", row.completedDate ?? "-"], ["Assignee", row.assignee ?? "-"]]
                             .map(([label, value]) => <InfoRow key={label} label={label} value={value} />)}
                     </dl>

@@ -18,8 +18,6 @@ import {
     MORE_TABS,
     RELATED_TABS,
 } from "../questnetScreeningData";
-import "../../KycScreening/KycHistory/KycHistory.scss";
-import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
 import "./ScreeningDetail.scss";
 
 const DATE = /^\d{2}-\d{2}-\d{4}$/;
@@ -74,7 +72,7 @@ function DetailTable({ name, table, rows }) {
 
     return (
         <section className="questnet-table-block">
-            <div className="kyc-history-actions questnet-table-actions">
+            <div className="table-toolbar questnet-table-actions">
                 <SearchInput
                     aria-label={`Search ${table.columns[0][1]}`}
                     value={query}
@@ -83,7 +81,7 @@ function DetailTable({ name, table, rows }) {
                 <FilterModal label={`Filter ${table.columns[0][1]}`} columns={filterColumns} value={filters} onChange={setFilters} />
             </div>
             <DataTable
-                className="kyc-history-table questnet-detail-table"
+                className="app-table questnet-detail-table"
                 loading={loading}
                 columns={table.columns.map(([key, title, width]) => tooltipColumn(key, title, width))}
                 dataSource={searchRows(filterRows(rows, filters, filterColumns), query, keys)}

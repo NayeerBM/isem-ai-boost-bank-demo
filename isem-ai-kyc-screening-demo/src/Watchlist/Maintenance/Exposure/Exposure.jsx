@@ -100,7 +100,7 @@ function SearchStep({ onNext }) {
         <>
             <section className="batch-upload-section">
                 <div className="batch-upload-intro">
-                    <h2 className="batch-upload-title">Search Record</h2>
+                    <h2 className="text-title">Search Record</h2>
                 </div>
                 <div className="batch-upload-body">
                     <div className="kyc-field">

@@ -195,3 +195,17 @@ body,
         box-shadow: 0 0 5px 2px rgb(255 255 255 / 50%);
     }
 }
+
+.ant-tooltip {
+    .ant-tooltip-inner {
+        padding: 8px 16px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-chip);
+        background: var(--color-surface);
+        color: var(--color-text);
+        font-size: var(--font-size-body);
+        font-weight: 500;
+        line-height: 1.5;
+        letter-spacing: 0.2px;
+    }
+}

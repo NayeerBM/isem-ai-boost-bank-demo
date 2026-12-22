@@ -7,8 +7,6 @@ import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { QUESTNET_SCREENING_DETAIL_PATH, QUESTNET_SCREENING_PATH } from "../../../routePaths";
 import { withQuery } from "../../../utils/withQuery";
 import { addScreening } from "../questnetScreeningData";
-import "../../KycScreening/KycSearch/KycSearch.scss";
-import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
 import "./NewScreening.scss";
 
 const FORMATS = [".jpg", ".png", ".gif", ".txt", ".doc", ".docx", ".xlx", ".xlsx", ".pdf", ".msg", ".pst", ".edb", ".ost", ".eml", ".mbox"];

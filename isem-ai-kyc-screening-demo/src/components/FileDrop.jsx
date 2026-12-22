@@ -1,6 +1,5 @@
 import { Button, Upload } from "antd";
 import { DeleteIcon, UploadPicIcon } from "../assets/SVGIcon/SVGLogo";
-import "../Watchlist/KycScreening/KycSearch/KycSearch.scss";
 
 export default function FileDrop({ files, formats, hint, className = "", onChange }) {
     const addFile = (file) => {

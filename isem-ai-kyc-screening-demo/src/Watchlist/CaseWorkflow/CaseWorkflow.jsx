@@ -24,8 +24,6 @@ import { downloadFile } from "../../utils/downloadFile";
 import { actionColumn, column, stackedColumn, toFilterColumns } from "../../utils/tableColumns";
 import { withQuery } from "../../utils/withQuery";
 import { CASE_TABS, CURRENT_USER, getCases } from "./caseWorkflowData";
-import "../KycScreening/KycHistory/KycHistory.scss";
-import "../BatchScreening/BatchScreening.scss";
 import "./CaseWorkflow.scss";
 
 const COLUMNS = [
@@ -94,7 +92,7 @@ export default function CaseWorkflow() {
         <div className="case-workflow">
             <SegmentTabs label="Cases" items={CASE_TABS} value={tab} onChange={changeTab} />
 
-            <div className="kyc-history-actions batch-toolbar">
+            <div className="table-toolbar batch-toolbar">
                 <SearchInput aria-label="Search cases" {...searchProps} />
                 <FilterModal label="Filter cases" {...filterProps} />
                 <ToolButton
@@ -123,7 +121,7 @@ export default function CaseWorkflow() {
             </div>
 
             <DataTable
-                className="kyc-history-table batch-table case-table"
+                className="app-table batch-table case-table"
                 loading={loading}
                 columns={columns}
                 {...tableProps}

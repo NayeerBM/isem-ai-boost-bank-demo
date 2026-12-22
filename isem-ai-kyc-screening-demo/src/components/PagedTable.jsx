@@ -2,9 +2,6 @@ import { useState } from "react";
 import DataTable from "./DataTable/DataTable";
 import TablePager from "./TablePager";
 import { PAGE_SIZES } from "../utils/pageSizes";
-import "../Watchlist/KycScreening/KycHistory/KycHistory.scss";
-import "../Watchlist/BatchScreening/BatchScreening.scss";
-import "../Watchlist/Maintenance/Maintenance.scss";
 
 export default function PagedTable({ rows, className = "", ...props }) {
     const [page, setPage] = useState(1);
@@ -14,7 +11,7 @@ export default function PagedTable({ rows, className = "", ...props }) {
     return (
         <>
             <DataTable
-                className={`kyc-history-table batch-table maintenance-table ${className}`}
+                className={`app-table batch-table maintenance-table ${className}`}
                 dataSource={rows}
                 pagination={{ current, pageSize, position: ["none"] }}
                 {...props}

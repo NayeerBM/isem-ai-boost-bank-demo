@@ -25,7 +25,7 @@ export default function MatchDetailModal({ row, onClose }) {
             onCancel={onClose}
         >
             {row && (
-                <dl className="case-modal-info">
+                <dl className="modal-info">
                     {FIELDS.filter(([key]) => row[key] !== undefined).map(([key, label]) => (
                         <div key={key}>
                             <dt>{label}</dt>

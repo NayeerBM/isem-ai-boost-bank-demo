@@ -6,7 +6,6 @@ import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { toOptions } from "../../../utils/toOptions";
 import { plainText } from "../../../utils/plainText";
 import { EXPOSURES } from "../maintenanceData";
-import "../../KycScreening/KycSearch/KycSearch.scss";
 
 function UpdateForm({ row, onSave }) {
     const [values, setValues] = useState({
@@ -31,7 +30,7 @@ function UpdateForm({ row, onSave }) {
 
     return (
         <>
-            <div className="exposure-modal-row">
+            <div className="modal-form-row">
                 <label className="text-label" htmlFor="exposure-findings">Findings</label>
                 <Input
                     id="exposure-findings"
@@ -40,7 +39,7 @@ function UpdateForm({ row, onSave }) {
                     onChange={(event) => update({ findings: event.target.value })}
                 />
             </div>
-            <div className="exposure-modal-row">
+            <div className="modal-form-row">
                 <label className="text-label" htmlFor="exposure-exposure">Exposure</label>
                 <Select
                     id="exposure-exposure"
@@ -52,11 +51,11 @@ function UpdateForm({ row, onSave }) {
                     onChange={(exposure) => update({ exposure })}
                 />
             </div>
-            <div className="exposure-modal-row">
+            <div className="modal-form-row">
                 <span className="text-label">Justification</span>
                 <RichText value={values.justification} onChange={(justification) => update({ justification })} />
             </div>
-            <div className="exposure-modal-footer">
+            <div className="modal-form-footer">
                 <Button type="primary" className="kyc-primary-button" loading={saving} onClick={save}>Save</Button>
             </div>
         </>

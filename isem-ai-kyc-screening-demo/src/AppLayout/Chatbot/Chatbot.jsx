@@ -43,7 +43,7 @@ export default function Chatbot({ onClose }) {
         <section className="chatbot" aria-labelledby="chatbot-title">
             <header className="chatbot-header">
                 <ChatbotIcon />
-                <h2 id="chatbot-title" className="chatbot-title">Chatbot</h2>
+                <h2 id="chatbot-title" className="text-title">Chatbot</h2>
                 <div className="chatbot-controls">
                     <Button className="chatbot-control" aria-label="Start a new chat" onClick={restart}>
                         <ChatRefreshIcon />

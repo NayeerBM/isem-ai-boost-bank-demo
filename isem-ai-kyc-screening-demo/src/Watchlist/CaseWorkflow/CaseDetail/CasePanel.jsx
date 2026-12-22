@@ -123,7 +123,7 @@ function AiSummary({ record }) {
                 </>
             )}
             <Modal
-                className="ingest-modal case-ai-modal"
+                className="app-modal case-ai-modal"
                 open={full}
                 width="80%"
                 footer={null}

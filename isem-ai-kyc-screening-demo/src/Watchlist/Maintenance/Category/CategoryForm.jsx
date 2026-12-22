@@ -5,7 +5,6 @@ import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import { toOptions } from "../../../utils/toOptions";
 import { ALL_PEP, ALL_SIC, PEP_LIST, SANCTION_LIST, saveCategory, SIC_LIST } from "../maintenanceData";
-import "../../KycScreening/UboMatchSelection/UboConfirmModal.scss";
 
 const EMPTY = { number: null, description: "", pep: [], sic: [], sanction: [] };
 
@@ -139,9 +138,9 @@ export default function CategoryForm({ row, onClose }) {
                 closable={false}
                 footer={null}
                 onCancel={() => setWarning(false)}
-                wrapClassName="ubo-confirm-modal"
+                wrapClassName="confirm-modal"
             >
-                <p className="ubo-confirm-modal-text">
+                <p className="confirm-modal-text">
                     Screening against
                     {" "}
                     <strong>All Special Interest Category List</strong>
@@ -151,7 +150,7 @@ export default function CategoryForm({ row, onClose }) {
                     <strong>Sanction List</strong>
                     . The filtering applied under the sanction list will be automatically cleared.
                 </p>
-                <div className="ubo-confirm-modal-buttons">
+                <div className="confirm-modal-buttons">
                     <Button className="kyc-secondary-button" onClick={() => setWarning(false)}>Cancel</Button>
                     <Button
                         type="primary"

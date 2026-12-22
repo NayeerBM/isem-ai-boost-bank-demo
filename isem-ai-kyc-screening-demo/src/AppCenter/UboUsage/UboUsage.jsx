@@ -7,10 +7,6 @@ import { BackArrowIcon } from "../../assets/SVGIcon/SVGLogo";
 import { APP_USAGE_PATH } from "../../routePaths";
 import { CHART_TOOLTIP_PROPS, GRID_COLOR, X_AXIS_PROPS, Y_AXIS_PROPS } from "../../styles/chartTheme";
 import { filterRows } from "../../utils/filterRows";
-import "../../Watchlist/Maintenance/Maintenance.scss";
-import "../../Watchlist/KycScreening/KycSearch/KycSearch.scss";
-import "../../Watchlist/KycScreening/KycHistory/KycHistory.scss";
-import "../../Watchlist/BatchScreening/BatchScreening.scss";
 import "./UboUsage.scss";
 
 const LIMIT = 1000;
@@ -114,7 +110,7 @@ export default function UboUsage() {
     return (
         <>
             <div>
-                <LinkButton className="category-back" to={APP_USAGE_PATH}>
+                <LinkButton className="back-button" to={APP_USAGE_PATH}>
                     <BackArrowIcon />
                     Back
                 </LinkButton>

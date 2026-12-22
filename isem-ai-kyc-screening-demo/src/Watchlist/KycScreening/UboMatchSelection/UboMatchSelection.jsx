@@ -1,3 +1,4 @@
+import "../../Ubo/Ubo.scss";
 import { useState } from "react";
 import { Button } from "antd";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -77,7 +78,7 @@ export default function UboMatchSelection() {
             </div>
 
             <DataTable
-                className={`ubo-match-table${found ? "" : " ubo-match-table-empty"}`}
+                className={`app-table ubo-match-table${found ? "" : " ubo-match-table-empty"}`}
                 loading={loading}
                 columns={COLUMNS}
                 dataSource={rows}

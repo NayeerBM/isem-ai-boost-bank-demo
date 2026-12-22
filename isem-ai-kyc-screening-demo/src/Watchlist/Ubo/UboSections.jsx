@@ -34,7 +34,7 @@ function CorporateInfo({ record, documents, width }) {
                 <>
                     <InfoCard title="Address Information" items={record.address} />
                     <DataTable
-                        className="kyc-history-table batch-table maintenance-table maintenance-table-tall"
+                        className="app-table batch-table maintenance-table maintenance-table-tall"
                         columns={fitColumns(CAPITAL_COLUMNS, width)}
                         dataSource={record.capital}
                         pagination={false}
