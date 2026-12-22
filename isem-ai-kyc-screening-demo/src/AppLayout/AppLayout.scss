@@ -1,14 +1,20 @@
 .app-layout {
-    min-height: 100vh;
+    // devtest: only the page and the menu scroll, the header stays.
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
 
     &-body {
         display: flex;
+        flex: 1;
+        min-height: 0;
     }
 
     &-content {
         flex: 1;
         min-width: 0;
         padding: var(--space-5);
+        overflow: auto;
 
         &-wide {
             padding-left: var(--space-1);
@@ -17,10 +23,10 @@
 }
 
 .app-header {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 10;
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
     height: var(--header-height);
@@ -138,16 +144,13 @@
 }
 
 .sidebar.ant-layout-sider {
-    position: sticky;
-    top: var(--header-height);
     flex-shrink: 0;
-    height: calc(100vh - var(--header-height));
     background: var(--color-surface-muted);
 
     .ant-layout-sider-children {
         display: flex;
         flex-direction: column;
-        overflow: hidden auto;
+        overflow: hidden;
         padding: 10px var(--space-5);
     }
 
@@ -158,6 +161,12 @@
 
 // antd Menu dressed as the Figma navbar: 40px rows, 12px radius, 12px/500.
 .sidebar .sidebar-menu.ant-menu {
+    flex: 0 1 auto;
+    min-height: 0;
+    width: calc(100% + var(--space-5));
+    margin-right: calc(-1 * var(--space-5));
+    padding-right: var(--space-5);
+    overflow: hidden auto;
     border: 0;
     background: transparent;
     color: var(--color-text-secondary);

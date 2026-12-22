@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Badge, Breadcrumb, Button, Layout, Menu, Tooltip } from "antd";
 import { Link, useLocation } from "react-router-dom";
 import logo from "../assets/images/logo.png";
@@ -123,12 +123,18 @@ function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
 }
 
 export default function AppLayout({ currentRoute, children }) {
-    const { search } = useLocation();
+    const { pathname, search } = useLocation();
+    const contentRef = useRef(null);
     const [wideCollapsed, setWideCollapsed] = useState(false);
     const [narrowCollapsed, setNarrowCollapsed] = useState(true);
     const collapsed = currentRoute.narrowMenu ? narrowCollapsed : wideCollapsed;
     const setCollapsed = currentRoute.narrowMenu ? setNarrowCollapsed : setWideCollapsed;
     const [chatOpen, setChatOpen] = useState(false);
+
+    // The content area scrolls, not the window, so a new page has to start at the top itself.
+    useLayoutEffect(() => {
+        contentRef.current.scrollTo(0, 0);
+    }, [pathname]);
 
     return (
         <div className="app-layout">
@@ -146,7 +152,7 @@ export default function AppLayout({ currentRoute, children }) {
                     collapsed={collapsed}
                     onCollapsedChange={setCollapsed}
                 />
-                <main className={`app-layout-content${collapsed ? " app-layout-content-wide" : ""}`}>
+                <main ref={contentRef} className={`app-layout-content${collapsed ? " app-layout-content-wide" : ""}`}>
                     <Breadcrumb className="breadcrumb" separator=" > ">
                         {currentRoute.crumbs.slice(0, -1).map(({ label, path, keepQuery }) => (
                             <Breadcrumb.Item key={path}>

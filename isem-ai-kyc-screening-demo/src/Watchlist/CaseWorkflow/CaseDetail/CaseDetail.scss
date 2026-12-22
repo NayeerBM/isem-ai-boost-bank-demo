@@ -2,14 +2,17 @@
     margin-top: 80px;
 }
 
-.case-detail {
+// The page scrolls beside the fixed panel, so its scrollbar is not under it.
+.app-layout-content:has(.case-detail) {
     margin-right: 476px;
     transition: margin 0.2s;
+}
 
-    &.case-detail-rail-open {
-        margin-right: 600px;
-    }
+.app-layout-content:has(.case-detail-rail-open) {
+    margin-right: 600px;
+}
 
+.case-detail {
     .maintenance-table.kyc-history-table {
         margin-top: var(--space-4);
     }
