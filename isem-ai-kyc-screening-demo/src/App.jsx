@@ -8,7 +8,7 @@ import UboMatchSelection from "./Watchlist/KycScreening/UboMatchSelection/UboMat
 import UboResults from "./Watchlist/KycScreening/UboResults/UboResults";
 import ScreeningOverview from "./Watchlist/KycScreening/UboResults/ScreeningOverview";
 import NameResults from "./Watchlist/KycScreening/UboResults/NameResults";
-import LoginPage from "./LoginPage/LoginPage";
+// import LoginPage from "./LoginPage/LoginPage";
 import QuestnetScreening from "./Watchlist/QuestnetScreening/QuestnetScreening";
 import NewScreening from "./Watchlist/QuestnetScreening/NewScreening/NewScreening";
 import ScreeningDetail from "./Watchlist/QuestnetScreening/ScreeningDetail/ScreeningDetail";
@@ -46,7 +46,7 @@ import {
     UBO_NAME_RESULTS_PATH,
     UBO_SCREENING_OVERVIEW_PATH,
     UBO_SEARCH_RESULTS_PATH,
-    LOGIN_PATH,
+    // LOGIN_PATH,
     PEOPLE_PATH,
     SETTINGS_PATH,
     UBO_VIEW_SAMPLE_PATH,
@@ -218,7 +218,7 @@ const ROUTES = [
         [SETTINGS_PATH, "Settings"],
         [GUIDEBOOK_PATH, "Guidebook"],
     ].map(([path, title]) => ({ path, menuPath: null, crumbs: [title], Page: PendingPage })),
-    { path: LOGIN_PATH, menuPath: null, crumbs: ["Login"], Page: LoginPage, bare: true },
+    // { path: LOGIN_PATH, menuPath: null, crumbs: ["Login"], Page: LoginPage, bare: true },
 ];
 
 function RoutePage({ route }) {

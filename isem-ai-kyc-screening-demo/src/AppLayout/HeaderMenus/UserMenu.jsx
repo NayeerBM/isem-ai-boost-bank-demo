@@ -1,5 +1,5 @@
-import { Avatar, Button, Popover } from "antd";
-import { Link } from "react-router-dom";
+import { Avatar, Button, message, Popover } from "antd";
+// import { Link } from "react-router-dom";
 import {
     LogOutIcon,
     UserMenuBriefcaseIcon,
@@ -7,7 +7,7 @@ import {
     UserMenuMapPinIcon,
     UserMenuUserIcon,
 } from "../../assets/SVGIcon/SVGLogo";
-import { LOGIN_PATH } from "../../routePaths";
+// import { LOGIN_PATH } from "../../routePaths";
 import "./HeaderMenus.scss";
 
 const USER = {
@@ -51,10 +51,11 @@ export default function UserMenu() {
                     <strong>Last Login</strong>
                     {`: ${USER.lastLogin}`}
                 </p>
-                <Link className="user-menu-logout" to={LOGIN_PATH}>
+                {/* No login page yet: turn back into <Link to={LOGIN_PATH}> when there is one. */}
+                <Button type="link" className="user-menu-logout" onClick={() => message.info("Log out is not available yet.")}>
                     <LogOutIcon className="user-menu-icon" />
                     <span>Log Out</span>
-                </Link>
+                </Button>
             </div>
         </div>
     );

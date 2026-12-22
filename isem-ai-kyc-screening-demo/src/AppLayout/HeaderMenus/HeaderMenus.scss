@@ -146,18 +146,25 @@
         }
     }
 
-    &-logout {
+    &-logout.ant-btn {
         display: flex;
         gap: var(--space-2);
         width: fit-content;
+        height: auto;
+        padding: 0;
+        border: 0;
         color: var(--color-link);
+        font-size: inherit;
         font-weight: 600;
+        line-height: inherit;
+        letter-spacing: inherit;
 
         span {
             text-decoration: underline;
         }
 
-        &:hover {
+        &:hover,
+        &:focus {
             color: var(--color-link);
         }
     }
