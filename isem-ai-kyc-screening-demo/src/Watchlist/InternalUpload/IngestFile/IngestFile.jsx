@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Button, Input, Modal, Select, Table } from "antd";
+import { Button, Input, Modal, Select } from "antd";
+import DataTable from "../../../components/DataTable/DataTable";
 import { ModalCloseIcon, SearchIcon, UploadDoneIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import TablePager from "../../../components/TablePager";
@@ -96,7 +97,7 @@ function ReviewTable({ rows, setRows, onBack, onConfirm }) {
                     }}
                 />
             </div>
-            <Table
+            <DataTable
                 className="kyc-history-table batch-table ingest-table"
                 columns={columns}
                 dataSource={shown}

@@ -1,4 +1,5 @@
-import { Button, Radio, Steps, Table, Tooltip, Upload } from "antd";
+import { Button, Radio, Steps, Tooltip, Upload } from "antd";
+import DataTable from "../../../components/DataTable/DataTable";
 import {
     DeleteIcon,
     InfoCircleIcon,
@@ -144,7 +145,7 @@ export function ErrorCard({ errors, onRevise }) {
                 The batch upload failed. The error(s) listed below has been found in the following files.
                 You may need to rectify the errors and do another upload attempt.
             </p>
-            <Table
+            <DataTable
                 className="kyc-history-table batch-error-table"
                 columns={ERROR_COLUMNS}
                 dataSource={errors}

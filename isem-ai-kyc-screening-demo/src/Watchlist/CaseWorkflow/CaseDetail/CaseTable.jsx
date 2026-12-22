@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Input, Table } from "antd";
+import { Input } from "antd";
+import DataTable from "../../../components/DataTable/DataTable";
 import { SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
 import FilterModal from "../../../components/FilterModal/FilterModal";
 import TablePager from "../../../components/TablePager";
@@ -68,7 +69,7 @@ export default function CaseTable({ name, columns, rows, action, selected, onSel
                 />
                 <FilterModal label={`Filter ${name}`} columns={filterColumns} value={filters} onChange={change(setFilters)} />
             </div>
-            <Table
+            <DataTable
                 className={`kyc-history-table batch-table maintenance-table ${className}`}
                 loading={loading}
                 columns={tableColumns}

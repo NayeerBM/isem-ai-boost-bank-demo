@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Input, Table, Tag, Tooltip } from "antd";
+import { Input, Tag, Tooltip } from "antd";
+import DataTable from "../../../components/DataTable/DataTable";
 import {
     SearchIcon,
     ViewIcon,
@@ -157,7 +158,7 @@ export default function KycHistory() {
                 />
             </div>
 
-            <Table
+            <DataTable
                 className="kyc-history-table"
                 loading={loading}
                 columns={columns}

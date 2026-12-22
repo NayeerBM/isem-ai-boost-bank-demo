@@ -1,5 +1,5 @@
+import DataTable from "../../components/DataTable/DataTable";
 import { useState } from "react";
-import { Table } from "antd";
 import TablePager from "../../components/TablePager";
 import { PAGE_SIZES } from "../../utils/pageSizes";
 import "../KycScreening/KycHistory/KycHistory.scss";
@@ -13,7 +13,7 @@ export default function PagedTable({ rows, className = "", ...props }) {
 
     return (
         <>
-            <Table
+            <DataTable
                 className={`kyc-history-table batch-table maintenance-table ${className}`}
                 dataSource={rows}
                 tableLayout="fixed"

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Input, Modal, Table } from "antd";
+import { Input, Modal } from "antd";
+import DataTable from "../../../components/DataTable/DataTable";
 import { ModalCloseIcon, SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
 import MatchChip from "../../../components/MatchChip";
 import SegmentTabs from "../../../components/SegmentTabs";
@@ -38,7 +39,7 @@ function RecordTable({ title, rows }) {
     return (
         <section>
             <h3 className="text-title">{title}</h3>
-            <Table
+            <DataTable
                 className="kyc-history-table compare-table compare-record-table"
                 columns={RECORD_COLUMNS}
                 dataSource={rows}
@@ -87,7 +88,7 @@ export default function ViewComparison({ row, onClose }) {
                 </div>
             )}
             {data && (
-                <Table
+                <DataTable
                     className="kyc-history-table compare-table"
                     columns={FIELD_COLUMNS}
                     dataSource={data[tab].filter((item) =>

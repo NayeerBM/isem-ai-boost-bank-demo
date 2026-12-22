@@ -131,20 +131,6 @@
         background: var(--color-surface);
     }
 
-    .ant-radio-inner {
-        width: 18px;
-        height: 18px;
-        border-color: var(--color-border);
-    }
-
-    .ant-radio-checked .ant-radio-inner {
-        border-color: var(--color-primary);
-
-        &::after {
-            background-color: var(--color-primary);
-        }
-    }
-
     &.maintenance-table-tall .ant-table-thead > tr > th {
         height: 60px;
     }

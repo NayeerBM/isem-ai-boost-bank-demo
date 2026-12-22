@@ -85,7 +85,7 @@ export default function CaseDetail() {
     const [view, setView] = useState("logs");
     const [action, setAction] = useState(null);
 
-    if (!record) return <Empty className="case-missing" />;
+    if (!record) return <Empty className="case-missing" image={Empty.PRESENTED_IMAGE_SIMPLE} />;
 
     const save = (values) => {
         updateCase(caseId, values);

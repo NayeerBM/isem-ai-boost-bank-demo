@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Input, Table, Tooltip } from "antd";
+import { Input, Tooltip } from "antd";
+import DataTable from "../../components/DataTable/DataTable";
 import useLoading from "../../hooks/useLoading";
 import { FileDownloadIcon, SearchIcon, ViewIcon } from "../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../components/ActionButton";
@@ -116,7 +117,7 @@ export default function QuestnetScreening() {
                 </LinkButton>
             </div>
 
-            <Table
+            <DataTable
                 className="kyc-history-table batch-table questnet-table"
                 loading={loading}
                 columns={columns}

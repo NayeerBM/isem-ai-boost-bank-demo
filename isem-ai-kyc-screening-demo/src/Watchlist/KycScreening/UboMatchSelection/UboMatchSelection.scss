@@ -197,52 +197,6 @@
     .ant-table-tbody > tr > td.ant-table-selection-column {
         padding: 12px 0 0 20px;
     }
-
-    .ant-radio-wrapper,
-    .ant-radio {
-        display: block;
-        top: 0;
-        margin: 0;
-        line-height: 0;
-    }
-
-    .ant-radio-inner {
-        width: 18px;
-        height: 18px;
-        border-color: var(--color-border);
-
-        &::after {
-            top: 2px;
-            left: 2px;
-            width: 12px;
-            height: 12px;
-            margin: 0;
-            background: var(--color-primary);
-            transform: scale(0);
-        }
-    }
-
-    .ant-radio-checked .ant-radio-inner {
-        border-color: var(--color-border);
-
-        &::after {
-            transform: scale(1);
-        }
-    }
-
-    .ant-radio-checked::after {
-        border-color: var(--color-primary);
-    }
-
-    .ant-table-tbody > tr.ant-table-placeholder > td {
-        height: 120px;
-        padding: 20px 0;
-        border-bottom: 0;
-    }
-
-    .ant-empty-normal {
-        margin: 0;
-    }
 }
 
 .ubo-document {

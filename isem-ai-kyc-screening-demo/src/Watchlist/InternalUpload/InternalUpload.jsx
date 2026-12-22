@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Button, Input, message, Table, Tag, Tooltip } from "antd";
+import { Button, Input, message, Tag, Tooltip } from "antd";
+import DataTable from "../../components/DataTable/DataTable";
 import { FileSyncOutlined } from "@ant-design/icons";
 import { useSearchParams } from "react-router-dom";
 import {
@@ -233,7 +234,7 @@ export default function InternalUpload() {
                 </LinkButton>
             </div>
 
-            <Table
+            <DataTable
                 className="kyc-history-table batch-table"
                 loading={loading}
                 columns={columns}

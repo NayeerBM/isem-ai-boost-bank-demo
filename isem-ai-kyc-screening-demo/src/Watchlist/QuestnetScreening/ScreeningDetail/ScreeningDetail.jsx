@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Button, Empty, Input, Table, Tooltip } from "antd";
+import { Button, Empty, Input, Tooltip } from "antd";
+import DataTable from "../../../components/DataTable/DataTable";
 import { useSearchParams } from "react-router-dom";
 import { SearchIcon } from "../../../assets/SVGIcon/SVGLogo";
 import LinkButton from "../../../components/LinkButton";
@@ -112,7 +113,7 @@ function DetailTable({ name, table, rows }) {
                 />
                 <FilterModal label={`Filter ${table.columns[0][1]}`} columns={filterColumns} value={filters} onChange={setFilters} />
             </div>
-            <Table
+            <DataTable
                 className="kyc-history-table questnet-detail-table"
                 loading={loading}
                 columns={columns}
@@ -141,7 +142,7 @@ export default function ScreeningDetail() {
     if (!order) {
         return (
             <div className="questnet-detail questnet-detail-missing">
-                <Empty description="Screening order not found">
+                <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Screening order not found">
                     <LinkButton type="primary" className="kyc-primary-button" to={QUESTNET_SCREENING_PATH}>Back</LinkButton>
                 </Empty>
             </div>

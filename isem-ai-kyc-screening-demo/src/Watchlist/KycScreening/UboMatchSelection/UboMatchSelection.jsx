@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Button, Empty, Input, Table } from "antd";
+import { Button, Input } from "antd";
+import DataTable from "../../../components/DataTable/DataTable";
 import {
     EditIcon,
     FileTextIcon,
@@ -166,14 +167,13 @@ export default function UboMatchSelection() {
                 </div>
             </div>
 
-            <Table
+            <DataTable
                 className={`ubo-match-table${found ? "" : " ubo-match-table-empty"}`}
                 loading={loading}
                 columns={COLUMNS}
                 dataSource={rows}
                 tableLayout="fixed"
                 pagination={false}
-                locale={{ emptyText: <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="No data" /> }}
                 rowSelection={{
                     type: "radio",
                     columnWidth: 50,

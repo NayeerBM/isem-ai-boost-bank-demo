@@ -1,0 +1,54 @@
+.data-table.ant-table-wrapper {
+    .ant-spin-dot {
+        font-size: 12px;
+    }
+
+    .ant-table .ant-table-tbody > tr.ant-table-placeholder > td {
+        height: auto;
+        padding: 16px;
+        border-bottom: 0;
+        font-size: var(--font-size-body);
+        text-align: center;
+    }
+
+    .ant-empty {
+        margin: 32px 0;
+        font-size: var(--font-size-body);
+        font-weight: 400;
+        line-height: 1.5715;
+        letter-spacing: normal;
+    }
+
+    .ant-radio-wrapper {
+        display: block;
+        margin: 0;
+        line-height: 0;
+    }
+
+    .ant-radio {
+        top: 0;
+    }
+
+    .ant-radio .ant-radio-inner {
+        width: 18px;
+        height: 18px;
+        border-color: var(--color-border);
+
+        &::after {
+            width: 18px;
+            height: 18px;
+            margin: -9px 0 0 -9px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+        }
+    }
+
+    .ant-radio-checked .ant-radio-inner::after {
+        transform: scale(0.67);
+    }
+}
+
+// The pager shows only once there are rows.
+.data-table-empty + .kyc-history-pagination {
+    display: none;
+}

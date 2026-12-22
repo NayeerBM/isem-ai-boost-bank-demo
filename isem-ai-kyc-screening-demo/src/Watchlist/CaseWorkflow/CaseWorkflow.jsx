@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Button, Checkbox, Input, message, Popover, Table, Tooltip } from "antd";
+import { Button, Checkbox, Input, message, Popover, Tooltip } from "antd";
+import DataTable from "../../components/DataTable/DataTable";
 import { useSearchParams } from "react-router-dom";
 import {
     ClosedCaseIcon,
@@ -195,7 +196,7 @@ export default function CaseWorkflow() {
                 </Tooltip>
             </div>
 
-            <Table
+            <DataTable
                 className="kyc-history-table batch-table case-table"
                 loading={loading}
                 columns={columns}
