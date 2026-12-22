@@ -142,7 +142,7 @@
 
 .exposure-modal-row {
     display: grid;
-    grid-template-columns: 180px 1fr;
+    grid-template-columns: 180px minmax(0, 1fr);
 
     & + & {
         margin-top: var(--space-4);

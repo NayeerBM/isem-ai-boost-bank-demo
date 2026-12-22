@@ -551,7 +551,7 @@
     padding: 0;
     list-style: none;
 
-    li {
+    > li {
         display: flex;
         flex-direction: column;
 
@@ -579,7 +579,7 @@
     display: block;
 }
 
-.case-file-list li {
+.case-file-list > li {
     flex-direction: row;
     justify-content: space-between;
 
@@ -609,24 +609,81 @@
     }
 }
 
-.case-comment {
+.case-comment.ant-btn {
     position: sticky;
     bottom: 16px;
     display: flex;
-    align-items: flex-end;
-    gap: 8px;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 62px;
     margin-top: auto;
     padding: 8px 16px;
+    border: 0;
     border-radius: var(--radius-control);
-    background: var(--color-surface-muted);
+    font-size: var(--font-size-title);
+    font-weight: 500;
 
-    .ant-input {
-        min-height: 46px;
-        padding: 12px 0;
-        border: 0;
+    &,
+    &:hover,
+    &:focus {
+        background: var(--color-surface-muted);
+        color: var(--color-text-placeholder);
+    }
+
+    .case-comment-send {
+        width: 75px;
+        height: 46px;
+        border-radius: var(--radius-control);
+        background: rgb(170 38 60 / 20%);
+        color: var(--color-on-dark);
+        font-weight: 600;
+        line-height: 46px;
+    }
+}
+
+.case-comment-editor {
+    position: sticky;
+    bottom: 0;
+    margin: auto -20px -16px -19px;
+    padding: 16px 20px 16px 19px;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+
+    .text-label {
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .kyc-select {
+        width: 100%;
+    }
+}
+
+.case-comment-box {
+    position: relative;
+    margin-top: 16px;
+
+    .case-comment-send.ant-btn {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+.case-logs-title.ant-btn {
+    height: 20px;
+    padding: 0;
+    border: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 20px;
+    letter-spacing: inherit;
+
+    &:hover,
+    &:focus {
         background: transparent;
-        box-shadow: none;
-        font-size: var(--font-size-title);
     }
 }
 
@@ -647,12 +704,8 @@
 }
 
 .case-comment-send.ant-btn {
-    flex: none;
-    width: 75px;
-
-    &[disabled] {
-        opacity: 0.2;
-    }
+    min-width: 75px;
+    padding: 0 16px;
 }
 
 .case-upload {

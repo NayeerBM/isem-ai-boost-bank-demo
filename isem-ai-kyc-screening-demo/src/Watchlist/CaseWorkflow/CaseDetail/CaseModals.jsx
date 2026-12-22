@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button, Checkbox, message, Modal, Select, Tag, Tooltip } from "antd";
 import { HeadlineLinkIcon, InfoCircleIcon, ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import RichText from "../../../components/RichText/RichText";
+import { plainText } from "../../../utils/plainText";
 import CaseTable from "./CaseTable";
 import { getHeadlines } from "../caseWorkflowData";
 import "../../InternalUpload/IngestFile/IngestFile.scss";
@@ -140,7 +141,7 @@ function AssignForm({ action, record, onApply }) {
     const update = (next) => setValues((current) => ({ ...current, ...next }));
 
     const submit = () => {
-        if (!values.justification.trim()) {
+        if (!plainText(values.justification)) {
             message.error("Please insert a justification.");
             return;
         }
@@ -173,7 +174,7 @@ function AssignForm({ action, record, onApply }) {
             ))}
             <div className="exposure-modal-row">
                 <span className="text-label">Justification</span>
-                <RichText label="Justification" onChange={(justification) => update({ justification })} />
+                <RichText value={values.justification} onChange={(justification) => update({ justification })} />
             </div>
             <div className="exposure-modal-footer">
                 <Button type="primary" className="kyc-primary-button" onClick={submit}>Submit</Button>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Input, message, Modal, Steps, Switch, Tag, Upload } from "antd";
+import { Button, message, Modal, Select, Steps, Switch, Tag, Upload } from "antd";
 import {
     ChevronRightIcon,
     DownloadAllIcon,
@@ -15,10 +15,19 @@ import {
     ViewIcon,
 } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
+import RichText from "../../../components/RichText/RichText";
+import RichTextView from "../../../components/RichText/RichTextView";
+import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { downloadFile } from "../../../utils/downloadFile";
+import { plainText } from "../../../utils/plainText";
 import { CURRENT_USER, getLogs } from "../caseWorkflowData";
 
 const PROGRESS = { "Unassigned": 0, "In Progress": 1, "Closed": 4 };
+const CANNED_RESPONSES = [
+    { value: "Name and date of birth do not match the record.", label: "Not a match" },
+    { value: "Supporting documents have been requested from the client.", label: "Documents requested" },
+    { value: "Escalated to the next level for further review.", label: "Escalated" },
+];
 const FIRST_FILES = [
     { key: "statement", name: "Client's Bank Statement Aug 2024", info: "Uploaded by abdullah · 31-08-2024" },
     { key: "quarter", name: "Client's Bank Statements Q1-Q3", info: "Uploaded by abdullah · 30-09-2024", pinned: true },
@@ -145,22 +154,37 @@ function LogText({ text }) {
 function ActivityLogs({ record }) {
     const [comments, setComments] = useState([]);
     const [text, setText] = useState("");
+    const [writing, setWriting] = useState(false);
+    const [sending, setSending] = useState(false);
     const [all, setAll] = useState(false);
     const logs = [...comments, ...getLogs(record)];
     const shown = all ? logs : logs.slice(0, 2);
 
     const send = () => {
-        setComments((list) => [
-            { key: `comment-${list.length}`, user: CURRENT_USER, text: "Added a comment", details: [["Comment", text.trim()]], time: timeNow() },
-            ...list,
-        ]);
-        setText("");
-        message.success("Successfully added justification");
+        if (!plainText(text)) {
+            message.error("Please insert a justification.");
+            return;
+        }
+        setSending(true);
+        setTimeout(() => {
+            setComments((list) => [
+                { key: `comment-${list.length}`, user: CURRENT_USER, text: "Added a comment", details: [], comment: text, time: timeNow() },
+                ...list,
+            ]);
+            setText("");
+            setSending(false);
+            setWriting(false);
+            message.success("Successfully added justification");
+        }, ACTION_DELAY);
     };
 
     return (
         <section className="case-logs">
-            <h3 className="case-panel-title">Activity Logs</h3>
+            <h3 className="case-panel-title">
+                {writing
+                    ? <Button type="text" className="case-logs-title" aria-label="Close the comment box" onClick={() => setWriting(false)}>Activity Logs</Button>
+                    : "Activity Logs"}
+            </h3>
             <Button type="link" className={`case-text-link case-show-more${all ? " case-show-more-open" : ""}`} onClick={() => setAll(!all)}>
                 <ChevronRightIcon />
                 <span>{all ? "Collapse All" : "Show More"}</span>
@@ -180,20 +204,35 @@ function ActivityLogs({ record }) {
                                 ))}
                             </div>
                         )}
+                        {log.comment && <RichTextView value={log.comment} />}
                         <small>{log.time}</small>
                     </li>
                 ))}
             </ul>
-            <div className="case-comment">
-                <Input.TextArea
-                    autoSize={{ minRows: 1, maxRows: 6 }}
-                    placeholder="Write a comment..."
-                    aria-label="Write a comment"
-                    value={text}
-                    onChange={(event) => setText(event.target.value)}
-                />
-                <Button type="primary" className="case-comment-send" disabled={!text.trim()} onClick={send}>Send</Button>
-            </div>
+            {writing
+                ? (
+                        <div className="case-comment-editor">
+                            <label className="text-label" htmlFor="case-canned">Canned Response (Optional)</label>
+                            <Select
+                                id="case-canned"
+                                className="kyc-select"
+                                popupClassName="kyc-select-dropdown"
+                                placeholder="Please Select"
+                                options={CANNED_RESPONSES}
+                                onSelect={(response) => setText((current) => `${plainText(current) ? current : ""}<p>${response}</p>`)}
+                            />
+                            <div className="case-comment-box">
+                                <RichText variant="comment" value={text} onChange={setText} />
+                                <Button type="primary" className="case-comment-send" loading={sending} onClick={send}>Send</Button>
+                            </div>
+                        </div>
+                    )
+                : (
+                        <Button type="text" className="case-comment" onClick={() => setWriting(true)}>
+                            <span>Write a comment...</span>
+                            <span className="case-comment-send">Send</span>
+                        </Button>
+                    )}
         </section>
     );
 }

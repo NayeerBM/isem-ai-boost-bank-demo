@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button, Input, message, Modal, Select } from "antd";
 import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import RichText from "../../../components/RichText/RichText";
+import { plainText } from "../../../utils/plainText";
 import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { EXPOSURES } from "../maintenanceData";
 import "../../KycScreening/KycSearch/KycSearch.scss";
@@ -17,7 +18,7 @@ function UpdateForm({ row, onSave }) {
     const update = (next) => setValues((current) => ({ ...current, ...next }));
 
     const save = () => {
-        if (!values.justification.trim()) {
+        if (!plainText(values.justification)) {
             message.error("Please input Justification.");
             return;
         }
@@ -53,7 +54,7 @@ function UpdateForm({ row, onSave }) {
             </div>
             <div className="exposure-modal-row">
                 <span className="text-label">Justification</span>
-                <RichText label="Justification" defaultValue={values.justification} onChange={(justification) => update({ justification })} />
+                <RichText value={values.justification} onChange={(justification) => update({ justification })} />
             </div>
             <div className="exposure-modal-footer">
                 <Button type="primary" className="kyc-primary-button" loading={saving} onClick={save}>Save</Button>
