@@ -36,7 +36,6 @@ import "../KycScreening/KycHistory/KycHistory.scss";
 import SegmentTabs from "../../components/SegmentTabs";
 import "./BatchScreening.scss";
 
-const TABLE_WIDTH = 1158;
 const TEMPLATE_HEADER = {
     ubo: "Company Name,Registration No.",
     name: "Name,ID Type,ID Number,Date of Birth,Nationality",
@@ -64,25 +63,8 @@ const COLUMN_DEFS = {
 };
 
 const VIEW_COLUMNS = {
-    list: [
-        ["batchId", 152],
-        ["fileName", 153],
-        ["totalHits", 152],
-        ["fileSize", 153],
-        ["uploadedDate", 152],
-        ["uploadedBy", 153],
-        ["status", 152],
-    ],
-    archived: [
-        ["batchId", 133],
-        ["fileName", 134],
-        ["source", 133],
-        ["totalRecords", 134],
-        ["fileSize", 133],
-        ["uploadedDate", 134],
-        ["uploadedBy", 133],
-        ["status", 133],
-    ],
+    list: ["batchId", "fileName", "totalHits", "fileSize", "uploadedDate", "uploadedBy", "status"],
+    archived: ["batchId", "fileName", "source", "totalRecords", "fileSize", "uploadedDate", "uploadedBy", "status"],
 };
 
 const FILTER_COLUMNS = Object.entries(COLUMN_DEFS).map(([key, { label, type }]) => ({ key, label, type }));
@@ -112,7 +94,7 @@ export default function BatchScreening() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     const source = useMemo(() => getBatches(tab, view), [tab, view, version]);
 
-    const filterColumns = VIEW_COLUMNS[view].map(([key]) => ({ key, label: COLUMN_DEFS[key].label, type: COLUMN_DEFS[key].type }));
+    const filterColumns = VIEW_COLUMNS[view].map((key) => ({ key, label: COLUMN_DEFS[key].label, type: COLUMN_DEFS[key].type }));
 
     const rows = useMemo(() => {
         const search = query.trim().toLowerCase();
@@ -191,10 +173,9 @@ export default function BatchScreening() {
     };
 
     const columns = [
-        ...VIEW_COLUMNS[view].map(([key, width]) => ({
+        ...VIEW_COLUMNS[view].map((key) => ({
             key,
             dataIndex: key,
-            width,
             title: COLUMN_DEFS[key].label,
             sorter: COLUMN_DEFS[key].sorter,
             ellipsis: COLUMN_DEFS[key].ellipsis,
@@ -280,7 +261,6 @@ export default function BatchScreening() {
                 columns={columns}
                 dataSource={rows}
                 tableLayout="fixed"
-                scroll={{ x: TABLE_WIDTH }}
                 pagination={{ current: page, pageSize, position: ["none"] }}
                 onChange={(_, __, ___, extra) => {
                     if (extra.action === "sort") setPage(1);
