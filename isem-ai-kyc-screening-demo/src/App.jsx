@@ -19,6 +19,8 @@ import InternalUploadAdd from "./Watchlist/InternalUpload/InternalUploadAdd/Inte
 import Maintenance from "./Watchlist/Maintenance/Maintenance";
 import Exposure from "./Watchlist/Maintenance/Exposure/Exposure";
 import Category from "./Watchlist/Maintenance/Category/Category";
+import AppUsage from "./AppCenter/AppUsage/AppUsage";
+import UboUsage from "./AppCenter/UboUsage/UboUsage";
 import PendingPage from "./PendingPage/PendingPage";
 import { MENU } from "./AppLayout/menuData";
 import {
@@ -26,6 +28,8 @@ import {
     QUESTNET_NEW_SCREENING_PATH,
     QUESTNET_SCREENING_DETAIL_PATH,
     APP_CENTER_PATH,
+    APP_USAGE_PATH,
+    APP_USAGE_UBO_PATH,
     BATCH_SCREENING_PATH,
     BATCH_UPLOAD_PATH,
     CASE_DETAIL_PATH,
@@ -55,6 +59,7 @@ const KYC_CRUMB = { label: "KYC Screening", path: KYC_SCREENING_PATH };
 const MATCH_CRUMB = { label: "Match Selection", path: UBO_MATCH_SELECTION_PATH, keepQuery: true };
 const RESULTS_CRUMB = { label: "Results", path: UBO_SEARCH_RESULTS_PATH, keepQuery: true };
 const OVERVIEW_CRUMB = { label: "Name Screening Overview", path: UBO_SCREENING_OVERVIEW_PATH, keepQuery: true };
+const APP_CENTER_CRUMB = { label: "App Center", path: APP_CENTER_PATH };
 const BATCH_CRUMB = { label: "Batch Screening", path: BATCH_SCREENING_PATH };
 const CASE_CRUMB = { label: "Case Workflow", path: CASE_WORKFLOW_PATH };
 const INTERNAL_CRUMB = { label: "Internal Upload", path: INTERNAL_UPLOAD_PATH };
@@ -200,10 +205,16 @@ const ROUTES = [
         crumbs: [WATCHLIST_CRUMB, MAINTENANCE_CRUMB, "Category"],
         Page: Category,
     },
+    { path: APP_USAGE_PATH, menuPath: null, crumbs: [APP_CENTER_CRUMB, "App Usage"], Page: AppUsage },
+    {
+        path: APP_USAGE_UBO_PATH,
+        menuPath: null,
+        crumbs: [APP_CENTER_CRUMB, { label: "App Usage", path: APP_USAGE_PATH }, "UBO Screening"],
+        Page: UboUsage,
+    },
     ...PENDING_MENU_ROUTES,
     ...[
         [PEOPLE_PATH, "People"],
-        [APP_CENTER_PATH, "App Center"],
         [SETTINGS_PATH, "Settings"],
         [GUIDEBOOK_PATH, "Guidebook"],
     ].map(([path, title]) => ({ path, menuPath: null, crumbs: [title], Page: PendingPage })),
@@ -230,6 +241,8 @@ export default function App() {
             {ROUTES.map((route) => (
                 <Route key={route.path} path={route.path} element={<RoutePage route={route} />} />
             ))}
+            {/* App Usage is the only App Center page designed so far. */}
+            <Route path={APP_CENTER_PATH} element={<Navigate to={APP_USAGE_PATH} replace />} />
             <Route path="*" element={<Navigate to={KYC_SCREENING_PATH} replace />} />
         </Routes>
     );
