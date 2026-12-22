@@ -320,7 +320,7 @@ function NameSettings({ settings, onChange }) {
 export default function KycSearch() {
     const navigate = useNavigate();
     const [uboEnabled, setUboEnabled] = useState(true);
-    const [nameEnabled, setNameEnabled] = useState(false);
+    const [nameEnabled, setNameEnabled] = useState(true);
     const [multipleName, setMultipleName] = useState(false);
     // antd Collapse accordion, as devtest: one section open at a time.
     const [openSection, setOpenSection] = useState();
@@ -388,7 +388,8 @@ export default function KycSearch() {
                     onToggle={setNameEnabled}
                 >
                     <Popover
-                        trigger="click"
+                        mouseEnterDelay={0.1}
+                        mouseLeaveDelay={0.1}
                         placement="bottomRight"
                         align={{ offset: [11, 5] }}
                         overlayClassName="kyc-settings-popover"

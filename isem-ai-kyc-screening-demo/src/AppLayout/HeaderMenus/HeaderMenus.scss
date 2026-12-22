@@ -162,3 +162,12 @@
         }
     }
 }
+
+// Anything that opens on hover turns blue, as devtest's app icon does.
+.header-icon.ant-btn.ant-popover-open,
+.header-user.ant-btn.ant-popover-open,
+.kyc-icon-button.ant-btn.ant-popover-open {
+    svg path {
+        stroke: #007BFF;
+    }
+}

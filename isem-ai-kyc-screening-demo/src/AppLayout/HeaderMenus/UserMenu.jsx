@@ -61,7 +61,6 @@ export default function UserMenu() {
 
     return (
         <Popover
-            trigger={["hover", "click"]}
             mouseEnterDelay={0.1}
             mouseLeaveDelay={0.1}
             placement="bottomRight"
