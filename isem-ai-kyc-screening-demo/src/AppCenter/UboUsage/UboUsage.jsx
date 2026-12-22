@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { Button, message, Progress, Tooltip } from "antd";
+import { Button, message, Progress } from "antd";
+import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { BackArrowIcon } from "../../assets/SVGIcon/SVGLogo";
 import FilterModal from "../../components/FilterModal/FilterModal";
 import LinkButton from "../../components/LinkButton";
 import { APP_USAGE_PATH } from "../../routePaths";
+import { CHART_TOOLTIP_PROPS, GRID_COLOR, X_AXIS_PROPS, Y_AXIS_PROPS } from "../../styles/chartTheme";
 import { filterRows } from "../../utils/filterRows";
 import "../../Watchlist/Maintenance/Maintenance.scss";
 import "../../Watchlist/KycScreening/KycSearch/KycSearch.scss";
@@ -31,7 +33,8 @@ const CALLS = [
     { year: "2025", calls: 70, color: "#D5E4FF" },
 ];
 const TIERS = [["Tier 1", 10000], ["Tier 2", 100000], ["Tier 3", 1000000]];
-const TICKS = [100, 75, 50, 25, 0];
+const TICKS = [0, 25, 50, 75, 100];
+const BAR_STEP = 110;
 const number = (value) => value.toLocaleString("en-US");
 
 function UsageCard({ title, columns, rows, className = "", children }) {
@@ -81,22 +84,29 @@ function CreditUsed({ rows }) {
     );
 }
 
+// ResponsiveContainer passes width and height; the side padding keeps the bars 110px apart in the middle.
+function CallBars({ rows, width, height }) {
+    const padding = Math.max(0, (width - Y_AXIS_PROPS.width - rows.length * BAR_STEP) / 2);
+
+    return (
+        <BarChart data={rows} width={width} height={height} margin={{ top: 10, right: 0, bottom: 0, left: 0 }}>
+            <CartesianGrid vertical={false} stroke={GRID_COLOR} />
+            <XAxis {...X_AXIS_PROPS} dataKey="year" padding={{ left: padding, right: padding }} />
+            <YAxis {...Y_AXIS_PROPS} domain={[0, 100]} ticks={TICKS} />
+            <Tooltip {...CHART_TOOLTIP_PROPS} cursor={false} />
+            <Bar dataKey="calls" name="API Calls" barSize={10} radius={[2, 2, 0, 0]}>
+                {rows.map(({ year, color }) => <Cell key={year} fill={color} />)}
+            </Bar>
+        </BarChart>
+    );
+}
+
 function CallChart({ rows }) {
     return (
         <div className="usage-chart">
-            {TICKS.map((tick) => (
-                <div key={tick} className="usage-chart-line"><span>{tick}</span></div>
-            ))}
-            <div className="usage-chart-bars">
-                {rows.map(({ year, calls, color }) => (
-                    <div key={year} className="usage-chart-bar">
-                        <Tooltip title={`${year}: ${calls}`}>
-                            <span style={{ height: `${calls}%`, background: color }} />
-                        </Tooltip>
-                        <small>{year}</small>
-                    </div>
-                ))}
-            </div>
+            <ResponsiveContainer width="100%" height="100%">
+                <CallBars rows={rows} />
+            </ResponsiveContainer>
         </div>
     );
 }
