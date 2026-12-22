@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Button, Modal, Tooltip } from "antd";
 import {
     PreviewCloseIcon,
-    // PreviewDeleteIcon,
     PreviewDownloadIcon,
     PreviewPrintIcon,
     ZoomInIcon,
@@ -61,11 +60,6 @@ export default function FilePreview({ tab, row, onClose }) {
                                     <PreviewDownloadIcon />
                                 </Button>
                             </Tooltip>
-                            {/*
-                            <Button type="text" className="file-preview-tool" aria-label="Delete" title="Delete">
-                                <PreviewDeleteIcon />
-                            </Button>
-                            */}
                         </div>
                         <Button type="text" className="file-preview-close" aria-label="Close preview" onClick={onClose}>
                             <PreviewCloseIcon />

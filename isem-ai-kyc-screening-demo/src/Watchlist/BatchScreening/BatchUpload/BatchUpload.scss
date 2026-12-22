@@ -2,8 +2,6 @@
     padding-top: 30px;
 }
 
-// antd Steps (icons, labels below) laid out as Figma: three 172px steps, 12px dots,
-// 160px lines from dot to dot, 10px labels 6px below.
 .batch-progress.ant-steps {
     position: relative;
     left: 4px;
@@ -137,7 +135,6 @@
         letter-spacing: 0.2px;
     }
 
-    // antd Radio buttons (devtest) as separate 150x46 Figma boxes.
     &-options.ant-radio-group {
         display: flex;
         gap: 10px;
@@ -161,7 +158,6 @@
             display: none;
         }
 
-        // devtest: grey box, blue text and border on hover.
         &:hover {
             border-color: var(--color-link);
             background: var(--color-border);

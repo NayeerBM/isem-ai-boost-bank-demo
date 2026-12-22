@@ -9,7 +9,6 @@ const DOCUMENT_ICONS = {
     shareholderAnalysis: OrgChartIcon,
 };
 
-// wide: the full-width card of the UBO Checking modal, which shows the price only when selected.
 export default function DocumentTypeCard({ type, selected, wide, onSelect }) {
     const { key, slug, title, description, credit } = type;
     const disabled = type.disabled && !wide;

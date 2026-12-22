@@ -12,7 +12,6 @@ const MODULES = {
     comment: { toolbar: TOOLS },
 };
 
-// The same editor as devtest. `variant` "comment" puts the tools under the text.
 export default function RichText({ variant = "full", value, onChange }) {
     return (
         <ReactQuill

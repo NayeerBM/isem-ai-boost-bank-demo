@@ -80,13 +80,6 @@
         gap: var(--space-1);
     }
 
-    &-th {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-2);
-    }
-
     &-source {
         display: inline-block;
         padding: 3px 7px;
@@ -349,7 +342,6 @@
     letter-spacing: 0.2px;
     box-shadow: none;
 
-    // devtest: only the text darkens on hover.
     &:hover,
     &:focus {
         border-color: var(--color-primary);

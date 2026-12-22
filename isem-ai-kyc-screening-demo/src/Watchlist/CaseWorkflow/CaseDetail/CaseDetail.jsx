@@ -30,7 +30,6 @@ const TABS = [
 const UBO_INFO = { key: "ubo", label: "UBO Info", Tab: UboInfoTab };
 const UBO_FLAGS = { key: "uboFlags", label: "UBO Flags", Tab: UboFlagsTab };
 
-// A company case has no adverse media; its UBO tabs appear once there is something to show.
 function caseTabs({ ubo }) {
     if (!ubo) return TABS;
     return [
@@ -211,7 +210,6 @@ export default function CaseDetail() {
                     onClose={() => setAction(null)}
                     onProceed={(match, slug) => {
                         const documents = [...record.ubo.documents.filter((item) => item.slug !== slug), newDocument(slug)];
-                        // Another company record starts over: its people were not screened yet.
                         const same = !record.ubo.match || record.ubo.match === match;
                         save({ ubo: { ...record.ubo, match, documents: same ? documents : [newDocument(slug)], screened: same ? record.ubo.screened : null } });
                         setAction(null);

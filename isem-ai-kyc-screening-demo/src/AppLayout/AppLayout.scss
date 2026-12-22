@@ -1,5 +1,4 @@
 .app-layout {
-    // devtest: only the page and the menu scroll, the header stays.
     display: flex;
     flex-direction: column;
     height: 100vh;
@@ -65,7 +64,6 @@
         background: transparent;
     }
 
-    // devtest: the bell and chat buttons get a white background, not while the chat is open.
     &.ant-btn-default:not([aria-expanded="true"]):hover,
     &.ant-btn-default:not([aria-expanded="true"]):focus {
         background: var(--color-surface);
@@ -121,7 +119,6 @@
     border-radius: var(--radius-pill);
     background: var(--color-surface-muted);
 
-    // devtest: no change on hover, the arrow turns blue while the menu is open.
     &:hover,
     &:focus {
         background: var(--color-surface-muted);
@@ -159,7 +156,6 @@
     }
 }
 
-// antd Menu dressed as the Figma navbar: 40px rows, 12px radius, 12px/500.
 .sidebar .sidebar-menu.ant-menu {
     flex: 0 1 auto;
     min-height: 0;
@@ -231,7 +227,6 @@
         }
     }
 
-    // Pages: 10px below the group, a 1px line 20px in, 38px rows.
     .ant-menu-sub.ant-menu-inline {
         position: relative;
         padding-top: 10px;
@@ -283,7 +278,6 @@
         }
     }
 
-    // Collapsed (Figma "navbar_collapsed"): 36px icons, 40px apart.
     &.ant-menu-inline-collapsed {
         width: 36px;
 
@@ -302,8 +296,6 @@
     }
 }
 
-// Collapse (pill 99x36) and Expand (circle 36x36), 20px above the bottom.
-// Always shown, as in devtest.
 .sidebar-toggle.ant-btn {
     display: flex;
     flex-shrink: 0;
@@ -360,7 +352,6 @@
     }
 }
 
-// Popup of a collapsed group: Figma popover card, the group name on top.
 .sidebar-flyout.ant-menu-submenu-popup {
     padding-left: var(--space-2);
 
@@ -412,7 +403,6 @@
     }
 }
 
-// antd Breadcrumb (devtest) on the Figma pill; " > " between crumbs.
 .breadcrumb.ant-breadcrumb {
     display: inline-block;
     padding: 6px var(--space-3);

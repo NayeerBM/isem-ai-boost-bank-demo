@@ -79,7 +79,6 @@
     font-weight: 500;
     letter-spacing: 0.2px;
 
-    // devtest: antd's blue on hover and focus.
     &:hover,
     &:focus {
         border-color: #40A9FF;
@@ -104,8 +103,6 @@
     grid-column: 1 / -1;
 }
 
-// antd Collapse (devtest) laid out as Figma: the header in the 330px column,
-// the fields beside it; 60px between sections, or a 1px line halfway.
 .kyc-sections > .kyc-section.ant-collapse-item {
     display: grid;
     grid-template-columns: 330px 1fr;
@@ -131,7 +128,6 @@
             padding: 0;
         }
 
-        // antd gives the icon (as .ant-collapse-arrow) a 12px right margin.
         .kyc-plus-button.ant-collapse-arrow {
             margin: 0;
         }
@@ -240,7 +236,6 @@
         margin-top: 0;
     }
 
-    // devtest: no change on hover, antd's blue when focused.
     &:not(.ant-select-disabled):hover .ant-select-selector {
         border-color: var(--color-border);
     }
@@ -275,7 +270,6 @@
         font-size: 12px;
     }
 
-    // devtest: no change on hover, antd's blue when focused.
     &:hover {
         border-color: var(--color-border);
     }
@@ -304,7 +298,6 @@
         padding: 27px 47px 28px;
     }
 
-    // devtest: the drop zone keeps its border on hover.
     &:not(.ant-upload-disabled):hover {
         border-color: var(--color-border);
     }
@@ -443,7 +436,6 @@
     letter-spacing: 0.2px;
     box-shadow: none;
 
-    // devtest keeps the navy on hover.
     &:hover,
     &:focus {
         border-color: var(--color-primary);
@@ -459,7 +451,6 @@
         display: none;
     }
 
-    // Fixed Figma width, so antd lines the right edge up on a whole pixel.
     .ant-popover-inner {
         width: 275px;
         border: 1px solid var(--color-border);

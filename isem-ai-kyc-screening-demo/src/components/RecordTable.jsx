@@ -19,7 +19,6 @@ function columnType(rows, key) {
     return typeof sample === "number" ? "Number" : "String";
 }
 
-// Search, filter, table and pager in one block. `extra` goes after the filter button; `plain` hides the toolbar.
 export default function RecordTable({ name, columns, rows, action, extra, plain, selected, onSelect, className = "", scrollX }) {
     const [query, setQuery] = useState("");
     const [filters, setFilters] = useState([]);

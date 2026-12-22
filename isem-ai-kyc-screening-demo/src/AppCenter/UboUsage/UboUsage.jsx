@@ -84,7 +84,6 @@ function CreditUsed({ rows }) {
     );
 }
 
-// ResponsiveContainer passes width and height; the side padding keeps the bars 110px apart in the middle.
 function CallBars({ rows, width, height }) {
     const padding = Math.max(0, (width - Y_AXIS_PROPS.width - rows.length * BAR_STEP) / 2);
 

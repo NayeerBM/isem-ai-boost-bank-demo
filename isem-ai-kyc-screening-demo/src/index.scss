@@ -44,7 +44,6 @@
     --color-danger: #E53935;
     --color-success: #1A7D71;
     --color-on-dark: #FFF;
-    --sidebar-width: 242px;
     --header-height: 70px;
     --radius-card: 16px;
     --radius-control: 12px;
@@ -65,7 +64,7 @@
     box-sizing: border-box;
 }
 
-// Scrollbars as devtest: thin and grey. The -webkit- part is for browsers without scrollbar-color.
+// The -webkit- part is for browsers without scrollbar-color.
 * {
     scrollbar-width: thin;
     scrollbar-color: #5A5A5A #E5E5E5;

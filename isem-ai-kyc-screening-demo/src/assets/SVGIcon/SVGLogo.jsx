@@ -144,14 +144,6 @@ export function PlusIcon({ width = 14, height = 14, color = "#161419", ...props 
     );
 }
 
-export function SortIcon({ width = 18, height = 18, color = "#BFBFBF", ...props }) {
-    return (
-        <svg width={width} height={height} viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
-            <path d="M9.397 2.602C9.292 2.497 9.149 2.438 9 2.438C8.85 2.438 8.707 2.497 8.602 2.602L5.602 5.602C5.497 5.707 5.438 5.85 5.438 6C5.438 6.149 5.497 6.292 5.602 6.397H12.397C12.502 6.292 12.562 6.149 12.562 6C12.562 5.85 12.502 5.707 12.397 5.602L9.397 2.602ZM12.397 12.397C12.502 12.292 12.562 12.149 12.562 12C12.562 11.85 12.502 11.707 12.397 11.602H5.602C5.497 11.707 5.438 11.85 5.438 12C5.438 12.149 5.497 12.292 5.602 12.397L8.602 15.397C8.707 15.502 8.85 15.562 9 15.562C9.149 15.562 9.292 15.502 9.397 15.397L12.397 12.397Z" fill={color} />
-        </svg>
-    );
-}
-
 export function ViewIcon({ width = 18, height = 18, color = "#161419", ...props }) {
     return (
         <svg width={width} height={height} viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -178,26 +170,10 @@ export function SearchIcon({ width = 20, height = 20, color = "#161419", ...prop
     );
 }
 
-export function ChevronLeftIcon({ width = 24, height = 24, color = "#D9D9D9", ...props }) {
-    return (
-        <svg width={width} height={height} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
-            <path d="M10.41 12L14.71 16.29C15.1 16.68 15.1 17.32 14.71 17.71C14.32 18.1 13.68 18.1 13.29 17.71L8.29 12.71C7.9 12.32 7.9 11.68 8.29 11.29L13.29 6.29C13.68 5.9 14.32 5.9 14.71 6.29C15.1 6.68 15.1 7.32 14.71 7.71L10.41 12Z" fillRule="evenodd" clipRule="evenodd" fill={color} />
-        </svg>
-    );
-}
-
 export function ChevronRightIcon(props) {
     return (
         <svg width="14" height="14" viewBox="984 455.5 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
             <path d="M988.68 465L991.68 462L988.68 459" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke="#264886" />
-        </svg>
-    );
-}
-
-export function SelectChevronIcon({ width = 12, height = 12, color = "#7F7F7F", ...props }) {
-    return (
-        <svg width={width} height={height} viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
-            <path d="M3 4.5L6 7.5L9 4.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
         </svg>
     );
 }
@@ -248,27 +224,6 @@ export function SubtractIcon({ width = 14, height = 14, color = "#161419", ...pr
     return (
         <svg width={width} height={height} viewBox="5 5 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
             <path d="M7.625 12C7.625 11.826 7.69414 11.659 7.81721 11.536C7.94028 11.4129 8.1072 11.3438 8.28125 11.3438H15.7188C15.8928 11.3438 16.0597 11.4129 16.1828 11.536C16.3059 11.659 16.375 11.826 16.375 12C16.375 12.174 16.3059 12.341 16.1828 12.464C16.0597 12.5871 15.8928 12.6562 15.7188 12.6562H8.28125C8.1072 12.6562 7.94028 12.5871 7.81721 12.464C7.69414 12.341 7.625 12.174 7.625 12Z" fill={color} />
-        </svg>
-    );
-}
-
-export function DropdownChevronIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
-    return (
-        <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
-            <path d="M5 7.5L10 12.5L15 7.5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
-        </svg>
-    );
-}
-
-export function CalendarIcon({ width = 20, height = 20, color = "#7F7F7F", ...props }) {
-    return (
-        <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
-            <path d="M4.9987 4.16699H14.9987C15.9192 4.16699 16.6654 4.91318 16.6654 5.83366V15.8337C16.6654 16.7541 15.9192 17.5003 14.9987 17.5003H4.9987C4.07822 17.5003 3.33203 16.7541 3.33203 15.8337V5.83366C3.33203 4.91318 4.07822 4.16699 4.9987 4.16699Z" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
-            <path d="M13.332 2.5V5.83333" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
-            <path d="M6.66406 2.5V5.83333" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
-            <path d="M3.33203 9.16699H16.6654" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
-            <path d="M9.16406 12.5H9.9974" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
-            <path d="M10 12.5V15" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" stroke={color} />
         </svg>
     );
 }
@@ -539,20 +494,6 @@ export function FileScanIcon(props) {
     );
 }
 
-export function LoadingIcon(props) {
-    return (
-        <svg width="18" height="18" viewBox="1366 438 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
-            <path d="M1374 439.5V441M1377.75 440.505L1377 441.804M1380.49 443.25L1379.2 444M1381.5 447H1380M1380.49 450.75L1379.2 450M1377.75 453.495L1377 452.196M1374 454.5V453M1370.25 453.495L1371 452.196M1367.5 450.75L1368.8 450M1366.5 447H1368M1367.5 443.25L1368.8 444M1370.25 440.505L1371 441.804" strokeLinecap="round" strokeLinejoin="round" stroke="url(#batch-loading-gradient)" />
-            <defs>
-                <linearGradient id="batch-loading-gradient" x1="1381.42" y1="447" x2="1366.01" y2="447" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#161419" />
-                    <stop offset="1" stopColor="#D9D9D9" />
-                </linearGradient>
-            </defs>
-        </svg>
-    );
-}
-
 export function FileDownloadIcon(props) {
     return (
         <svg width="18" height="18" viewBox="1353.5 570 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
@@ -615,14 +556,6 @@ export function PreviewDownloadIcon(props) {
     return (
         <svg width="20" height="20" viewBox="715 25 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
             <path d="M715.023 39.6053V42.6754C715.023 43.2864 715.266 43.872 715.698 44.3034C716.13 44.7355 716.715 44.9781 717.326 44.9781H732.677C733.288 44.9781 733.873 44.7355 734.305 44.3034C734.737 43.872 734.98 43.2864 734.98 42.6754V39.6053C734.98 39.1816 734.636 38.8377 734.212 38.8377C733.788 38.8377 733.444 39.1816 733.444 39.6053V42.6754C733.444 42.8788 733.364 43.0746 733.22 43.218C733.076 43.3624 732.88 43.443 732.677 43.443H717.326C717.123 43.443 716.927 43.3624 716.783 43.218C716.639 43.0746 716.559 42.8788 716.559 42.6754V39.6053C716.559 39.1816 716.215 38.8377 715.791 38.8377C715.367 38.8377 715.023 39.1816 715.023 39.6053H715.023ZM724.234 35.4497L722.474 33.6899C722.175 33.3904 721.688 33.3904 721.389 33.6899C721.089 33.9892 721.089 34.4757 721.389 34.775L724.459 37.8452C724.758 38.1454 725.245 38.1454 725.544 37.8452L728.614 34.775C728.914 34.4757 728.914 33.9892 728.614 33.6899C728.315 33.3904 727.828 33.3904 727.529 33.6899L725.769 35.4497V25.7896C725.769 25.3659 725.425 25.0221 725.002 25.0221C724.578 25.0221 724.234 25.3659 724.234 25.7896V35.4497Z" fillRule="evenodd" clipRule="evenodd" fill="white" />
-        </svg>
-    );
-}
-
-export function PreviewDeleteIcon(props) {
-    return (
-        <svg width="18.2" height="20" viewBox="754.9 25 18.2 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
-            <path d="M771.121 31.1628V42.5036C771.121 43.1868 770.833 43.8069 770.37 44.2558C769.907 44.7055 769.268 44.9846 768.565 44.9846H759.619C758.915 44.9846 758.276 44.7055 757.813 44.2558C757.35 43.8062 757.062 43.186 757.062 42.5036V31.1628H757.02C756.469 31.1628 755.969 30.9442 755.607 30.5927C755.245 30.2412 755.02 29.7557 755.02 29.2214C755.02 28.6872 755.245 28.2011 755.607 27.8497C755.969 27.4983 756.47 27.2803 757.02 27.2803H761.262C761.372 26.7213 761.656 26.2223 762.053 25.835C762.575 25.3285 763.296 25.0154 764.092 25.0154C764.888 25.0154 765.608 25.3286 766.13 25.835C766.528 26.2216 766.811 26.7213 766.922 27.2803H771.164C771.714 27.2803 772.214 27.4983 772.576 27.8497C772.938 28.2011 773.164 28.6872 773.164 29.2209C773.164 29.7559 772.939 30.2413 772.576 30.5927C772.214 30.9441 771.714 31.1628 771.164 31.1628H771.121ZM762.394 27.2797H765.789C765.702 27.016 765.55 26.7801 765.354 26.5885C765.031 26.2753 764.585 26.0814 764.092 26.0814C763.6 26.0814 763.154 26.2753 762.831 26.5885C762.634 26.7799 762.483 27.0159 762.395 27.2797H762.394ZM766.56 34.8885C766.56 34.5939 766.806 34.3549 767.109 34.3549C767.413 34.3549 767.659 34.5938 767.659 34.8885V40.9856C767.659 41.2803 767.412 41.5193 767.109 41.5193C766.806 41.5193 766.56 41.2803 766.56 40.9856V34.8885ZM763.543 33.8701C763.543 33.5754 763.789 33.3364 764.092 33.3364C764.396 33.3364 764.641 33.5753 764.641 33.8701V42.0039C764.641 42.2986 764.395 42.5375 764.092 42.5375C763.788 42.5375 763.543 42.2986 763.543 42.0039V33.8701ZM760.525 34.8885C760.525 34.5939 760.771 34.3549 761.074 34.3549C761.378 34.3549 761.624 34.5938 761.624 34.8885V40.9856C761.624 41.2803 761.378 41.5193 761.074 41.5193C760.771 41.5193 760.525 41.2803 760.525 40.9856V34.8885ZM758.161 31.1628V42.5036C758.161 42.8921 758.326 43.2454 758.59 43.5023C758.854 43.7586 759.218 43.9179 759.619 43.9179H768.565C768.965 43.9179 769.329 43.7585 769.594 43.5023C769.858 43.2459 770.022 42.8921 770.022 42.5036V31.1628H758.161H758.161ZM771.164 28.3469H757.019C756.772 28.3469 756.547 28.4451 756.384 28.6043C756.22 28.763 756.118 28.9818 756.118 29.2214C756.118 29.4617 756.22 29.6804 756.384 29.8391C756.547 29.9978 756.772 30.0966 757.019 30.0966H771.164C771.412 30.0966 771.637 29.9978 771.8 29.8391C771.963 29.6804 772.065 29.4617 772.065 29.222C772.065 28.9818 771.963 28.7631 771.8 28.6043C771.636 28.4457 771.411 28.3469 771.164 28.3469H771.164Z" fill="white" />
         </svg>
     );
 }

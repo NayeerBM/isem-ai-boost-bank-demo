@@ -1,4 +1,3 @@
-// Figma's editor icons as strings, the form Quill's toolbar needs.
 const icon = (viewBox, path) =>
     `<svg viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path class="ql-fill" d="${path}"/></svg>`;
 

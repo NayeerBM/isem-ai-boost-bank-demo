@@ -18,9 +18,6 @@ import "./AppLayout.scss";
 const ICON_COLOR = "#7F7F7F";
 const ACTIVE_ICON_COLOR = "#AA263C";
 
-// Built on antd Layout.Sider + Menu like devtest, so it moves the same way:
-// the width eases over 0.2s, labels fade, groups slide open, and when
-// collapsed each icon opens its pages in a popup.
 function Sidebar({ currentPath, collapsed, onCollapsedChange }) {
     const activeGroup = findGroup(currentPath)?.label ?? null;
     const [opened, setOpened] = useState(null);
@@ -43,7 +40,6 @@ function Sidebar({ currentPath, collapsed, onCollapsedChange }) {
         };
     });
 
-    // One group open at a time (devtest); the popups of the collapsed bar are free.
     const changeOpen = (keys) => {
         const next = collapsed ? keys : keys.filter((key) => !openKeys.includes(key));
         setOpened({ path: currentPath, collapsed, keys: next });

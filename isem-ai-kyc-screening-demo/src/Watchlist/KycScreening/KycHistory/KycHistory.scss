@@ -14,7 +14,6 @@
         margin-top: var(--space-4);
     }
 
-    // antd Input.Search without its button.
     &-search.ant-input-search {
         flex: none;
         width: 300px;
@@ -50,7 +49,6 @@
             }
         }
 
-        // devtest: no hover or focus ring on the search box.
         &:hover,
         &:focus-within {
             box-shadow: none;
@@ -68,7 +66,6 @@
         border-radius: var(--radius-pill);
         background: var(--color-surface-muted);
 
-        // devtest: the pill stays #FAFAFA on hover.
         &:hover,
         &:focus {
             border-color: currentcolor;
@@ -76,13 +73,6 @@
             color: var(--color-text);
         }
     }
-
-    // &-th {
-    //     display: flex;
-    //     align-items: center;
-    //     justify-content: space-between;
-    //     gap: var(--space-2);
-    // }
 
     &-pagination {
         display: flex;
@@ -290,7 +280,6 @@
     font-weight: 500;
     letter-spacing: 0.2px;
 
-    // Beats antd's ".ant-select:not(.ant-select-customize-input) .ant-select-selector".
     &:not(.ant-select-customize-input) .ant-select-selector {
         height: 32px;
         padding: 0 29px 0 11px;
@@ -298,7 +287,6 @@
         border-radius: var(--radius-chip);
     }
 
-    // devtest: blue border on hover and while open, unlike the form selects.
     &:not(.ant-select-customize-input):hover .ant-select-selector,
     &.ant-select-focused:not(.ant-select-customize-input) .ant-select-selector {
         border-color: #40A9FF;
@@ -325,7 +313,6 @@
     }
 }
 
-// Tooltips as devtest: white card, antd's shadow and dark arrow.
 .ant-tooltip {
     .ant-tooltip-inner {
         padding: 8px 16px;

@@ -42,7 +42,6 @@ export const ANALYSIS_COLUMNS = [
     { key: "percentage", title: "Share Percentage (%)", width: 387 },
 ];
 
-// Figma draws the same tables 1158, 930, 920 and 864px wide.
 export function fitColumns(columns, width) {
     const total = columns.reduce((sum, column) => sum + column.width, 0);
     let left = width;

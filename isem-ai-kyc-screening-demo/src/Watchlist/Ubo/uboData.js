@@ -166,7 +166,6 @@ export function getHits(personKey) {
     });
 }
 
-// Screening result of the chosen people: one row each, with the number of hits.
 export function screenPeople(record, keys) {
     const rows = getPeople(record)
         .filter((row) => !keys || keys.includes(row.key))

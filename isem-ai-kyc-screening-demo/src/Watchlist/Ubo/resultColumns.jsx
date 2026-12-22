@@ -10,7 +10,6 @@ const stacked = (key, small, top, bottom, width) => ({
 });
 const chip = (value) => <MatchChip value={value} />;
 
-// The widths follow the columns' order.
 export const matchColumns = (widths) => [
     stacked("name", "idReference", "Name", "ID Reference", widths[0]),
     { key: "category", title: "Category", width: widths[1] },

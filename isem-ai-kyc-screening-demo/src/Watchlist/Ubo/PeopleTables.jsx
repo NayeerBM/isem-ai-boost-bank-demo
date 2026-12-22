@@ -8,7 +8,6 @@ import "../Maintenance/Maintenance.scss";
 const DATE = /^(\d{2})-(\d{2})-(\d{4})$/;
 const sortable = (value) => String(value).replace(DATE, "$3$2$1");
 
-// In the modals every column of a table has the same width and charges have no number.
 function modalColumns(category, width) {
     const columns = PEOPLE_COLUMNS[category].filter(({ key }) => key !== "no").map((column) => ({ ...column, width: 1 }));
     return fitColumns(columns, width).map((column) => ({
@@ -18,7 +17,6 @@ function modalColumns(category, width) {
     }));
 }
 
-// The three lists of people in the screening and build-case modals. type: "checkbox", "radio" or none (read only).
 export default function PeopleTables({ record, query = "", only, type, selected = [], onSelect, actions, boxed }) {
     const text = query.trim().toLowerCase();
 

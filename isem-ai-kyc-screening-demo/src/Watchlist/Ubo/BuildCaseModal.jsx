@@ -63,7 +63,6 @@ function EntityStep({ record, person, onBack, onBuild }) {
     );
 }
 
-// `ubo` is what a company case keeps; without it (already inside a company case) only a person can be the subject.
 export default function BuildCaseModal({ open, record, person, ubo, onClose }) {
     const navigate = useNavigate();
     const [entity, setEntity] = useState(false);

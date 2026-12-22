@@ -182,7 +182,6 @@
     font-weight: 500;
     letter-spacing: 0.4px;
 
-    // devtest: blue only while focused, no change on hover.
     &:focus {
         background: var(--color-surface-muted);
         color: #40A9FF;

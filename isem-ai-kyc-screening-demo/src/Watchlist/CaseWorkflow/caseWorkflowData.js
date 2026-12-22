@@ -19,7 +19,6 @@ export const SUB_STATUS = ["Unassigned", "L1 Review Case", "Pending Document", "
 const NAMES = ["Ahmad Ali Bin Ahmad Muhamad", "Tan Wei Ming", "Lim Siew Ling", "Rajesh Kumar", "Chen Jia Hui", "Muhammad Firdaus", "Wong Kar Lok", "Nur Aisyah Binte Ali"];
 const USERS = [CURRENT_USER, "abdullah", "aisyah", "kumar"];
 
-// The one company case of the sample list: it can be checked for UBO.
 const COMPANY_CASE = {
     name: "Malayan Banking Sdn. Bhd.",
     ubo: { company: "Maybank", registrationNo: "00000000", documents: [], screened: null },

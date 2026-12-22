@@ -2,7 +2,6 @@
     margin-top: 80px;
 }
 
-// The page scrolls beside the fixed panel, so its scrollbar is not under it.
 .app-layout-content:has(.case-detail) {
     margin-right: 476px;
     transition: margin 0.2s;
@@ -288,7 +287,6 @@
         width: 200px;
         height: 200px;
 
-        // Under the chart, so the tooltip stays on top of the total.
         > p {
             position: absolute;
             top: 81px;
@@ -701,7 +699,6 @@
     .kyc-select {
         width: 100%;
 
-        // devtest: this one keeps antd's blue border on hover.
         &.ant-select:not(.ant-select-disabled):hover .ant-select-selector {
             border-color: #40A9FF;
         }

@@ -322,7 +322,6 @@ export default function KycSearch() {
     const [uboEnabled, setUboEnabled] = useState(true);
     const [nameEnabled, setNameEnabled] = useState(true);
     const [multipleName, setMultipleName] = useState(false);
-    // antd Collapse accordion, as devtest: one section open at a time.
     const [openSection, setOpenSection] = useState();
     const [settings, setSettings] = useState({
         passport: true,

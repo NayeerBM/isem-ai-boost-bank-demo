@@ -108,8 +108,7 @@ export default function BatchScreening() {
     const archived = view === "archived";
     const loading = useLoading(`${tab}-${view}-${version}`);
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    const source = useMemo(() => getBatches(tab, view), [tab, view, version]);
+    const source = getBatches(tab, view);
 
     const filterColumns = VIEW_COLUMNS[view].map(([key]) => ({ key, label: COLUMN_DEFS[key].label, type: COLUMN_DEFS[key].type }));
 

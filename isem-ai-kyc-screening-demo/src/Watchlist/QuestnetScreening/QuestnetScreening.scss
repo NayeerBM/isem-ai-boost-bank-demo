@@ -3,8 +3,6 @@
     align-items: center;
     width: 106px;
     height: 30px;
-
-    // antd forces padding-top: 0.01px on links: no vertical padding, flex centres.
     padding: 0 8px;
     border: 0 solid currentcolor;
     border-radius: var(--radius-pill);

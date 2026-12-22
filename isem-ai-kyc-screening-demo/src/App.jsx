@@ -236,7 +236,6 @@ export default function App() {
             {ROUTES.map((route) => (
                 <Route key={route.path} path={route.path} element={<RoutePage route={route} />} />
             ))}
-            {/* App Usage is the only App Center page designed so far. */}
             <Route path={APP_CENTER_PATH} element={<Navigate to={APP_USAGE_PATH} replace />} />
             <Route path={LOG_OUT_PATH} element={null} />
             <Route path="*" element={<Navigate to={KYC_SCREENING_PATH} replace />} />

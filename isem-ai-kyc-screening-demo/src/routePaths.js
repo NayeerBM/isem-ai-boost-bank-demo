@@ -5,7 +5,6 @@ export const UBO_SCREENING_OVERVIEW_PATH = `${KYC_SCREENING_PATH}/ubo-screening-
 export const UBO_NAME_RESULTS_PATH = `${KYC_SCREENING_PATH}/ubo-name-results`;
 export const UBO_VIEW_SAMPLE_PATH = `${KYC_SCREENING_PATH}/ubo-view-sample`;
 export const KYC_SEARCH_RESULTS_PATH = `${KYC_SCREENING_PATH}/kyc-search-results`;
-export const NOTIFICATION_PATH = "/notification";
 export const PEOPLE_PATH = "/people";
 export const APP_CENTER_PATH = "/app-center";
 export const APP_USAGE_PATH = `${APP_CENTER_PATH}/app-usage`;

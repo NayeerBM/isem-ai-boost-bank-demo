@@ -12,7 +12,6 @@ const HIT_STATS = [
     ["Total Weak Hits", sum("weak"), <WeakHitsIcon />],
 ];
 
-// result: what screenPeople returns. `hits` counts the hits instead of the records.
 export default function StatCards({ result, hits, joined }) {
     return (
         <dl className={`ubo-stats${joined ? " ubo-stats-joined" : ""}`}>

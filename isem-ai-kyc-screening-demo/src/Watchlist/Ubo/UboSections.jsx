@@ -89,7 +89,6 @@ function Analysis({ record, width }) {
     );
 }
 
-// One tab of the UBO documents; `width` is the table width of the page it sits on.
 export default function UboSection({ tab, record, documents, width, onScreen }) {
     if (tab === "corporate") return <CorporateInfo record={record} documents={documents} width={width} />;
     if (tab === "financial") return <Financial record={record} />;
