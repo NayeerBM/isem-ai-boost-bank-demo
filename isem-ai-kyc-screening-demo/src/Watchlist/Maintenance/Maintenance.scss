@@ -165,6 +165,7 @@
 
 .category-back.ant-btn {
     display: inline-flex;
+    vertical-align: top;
     align-items: center;
     height: 30px;
     margin-top: var(--space-4);
@@ -264,4 +265,34 @@
     font-weight: 500;
     line-height: 18px;
     letter-spacing: 0.2px;
+}
+
+.record-table {
+    margin-top: var(--space-4);
+
+    .batch-toolbar {
+        margin-top: 0;
+    }
+
+    .maintenance-table.kyc-history-table {
+        margin-top: var(--space-4);
+    }
+}
+
+.toolbar-pill.ant-btn {
+    height: 30px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-text);
+    color: var(--color-on-dark);
+    font-size: var(--font-size-body);
+    font-weight: 500;
+    letter-spacing: 0.4px;
+
+    &:hover,
+    &:focus {
+        background: var(--color-text);
+        color: var(--color-on-dark);
+    }
 }

@@ -3,7 +3,7 @@ import { Button, Checkbox, message, Modal, Select, Tag, Tooltip } from "antd";
 import { HeadlineLinkIcon, InfoCircleIcon, ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import RichText from "../../../components/RichText/RichText";
 import { plainText } from "../../../utils/plainText";
-import CaseTable from "./CaseTable";
+import RecordTable from "../../../components/RecordTable";
 import { getHeadlines } from "../caseWorkflowData";
 import "../../InternalUpload/IngestFile/IngestFile.scss";
 
@@ -224,7 +224,7 @@ const HEADLINE_COLUMNS = [
 export function HeadlineModal({ match, onClose }) {
     return (
         <CaseModal open={Boolean(match)} title="Headline Details" width={1010} onCancel={onClose}>
-            {match && <CaseTable name="headlines" columns={HEADLINE_COLUMNS} rows={getHeadlines(match)} />}
+            {match && <RecordTable name="headlines" columns={HEADLINE_COLUMNS} rows={getHeadlines(match)} />}
         </CaseModal>
     );
 }

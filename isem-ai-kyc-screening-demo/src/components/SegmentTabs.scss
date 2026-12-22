@@ -4,6 +4,8 @@
     display: flex;
     height: 40px;
     padding: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
     border-radius: var(--radius-control);
     background: var(--color-surface-muted);
     color: var(--color-text);

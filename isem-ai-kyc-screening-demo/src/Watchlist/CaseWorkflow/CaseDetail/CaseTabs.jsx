@@ -9,7 +9,7 @@ import { downloadFile } from "../../../utils/downloadFile";
 import MatchDetailModal from "../../Maintenance/Exposure/MatchDetailModal";
 import { getMatches } from "../../Maintenance/maintenanceData";
 import { getAdverseMedia, getHistory, getKyc, getModuleCases, getRedFlagRows, KYC_TABS } from "../caseWorkflowData";
-import CaseTable from "./CaseTable";
+import RecordTable from "../../../components/RecordTable";
 import { CaseDetailsModal, HeadlineModal } from "./CaseModals";
 import HistoryChart from "./HistoryChart";
 
@@ -101,8 +101,8 @@ export function RedFlagsTab({ record }) {
 
     return (
         <>
-            <CaseTable name="red flags" className="maintenance-table-tall" columns={FLAG_COLUMNS} rows={rows} selected={flag} onSelect={setFlag} />
-            <CaseTable
+            <RecordTable name="red flags" className="maintenance-table-tall" columns={FLAG_COLUMNS} rows={rows} selected={flag} onSelect={setFlag} />
+            <RecordTable
                 key={flag}
                 name="match records"
                 className="maintenance-table-tall"
@@ -124,7 +124,7 @@ export function KycTab({ record }) {
     return (
         <>
             <SegmentTabs className="case-sub-tabs" size="body" label="KYC" items={KYC_TABS} value={sub} onChange={setSub} />
-            <CaseTable key={sub} name={tab.label} columns={columns} rows={getKyc(record, sub)} />
+            <RecordTable key={sub} name={tab.label} columns={columns} rows={getKyc(record, sub)} />
         </>
     );
 }
@@ -139,7 +139,7 @@ export function CaseHistoryTab({ record }) {
         <>
             <SegmentTabs className="case-sub-tabs" size="body" label="Case history" items={HISTORY_TABS} value={sub} onChange={setSub} />
             <HistoryChart rows={rows} />
-            <CaseTable
+            <RecordTable
                 key={sub}
                 name="case history"
                 columns={other ? MODULE_COLUMNS : HISTORY_COLUMNS}
@@ -156,7 +156,7 @@ export function AdverseMediaTab({ record }) {
 
     return (
         <>
-            <CaseTable
+            <RecordTable
                 name="adverse media"
                 columns={MEDIA_COLUMNS}
                 rows={getAdverseMedia(record)}
@@ -183,7 +183,7 @@ export function OngoingCasesTab({ record }) {
 
     return (
         <>
-            <CaseTable
+            <RecordTable
                 name="ongoing cases"
                 columns={MODULE_COLUMNS}
                 rows={getModuleCases(record, "ongoing")}
