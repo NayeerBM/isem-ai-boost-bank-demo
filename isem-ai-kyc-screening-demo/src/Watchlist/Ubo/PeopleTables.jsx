@@ -1,28 +1,21 @@
 import DataTable from "../../components/DataTable/DataTable";
+import { searchRows } from "../../utils/searchRows";
+import { sortBy } from "../../utils/tableColumns";
 import { fitColumns, PEOPLE_COLUMNS } from "./uboColumns";
 import { CATEGORY_LABELS } from "./uboData";
 import "../KycScreening/KycHistory/KycHistory.scss";
 import "../BatchScreening/BatchScreening.scss";
 import "../Maintenance/Maintenance.scss";
 
-const DATE = /^(\d{2})-(\d{2})-(\d{4})$/;
-const sortable = (value) => String(value).replace(DATE, "$3$2$1");
-
 function modalColumns(category, width) {
-    const columns = PEOPLE_COLUMNS[category].filter(({ key }) => key !== "no").map((column) => ({ ...column, width: 1 }));
-    return fitColumns(columns, width).map((column) => ({
-        ...column,
-        dataIndex: column.key,
-        sorter: (a, b) => sortable(a[column.key]).localeCompare(sortable(b[column.key]), undefined, { numeric: true }),
-    }));
+    const columns = PEOPLE_COLUMNS[category].filter(({ key }) => key !== "no").map((item) => ({ ...item, width: 1 }));
+    return fitColumns(columns, width).map((item) => ({ ...item, dataIndex: item.key, sorter: sortBy(item.key) }));
 }
 
 export default function PeopleTables({ record, query = "", only, type, selected = [], onSelect, actions, boxed }) {
-    const text = query.trim().toLowerCase();
-
     return Object.keys(CATEGORY_LABELS).map((category, index) => {
         const all = record[category].filter((row) => !only || only.includes(row.key));
-        const rows = all.filter((row) => Object.values(row).some((value) => String(value).toLowerCase().includes(text)));
+        const rows = searchRows(all, query, Object.keys(all[0] ?? {}));
         if (only && !all.length) return null;
 
         const change = (keys) => {

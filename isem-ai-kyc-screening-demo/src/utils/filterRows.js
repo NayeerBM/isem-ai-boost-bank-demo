@@ -1,6 +1,5 @@
 import moment from "moment";
-
-export const DATE_FORMAT = "DD-MM-YYYY";
+import { DATE_FORMAT } from "./formatDate";
 
 export const CONDITION_LABELS = {
     Like: "Like",

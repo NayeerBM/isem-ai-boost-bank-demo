@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Button, Modal, Result, Select } from "antd";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
@@ -6,6 +6,8 @@ import { ModalCloseIcon, UploadDoneIcon, ViewIcon } from "../../../assets/SVGIco
 import ActionButton from "../../../components/ActionButton";
 import TablePager from "../../../components/TablePager";
 import { PAGE_SIZES } from "../../../utils/pageSizes";
+import { searchRows } from "../../../utils/searchRows";
+import { column } from "../../../utils/tableColumns";
 import ViewComparison from "./ViewComparison";
 import { DECISIONS, getDuplicates } from "./duplicateData";
 import "../../KycScreening/UboMatchSelection/UboConfirmModal.scss";
@@ -13,7 +15,6 @@ import "../../BatchScreening/BatchConfirmModal.scss";
 import "../../BatchScreening/BatchScreening.scss";
 import "./IngestFile.scss";
 
-const byText = (key) => (a, b) => a[key].localeCompare(b[key]);
 const SEARCH_KEYS = ["existingUid", "existingName", "newUid", "newName"];
 
 const ROUND_CLOSE = <ModalCloseIcon />;
@@ -25,19 +26,16 @@ function ReviewTable({ rows, setRows, onBack, onConfirm }) {
     const [selected, setSelected] = useState([]);
     const [compared, setCompared] = useState(null);
 
-    const shown = useMemo(() => {
-        const text = query.trim().toLowerCase();
-        return rows.filter((row) => SEARCH_KEYS.some((key) => row[key].toLowerCase().includes(text)));
-    }, [rows, query]);
+    const shown = searchRows(rows, query, SEARCH_KEYS);
 
     const decide = (keys, decision) => setRows((list) =>
         list.map((row) => (keys.includes(row.key) ? { ...row, decision } : row)));
 
     const columns = [
-        { key: "existingUid", dataIndex: "existingUid", title: "Existing UID", width: 162, sorter: byText("existingUid") },
-        { key: "existingName", dataIndex: "existingName", title: "Existing Name", width: 165, sorter: byText("existingName"), ellipsis: true },
-        { key: "newUid", dataIndex: "newUid", title: "New UID", width: 161, sorter: byText("newUid") },
-        { key: "newName", dataIndex: "newName", title: "New Name", width: 162, sorter: byText("newName"), ellipsis: true },
+        column("existingUid", "Existing UID", 162),
+        column("existingName", "Existing Name", 165, { ellipsis: true }),
+        column("newUid", "New UID", 161),
+        column("newName", "New Name", 162, { ellipsis: true }),
         {
             key: "view",
             title: "View",

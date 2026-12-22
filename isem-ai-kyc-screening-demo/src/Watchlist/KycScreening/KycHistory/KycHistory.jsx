@@ -1,91 +1,34 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Tag, Tooltip } from "antd";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
 import { ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import { HISTORY_ROWS, HISTORY_TABS } from "../kycScreeningData";
 import TablePager from "../../../components/TablePager";
-import { PAGE_SIZES } from "../../../utils/pageSizes";
 import FilterModal from "../../../components/FilterModal/FilterModal";
 import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
-import { filterRows } from "../../../utils/filterRows";
 import { useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
 import { withQuery } from "../../../utils/withQuery";
+import { actionColumn, column, toFilterColumns } from "../../../utils/tableColumns";
 import useLoading from "../../../hooks/useLoading";
+import useTable from "../../../hooks/useTable";
 import SegmentTabs from "../../../components/SegmentTabs";
 import "./KycHistory.scss";
 
-const ACTION_COLUMN = {
-    key: "action",
-    title: "Action",
-    width: 90,
-    align: "center",
-    fixed: "right",
-    className: "kyc-history-action",
-};
-
 const COLUMNS = [
-    {
-        key: "parameter",
-        dataIndex: "parameter",
-        title: "Search Parameters",
-        width: 266,
-        sorter: (a, b) => a.parameter.localeCompare(b.parameter),
-    },
-    {
-        key: "screenedDate",
-        dataIndex: "screenedDate",
-        title: "Screened Date",
-        width: 270,
-        sorter: (a, b) => a.screenedAt - b.screenedAt,
-    },
-    {
-        key: "screenedBy",
-        dataIndex: "screenedBy",
-        title: "Screened by",
-        width: 266,
-        sorter: (a, b) => a.screenedBy.localeCompare(b.screenedBy),
-    },
-    {
-        key: "status",
-        dataIndex: "status",
-        title: "Document Status",
-        width: 266,
-        sorter: (a, b) => a.status.localeCompare(b.status),
-        render: (status) => (
-            <Tag className={`kyc-status kyc-status-${status.toLowerCase()}`}>{status}</Tag>
-        ),
-    },
+    column("parameter", "Search Parameters", 266),
+    column("screenedDate", "Screened Date", 270, { type: "Date" }),
+    column("screenedBy", "Screened by", 266),
+    column("status", "Document Status", 266, {
+        render: (status) => <Tag className={`kyc-status kyc-status-${status.toLowerCase()}`}>{status}</Tag>,
+    }),
 ];
+const FILTER_COLUMNS = toFilterColumns(COLUMNS);
 
-const FILTER_COLUMNS = COLUMNS.map(({ key, title }) => ({ key, label: title, type: key === "screenedDate" ? "Date" : "String" }));
-
-const ACTION_RENDER = {
-    ubo: (_, row) => (
-        <Tooltip title="View">
-            <LinkButton
-                type="text"
-                className="kyc-history-view"
-                aria-label={`View ${row.parameter}`}
-                to={withQuery(UBO_MATCH_SELECTION_PATH, { company: row.company, registrationNo: row.registrationNo })}
-            >
-                <ViewIcon />
-            </LinkButton>
-        </Tooltip>
-    ),
-    name: (_, row) => (
-        <Tooltip title="View">
-            <LinkButton
-                type="text"
-                className="kyc-history-view"
-                aria-label={`View ${row.parameter}`}
-                to={withQuery(KYC_SEARCH_RESULTS_PATH, { name: row.parameter })}
-            >
-                <ViewIcon />
-            </LinkButton>
-        </Tooltip>
-    ),
+const VIEW_PATHS = {
+    ubo: ({ company, registrationNo }) => withQuery(UBO_MATCH_SELECTION_PATH, { company, registrationNo }),
+    name: ({ parameter }) => withQuery(KYC_SEARCH_RESULTS_PATH, { name: parameter }),
 };
 
 function pickHistoryTab(type) {
@@ -95,28 +38,32 @@ function pickHistoryTab(type) {
 export default function KycHistory() {
     const [params] = useSearchParams();
     const [tab, setTab] = useState(() => pickHistoryTab(params.get("type")));
-    const [query, setQuery] = useState("");
-    const [page, setPage] = useState(1);
-    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
-    const [filters, setFilters] = useState([]);
     const loading = useLoading(tab);
 
-    const rows = useMemo(() => {
-        const text = query.trim().toLowerCase();
-        return filterRows(HISTORY_ROWS[tab], filters, FILTER_COLUMNS).filter((row) =>
-            [row.parameter, row.screenedDate, row.screenedBy, row.status]
-                .some((value) => value.toLowerCase().includes(text)));
-    }, [tab, query, filters]);
+    const { searchProps, filterProps, tableProps, pagerProps } = useTable(HISTORY_ROWS[tab], FILTER_COLUMNS);
 
-    const columns = useMemo(
-        () => [...COLUMNS, { ...ACTION_COLUMN, render: ACTION_RENDER[tab] }],
-        [tab],
-    );
+    const columns = [
+        ...COLUMNS,
+        {
+            ...actionColumn((_, row) => (
+                <Tooltip title="View">
+                    <LinkButton
+                        type="text"
+                        className="kyc-history-view"
+                        aria-label={`View ${row.parameter}`}
+                        to={VIEW_PATHS[tab](row)}
+                    >
+                        <ViewIcon />
+                    </LinkButton>
+                </Tooltip>
+            )),
+            className: "kyc-history-action",
+        },
+    ];
 
     const changeTab = (key) => {
         setTab(key);
-        setFilters([]);
-        setPage(1);
+        filterProps.onChange([]);
     };
 
     return (
@@ -130,38 +77,19 @@ export default function KycHistory() {
             />
 
             <div className="kyc-history-actions">
-                <SearchInput
-                    aria-label="Search history"
-                    value={query}
-                    onSearch={(text) => {
-                        setQuery(text);
-                        setPage(1);
-                    }}
-                />
+                <SearchInput aria-label="Search history" {...searchProps} />
 
-                <FilterModal
-                    label="Filter history"
-                    columns={FILTER_COLUMNS}
-                    value={filters}
-                    onChange={(value) => {
-                        setFilters(value);
-                        setPage(1);
-                    }}
-                />
+                <FilterModal label="Filter history" {...filterProps} />
             </div>
 
             <DataTable
                 className="kyc-history-table"
                 loading={loading}
                 columns={columns}
-                dataSource={rows}
-                pagination={{ current: page, pageSize, position: ["none"] }}
-                onChange={(_, __, ___, extra) => {
-                    if (extra.action === "sort") setPage(1);
-                }}
+                {...tableProps}
             />
 
-            <TablePager page={page} pageSize={pageSize} total={rows.length} onPage={setPage} onPageSize={setPageSize} />
+            <TablePager {...pagerProps} />
         </div>
     );
 }

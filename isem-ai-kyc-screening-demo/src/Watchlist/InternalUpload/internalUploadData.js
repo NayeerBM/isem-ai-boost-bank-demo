@@ -1,3 +1,4 @@
+import { DAY, formatDate } from "../../utils/formatDate";
 import { seededNumber } from "../../utils/seededRandom";
 
 export const UPLOAD_STATUS = {
@@ -13,12 +14,7 @@ const STATUS_ORDER = ["pending", "pending", "inProgress", "inProgress", "complet
 export const SOURCE_OPTIONS = ["Internal Blacklist", "Internal Watchlist", "Law Enforcement", "Regulatory List"];
 
 const UPLOADERS = ["abdullah", "hafiz", "kumar", "aisyah"];
-const DAY = 24 * 60 * 60 * 1000;
 const LATEST = Date.UTC(2025, 10, 28);
-
-function formatDate(time) {
-    return new Date(time).toISOString().slice(0, 10).split("-").reverse().join("-");
-}
 
 function makeRow(index, archived) {
     const seed = `internal-${archived ? "a" : "l"}-${index}`;

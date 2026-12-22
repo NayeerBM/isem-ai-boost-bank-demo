@@ -5,6 +5,7 @@ import ActionButton from "../../../components/ActionButton";
 import RecordTable from "../../../components/RecordTable";
 import SegmentTabs from "../../../components/SegmentTabs";
 import { downloadFile } from "../../../utils/downloadFile";
+import { column } from "../../../utils/tableColumns";
 import { findMatches } from "../../KycScreening/kycScreeningData";
 import MatchDetailModal from "../../Maintenance/Exposure/MatchDetailModal";
 import BuildCaseModal from "../../Ubo/BuildCaseModal";
@@ -18,9 +19,9 @@ import "../../Ubo/Ubo.scss";
 const TABLE_WIDTH = 864;
 const FILES_TAB = { key: "files", label: "Download Files" };
 const FILE_COLUMNS = [
-    { key: "title", title: "Document Type", width: 257 },
-    { key: "expiry", title: "Expiry Date", width: 259 },
-    { key: "requested", title: "Requested Date", width: 258 },
+    column("title", "Document Type", 257),
+    column("expiry", "Expiry Date", 259),
+    column("requested", "Requested Date", 258),
 ];
 const FLAG_TABS = [
     { key: "match", label: "Match Record" },

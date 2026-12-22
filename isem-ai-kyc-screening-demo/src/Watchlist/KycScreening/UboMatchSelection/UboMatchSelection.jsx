@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Button } from "antd";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
@@ -6,6 +6,8 @@ import { EditIcon } from "../../../assets/SVGIcon/SVGLogo";
 import { DOCUMENT_TYPES, findMatches } from "../kycScreeningData";
 import { KYC_SCREENING_PATH, UBO_SEARCH_RESULTS_PATH } from "../../../routePaths";
 import { filterRows } from "../../../utils/filterRows";
+import { searchRows } from "../../../utils/searchRows";
+import { column, toFilterColumns } from "../../../utils/tableColumns";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import LinkButton from "../../../components/LinkButton";
 import { withQuery } from "../../../utils/withQuery";
@@ -19,50 +21,20 @@ const BACK_PATH = withQuery(KYC_SCREENING_PATH, { tab: "history", type: "ubo" })
 const NEW_SEARCH_PATH = withQuery(KYC_SCREENING_PATH, { tab: "search" });
 
 const COLUMNS = [
-    {
-        key: "source",
-        dataIndex: "source",
-        title: "Info Source",
-        width: 369,
-        sorter: (a, b) => a.source.localeCompare(b.source),
-        render: (source) => <span className="ubo-match-source">{source}</span>,
-    },
-    {
-        key: "name",
-        dataIndex: "name",
-        title: "Company Name",
-        width: 370,
-        sorter: (a, b) => a.name.localeCompare(b.name),
-    },
-    {
-        key: "registrationNo",
-        dataIndex: "registrationNo",
-        title: "Registration No.",
-        width: 369,
-        sorter: (a, b) => a.registrationNo.localeCompare(b.registrationNo),
-    },
+    column("source", "Info Source", 369, { render: (source) => <span className="ubo-match-source">{source}</span> }),
+    column("name", "Company Name", 370),
+    column("registrationNo", "Registration No.", 369),
 ];
-
-const FILTER_COLUMNS = [
-    { key: "source", label: "Info Source" },
-    { key: "name", label: "Company Name" },
-    { key: "registrationNo", label: "Registration No." },
-];
+const FILTER_COLUMNS = toFilterColumns(COLUMNS);
+const SEARCH_KEYS = COLUMNS.map(({ key }) => key);
 
 export default function UboMatchSelection() {
     const loading = useLoading("matches");
     const navigate = useNavigate();
     const [params] = useSearchParams();
-    const [search] = useState(() => {
-        return {
-            company: params.get("company") ?? "",
-            registrationNo: params.get("registrationNo") ?? "",
-        };
-    });
-    const matches = useMemo(
-        () => findMatches(search.company, search.registrationNo),
-        [search],
-    );
+    const company = params.get("company") ?? "";
+    const registrationNo = params.get("registrationNo") ?? "";
+    const matches = findMatches(company, registrationNo);
     const [query, setQuery] = useState("");
     const [filters, setFilters] = useState([]);
     const [selectedMatch, setSelectedMatch] = useState(matches[0]?.key);
@@ -70,12 +42,7 @@ export default function UboMatchSelection() {
     const [confirmOpen, setConfirmOpen] = useState(false);
     const found = matches.length > 0;
 
-    const rows = useMemo(() => {
-        const text = query.trim().toLowerCase();
-        return filterRows(matches, filters, FILTER_COLUMNS).filter((row) =>
-            [row.source, row.name, row.registrationNo]
-                .some((value) => value.toLowerCase().includes(text)));
-    }, [matches, query, filters]);
+    const rows = searchRows(filterRows(matches, filters, FILTER_COLUMNS), query, SEARCH_KEYS);
 
     return (
         <div className="ubo-match">
@@ -86,8 +53,8 @@ export default function UboMatchSelection() {
             <div className="ubo-match-toolbar">
                 <div className="ubo-match-search">
                     <span className="ubo-match-search-label">Search</span>
-                    <span className="ubo-match-chip">{`Company Name: ${search.company}`}</span>
-                    <span className="ubo-match-chip">{`Registration No.: ${search.registrationNo}`}</span>
+                    <span className="ubo-match-chip">{`Company Name: ${company}`}</span>
+                    <span className="ubo-match-chip">{`Registration No.: ${registrationNo}`}</span>
                     <Link className="ubo-match-edit" to={NEW_SEARCH_PATH}>
                         <EditIcon />
                         Edit
@@ -165,8 +132,8 @@ export default function UboMatchSelection() {
                 onChange={() => setConfirmOpen(false)}
                 onProceed={() => {
                     navigate(withQuery(UBO_SEARCH_RESULTS_PATH, {
-                        company: search.company,
-                        registrationNo: search.registrationNo,
+                        company,
+                        registrationNo,
                         match: selectedMatch,
                         document: DOCUMENT_TYPES.find((type) => type.key === documentType).slug,
                     }));

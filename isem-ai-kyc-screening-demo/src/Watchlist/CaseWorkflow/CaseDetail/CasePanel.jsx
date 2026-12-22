@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button, message, Modal, Select, Steps, Switch, Tag, Upload } from "antd";
+import moment from "moment";
 import {
     ChevronRightIcon,
     DownloadAllIcon,
@@ -42,13 +43,7 @@ const FIRST_FILES = [
     { key: "quarter", name: "Client's Bank Statements Q1-Q3", info: "Uploaded by abdullah · 30-09-2024", pinned: true },
 ];
 
-function timeNow() {
-    const now = new Date();
-    const pad = (value) => String(value).padStart(2, "0");
-    const hour = now.getHours() % 12 || 12;
-    const half = now.getHours() < 12 ? "am" : "pm";
-    return `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()} ${pad(hour)}:${pad(now.getMinutes())}${half}`;
-}
+const timeNow = () => moment().format("DD-MM-YYYY hh:mma");
 
 function Summary({ record }) {
     const [open, setOpen] = useState(true);

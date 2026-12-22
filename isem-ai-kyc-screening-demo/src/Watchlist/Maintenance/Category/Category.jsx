@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Button, message } from "antd";
 import SearchInput from "../../../components/SearchInput";
 import { BackArrowIcon, RowDeleteIcon, RowEditIcon } from "../../../assets/SVGIcon/SVGLogo";
@@ -6,21 +6,20 @@ import ActionButton from "../../../components/ActionButton";
 import LinkButton from "../../../components/LinkButton";
 import useLoading from "../../../hooks/useLoading";
 import { MAINTENANCE_PATH } from "../../../routePaths";
+import { searchRows } from "../../../utils/searchRows";
+import { actionColumn, column } from "../../../utils/tableColumns";
 import BatchConfirmModal from "../../BatchScreening/BatchConfirmModal";
 import PagedTable from "../PagedTable";
 import { getCategories, removeCategory } from "../maintenanceData";
 import CategoryForm from "./CategoryForm";
 
-const DATE = /^(\d{2})-(\d{2})-(\d{4})$/;
-const sortable = (value) => String(value).replace(DATE, "$3$2$1");
-const by = (key) => (a, b) => sortable(a[key]).localeCompare(sortable(b[key]), undefined, { numeric: true });
-
 const COLUMNS = [
-    { key: "number", dataIndex: "number", title: "Filtering No.", width: 268, sorter: by("number") },
-    { key: "description", dataIndex: "description", title: "Description", width: 267, sorter: by("description") },
-    { key: "createdDate", dataIndex: "createdDate", title: "Created Date", width: 266, sorter: by("createdDate") },
-    { key: "updatedDate", dataIndex: "updatedDate", title: "Updated Date", width: 267, sorter: by("updatedDate") },
+    column("number", "Filtering No.", 268),
+    column("description", "Description", 267),
+    column("createdDate", "Created Date", 266),
+    column("updatedDate", "Updated Date", 267),
 ];
+const SEARCH_KEYS = COLUMNS.map(({ key }) => key);
 
 export default function Category() {
     const [query, setQuery] = useState("");
@@ -28,12 +27,7 @@ export default function Category() {
     const [removing, setRemoving] = useState(null);
     const [version, setVersion] = useState(0);
     const loading = useLoading(`category-${version}`);
-    const source = getCategories();
-
-    const rows = useMemo(() => {
-        const search = query.trim().toLowerCase();
-        return source.filter((row) => COLUMNS.some(({ key }) => String(row[key]).toLowerCase().includes(search)));
-    }, [source, query]);
+    const rows = searchRows(getCategories(), query, SEARCH_KEYS);
 
     if (form) {
         return (
@@ -49,20 +43,12 @@ export default function Category() {
 
     const columns = [
         ...COLUMNS,
-        {
-            key: "action",
-            title: "Action",
-            width: 90,
-            align: "center",
-            fixed: "right",
-            className: "kyc-history-action batch-action-cell",
-            render: (_, row) => (
-                <>
-                    <ActionButton label={`Edit ${row.description}`} tip="Edit" onClick={() => setForm({ row })}><RowEditIcon /></ActionButton>
-                    <ActionButton label={`Delete ${row.description}`} tip="Delete" onClick={() => setRemoving(row)}><RowDeleteIcon /></ActionButton>
-                </>
-            ),
-        },
+        actionColumn((_, row) => (
+            <>
+                <ActionButton label={`Edit ${row.description}`} tip="Edit" onClick={() => setForm({ row })}><RowEditIcon /></ActionButton>
+                <ActionButton label={`Delete ${row.description}`} tip="Delete" onClick={() => setRemoving(row)}><RowDeleteIcon /></ActionButton>
+            </>
+        )),
     ];
 
     return (

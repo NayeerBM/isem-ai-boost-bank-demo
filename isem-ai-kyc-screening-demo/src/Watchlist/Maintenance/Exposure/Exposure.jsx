@@ -4,10 +4,10 @@ import SearchInput from "../../../components/SearchInput";
 import { RowEditIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
 import LinkButton from "../../../components/LinkButton";
-import MatchChip from "../../../components/MatchChip";
-import StackedTitle from "../../../components/StackedTitle";
 import useLoading, { ACTION_DELAY } from "../../../hooks/useLoading";
 import { MAINTENANCE_PATH } from "../../../routePaths";
+import { searchRows } from "../../../utils/searchRows";
+import { actionColumn, chipColumn, column, stackedColumn } from "../../../utils/tableColumns";
 import { DoneCard, StepProgress } from "../../BatchScreening/BatchUpload/UploadParts";
 import PagedTable from "../PagedTable";
 import { findCases, getMatches, getRedFlags, updateMatch } from "../maintenanceData";
@@ -15,14 +15,6 @@ import MatchDetailModal from "./MatchDetailModal";
 import UpdateRecordModal from "./UpdateRecordModal";
 
 const STEPS = ["Search Record", "Update Record", "Validation"];
-const DATE = /^(\d{2})-(\d{2})-(\d{4})$/;
-const sortable = (value) => String(value).replace(DATE, "$3$2$1");
-const by = (key) => (a, b) => sortable(a[key]).localeCompare(sortable(b[key]), undefined, { numeric: true });
-const column = (key, title, width, extra) => ({ key, dataIndex: key, title, width, sorter: by(key), ...extra });
-const stacked = (key, small, top, bottom, width) => column(key, <StackedTitle top={top} bottom={bottom} />, width, {
-    render: (value, row) => <StackedTitle top={value} bottom={row[small]} />,
-});
-const chip = { render: (value) => <MatchChip value={value} /> };
 
 const CASE_COLUMNS = [
     column("caseId", "Case ID", 222),
@@ -41,21 +33,18 @@ const FLAG_COLUMNS = [
 ];
 
 const MATCH_COLUMNS = [
-    stacked("source", "entityId", "Info Source", "Entity ID", 129),
-    column("nameMatch", "Name Match", 118, chip),
-    column("faceMatch", "Face Match", 118, chip),
+    stackedColumn("source", "entityId", "Info Source", "Entity ID", 129),
+    chipColumn("nameMatch", "Name Match", 118),
+    chipColumn("faceMatch", "Face Match", 118),
     column("findings", "Findings", 121, { ellipsis: true }),
-    stacked("name", "idReference", "Name", "ID Reference", 118),
+    stackedColumn("name", "idReference", "Name", "ID Reference", 118),
     column("birthDate", "Date of Birth", 120),
-    stacked("entityType", "gender", "Entity Type", "Gender", 106),
+    stackedColumn("entityType", "gender", "Entity Type", "Gender", 106),
     column("country", "Country", 119),
     column("category", "Category", 119),
 ];
 
-const matchText = (rows, text) => {
-    const search = text.trim().toLowerCase();
-    return rows.filter((row) => Object.values(row).some((value) => String(value ?? "").toLowerCase().includes(search)));
-};
+const matchText = (rows, text) => searchRows(rows, text, Object.keys(rows[0] ?? {}));
 
 function SearchBox({ label, value, onChange }) {
     return (
@@ -206,22 +195,14 @@ function UpdateStep({ caseId, onBack, onSave }) {
 
     const columns = [
         ...MATCH_COLUMNS,
-        {
-            key: "action",
-            title: "Action",
-            width: 90,
-            align: "center",
-            fixed: "right",
-            className: "kyc-history-action batch-action-cell",
-            render: (_, row) => (
-                <>
-                    <ActionButton label={`Edit ${row.entityId}`} tip="Edit" onClick={() => setEdited(row)}><RowEditIcon /></ActionButton>
-                    <ActionButton label={`More details of ${row.entityId}`} tip="More Details" onClick={() => setViewed(row)}>
-                        <ViewIcon />
-                    </ActionButton>
-                </>
-            ),
-        },
+        actionColumn((_, row) => (
+            <>
+                <ActionButton label={`Edit ${row.entityId}`} tip="Edit" onClick={() => setEdited(row)}><RowEditIcon /></ActionButton>
+                <ActionButton label={`More details of ${row.entityId}`} tip="More Details" onClick={() => setViewed(row)}>
+                    <ViewIcon />
+                </ActionButton>
+            </>
+        )),
     ];
 
     return (

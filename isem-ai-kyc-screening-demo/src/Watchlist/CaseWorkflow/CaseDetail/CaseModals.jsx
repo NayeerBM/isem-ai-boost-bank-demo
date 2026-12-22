@@ -3,6 +3,7 @@ import { Button, Checkbox, message, Modal, Select, Tag, Tooltip } from "antd";
 import { HeadlineLinkIcon, InfoCircleIcon, ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import RichText from "../../../components/RichText/RichText";
 import { plainText } from "../../../utils/plainText";
+import { column } from "../../../utils/tableColumns";
 import RecordTable from "../../../components/RecordTable";
 import { getHeadlines } from "../caseWorkflowData";
 import "../../InternalUpload/IngestFile/IngestFile.scss";
@@ -209,8 +210,8 @@ export function CaseDetailsModal({ row, name, onClose }) {
 }
 
 const HEADLINE_COLUMNS = [
-    { key: "headlineId", title: "Headline ID", width: 160 },
-    { key: "type", title: "Headline Type", width: 180 },
+    column("headlineId", "Headline ID", 160),
+    column("type", "Headline Type", 180),
     {
         key: "title",
         title: "Link",
@@ -218,7 +219,7 @@ const HEADLINE_COLUMNS = [
         render: (title) => <Tooltip title={title}><span className="case-link" aria-label={title}><HeadlineLinkIcon /></span></Tooltip>,
     },
     { key: "status", title: "Status", width: 160, render: (value) => <Tag className={`case-tag case-tag-${value.toLowerCase()}`}>{value}</Tag> },
-    { key: "published", title: "Published Date", width: 160 },
+    column("published", "Published Date", 160),
 ];
 
 export function HeadlineModal({ match, onClose }) {

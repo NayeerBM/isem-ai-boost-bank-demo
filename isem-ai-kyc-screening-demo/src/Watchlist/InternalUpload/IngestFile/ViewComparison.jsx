@@ -3,9 +3,9 @@ import { Modal } from "antd";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
 import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
-import MatchChip from "../../../components/MatchChip";
 import SegmentTabs from "../../../components/SegmentTabs";
-import StackedTitle from "../../../components/StackedTitle";
+import { searchRows } from "../../../utils/searchRows";
+import { chipColumn, column, stackedColumn } from "../../../utils/tableColumns";
 import { getComparison } from "./duplicateData";
 
 const TABS = [
@@ -14,26 +14,18 @@ const TABS = [
     { key: "watchlist", label: "Watchlist Record" },
 ];
 
-const byText = (key) => (a, b) => String(a[key]).localeCompare(String(b[key]));
-
 const FIELD_COLUMNS = [
-    { key: "field", dataIndex: "field", title: "Input Field", width: 323, sorter: byText("field") },
-    { key: "existing", dataIndex: "existing", title: "Existing Record", width: 323, sorter: byText("existing") },
-    { key: "duplicate", dataIndex: "duplicate", title: "Duplicate Record", width: 323, sorter: byText("duplicate") },
+    column("field", "Input Field", 323),
+    column("existing", "Existing Record", 323),
+    column("duplicate", "Duplicate Record", 323),
 ];
+const SEARCH_KEYS = FIELD_COLUMNS.map(({ key }) => key);
 
 const RECORD_COLUMNS = [
-    {
-        key: "source",
-        dataIndex: "source",
-        title: <StackedTitle top="Info Source" bottom="Entity ID" />,
-        width: 126,
-        sorter: byText("source"),
-        render: (source, row) => <StackedTitle top={source} bottom={row.entityId} />,
-    },
-    { key: "name", dataIndex: "name", title: "Name Match", width: 117, sorter: byText("name"), render: (value) => <MatchChip value={value} /> },
-    { key: "face", dataIndex: "face", title: "Face Match", width: 115, sorter: byText("face"), render: (value) => <MatchChip value={value} /> },
-    { key: "findings", dataIndex: "findings", title: "Findings", width: 118, sorter: byText("findings") },
+    stackedColumn("source", "entityId", "Info Source", "Entity ID", 126),
+    chipColumn("name", "Name Match", 117),
+    chipColumn("face", "Face Match", 115),
+    column("findings", "Findings", 118),
 ];
 
 function RecordTable({ title, rows }) {
@@ -55,7 +47,6 @@ export default function ViewComparison({ row, onClose }) {
     const [tab, setTab] = useState(TABS[0].key);
     const [query, setQuery] = useState("");
     const data = row ? getComparison(row) : null;
-    const text = query.trim().toLowerCase();
 
     const changeTab = (key) => {
         setTab(key);
@@ -88,8 +79,7 @@ export default function ViewComparison({ row, onClose }) {
                 <DataTable
                     className="kyc-history-table compare-table"
                     columns={FIELD_COLUMNS}
-                    dataSource={data[tab].filter((item) =>
-                        [item.field, item.existing, item.duplicate].some((value) => String(value).toLowerCase().includes(text)))}
+                    dataSource={searchRows(data[tab], query, SEARCH_KEYS)}
                     tableLayout="fixed"
                     pagination={false}
                 />

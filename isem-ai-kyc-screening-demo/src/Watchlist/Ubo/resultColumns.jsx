@@ -1,36 +1,26 @@
-import MatchChip from "../../components/MatchChip";
-import StackedTitle from "../../components/StackedTitle";
-
-const stacked = (key, small, top, bottom, width) => ({
-    key,
-    label: top,
-    title: <StackedTitle top={top} bottom={bottom} />,
-    width,
-    render: (value, row) => <StackedTitle top={value} bottom={row[small]} />,
-});
-const chip = (value) => <MatchChip value={value} />;
+import { chipColumn, column, stackedColumn } from "../../utils/tableColumns";
 
 export const matchColumns = (widths) => [
-    stacked("name", "idReference", "Name", "ID Reference", widths[0]),
-    { key: "category", title: "Category", width: widths[1] },
-    { key: "total", title: "Total Hits", width: widths[2] },
-    { key: "strong", title: "Total Strong Hits", width: widths[3] },
-    { key: "weak", title: "Total Weak Hits", width: widths[4] },
+    stackedColumn("name", "idReference", "Name", "ID Reference", widths[0]),
+    column("category", "Category", widths[1]),
+    column("total", "Total Hits", widths[2]),
+    column("strong", "Total Strong Hits", widths[3]),
+    column("weak", "Total Weak Hits", widths[4]),
 ];
 
 export const noMatchColumns = (widths) => [
-    stacked("name", "idReference", "Name", "ID Reference", widths[0]),
-    { key: "category", title: "Category", width: widths[1] },
-    { key: "result", title: "Screening Result", width: widths[2], render: chip },
+    stackedColumn("name", "idReference", "Name", "ID Reference", widths[0]),
+    column("category", "Category", widths[1]),
+    chipColumn("result", "Screening Result", widths[2]),
 ];
 
 export const hitColumns = (widths) => [
-    stacked("source", "entityId", "Info Source", "Entity ID", widths[0]),
-    { key: "nameMatch", title: "Name Match", width: widths[1], render: chip },
-    { key: "findings", title: "Findings", width: widths[2] },
-    stacked("name", "idReference", "Name", "ID Reference", widths[3]),
-    { key: "birthDate", title: "Date of Birth", width: widths[4] },
-    stacked("entityType", "gender", "Entity Type", "Gender", widths[5]),
-    { key: "country", title: "Country", width: widths[6] },
-    { key: "category", title: "Category", width: widths[7] },
+    stackedColumn("source", "entityId", "Info Source", "Entity ID", widths[0]),
+    chipColumn("nameMatch", "Name Match", widths[1]),
+    column("findings", "Findings", widths[2]),
+    stackedColumn("name", "idReference", "Name", "ID Reference", widths[3]),
+    column("birthDate", "Date of Birth", widths[4]),
+    stackedColumn("entityType", "gender", "Entity Type", "Gender", widths[5]),
+    column("country", "Country", widths[6]),
+    column("category", "Category", widths[7]),
 ].slice(0, widths.length);

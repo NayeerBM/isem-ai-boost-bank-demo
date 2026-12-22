@@ -1,3 +1,4 @@
+import { DAY, formatDate } from "../../utils/formatDate";
 import { seededNumber } from "../../utils/seededRandom";
 
 const ENTITIES = [
@@ -19,15 +20,7 @@ const REQUESTERS = [
 ];
 
 const ROWS = 100;
-const DAY = 24 * 60 * 60 * 1000;
 const LATEST = Date.UTC(2025, 10, 28);
-
-export function formatDate(time) {
-    const date = new Date(time);
-    const dd = String(date.getUTCDate()).padStart(2, "0");
-    const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
-    return `${dd}-${mm}-${date.getUTCFullYear()}`;
-}
 
 function makeRow(index) {
     const seed = `qn-${index}`;

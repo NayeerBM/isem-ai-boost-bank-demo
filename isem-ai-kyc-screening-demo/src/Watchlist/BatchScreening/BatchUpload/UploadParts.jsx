@@ -8,26 +8,13 @@ import {
     UploadErrorIcon,
     UploadPicIcon,
 } from "../../../assets/SVGIcon/SVGLogo";
+import { column } from "../../../utils/tableColumns";
 import "../../KycScreening/KycSearch/KycSearch.scss";
 import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
 import "../../KycScreening/KycHistory/KycHistory.scss";
 import "./BatchUpload.scss";
 
-const ERROR_COLUMNS = [
-    {
-        key: "fileName",
-        dataIndex: "fileName",
-        title: "File Name",
-        width: 205,
-        sorter: (a, b) => a.fileName.localeCompare(b.fileName),
-    },
-    {
-        key: "message",
-        dataIndex: "message",
-        title: "Message",
-        sorter: (a, b) => a.message.localeCompare(b.message),
-    },
-];
+const ERROR_COLUMNS = [column("fileName", "File Name", 205), column("message", "Message")];
 
 export function StepProgress({ steps, step }) {
     return (

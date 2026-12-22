@@ -1,3 +1,4 @@
+import { formatDate } from "../../utils/formatDate";
 import { seededNumber } from "../../utils/seededRandom";
 
 const pick = (list, seed) => list[seededNumber(seed, 0, list.length - 1)];
@@ -97,7 +98,7 @@ let categories = Array.from({ length: 6 }, (_, index) => ({
     sanction: [SANCTION_LIST[index % 4].name],
 }));
 
-const today = () => new Date().toISOString().slice(0, 10).split("-").reverse().join("-");
+const today = () => formatDate(Date.now());
 
 export function getCategories() {
     return categories;

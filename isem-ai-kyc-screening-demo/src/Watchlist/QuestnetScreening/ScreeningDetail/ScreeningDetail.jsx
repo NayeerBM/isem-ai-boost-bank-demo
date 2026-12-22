@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Button, Empty, Tooltip } from "antd";
+import { useState } from "react";
+import { Button, Empty } from "antd";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
 import { useSearchParams } from "react-router-dom";
@@ -7,6 +7,8 @@ import LinkButton from "../../../components/LinkButton";
 import useLoading from "../../../hooks/useLoading";
 import { QUESTNET_SCREENING_PATH } from "../../../routePaths";
 import { filterRows } from "../../../utils/filterRows";
+import { searchRows } from "../../../utils/searchRows";
+import { tooltipColumn } from "../../../utils/tableColumns";
 import FilterModal from "../../../components/FilterModal/FilterModal";
 import {
     DETAIL_TABS,
@@ -20,15 +22,7 @@ import "../../KycScreening/UboMatchSelection/UboMatchSelection.scss";
 import SegmentTabs from "../../../components/SegmentTabs";
 import "./ScreeningDetail.scss";
 
-const DATE = /^(\d{2})-(\d{2})-(\d{4})$/;
-
-function compare(a = "", b = "") {
-    const [da, db] = [DATE.exec(a), DATE.exec(b)];
-    if (da && db) return `${da[3]}${da[2]}${da[1]}`.localeCompare(`${db[3]}${db[2]}${db[1]}`);
-    const [na, nb] = [Number(String(a).replace(/,/g, "")), Number(String(b).replace(/,/g, ""))];
-    if (!Number.isNaN(na) && !Number.isNaN(nb) && a !== "-" && b !== "-") return na - nb;
-    return String(a).localeCompare(String(b));
-}
+const DATE = /^\d{2}-\d{2}-\d{4}$/;
 
 const TWO = (first, second) => [[first[0], first[1], 579], [second[0], second[1], 579]];
 const TABLES = {
@@ -76,28 +70,7 @@ function DetailTable({ name, table, rows }) {
     const [filters, setFilters] = useState([]);
     const loading = useLoading(name);
     const keys = table.columns.map(([key]) => key);
-
-    const filterColumns = useMemo(() => table.columns.map(([key, label]) => ({
-        key,
-        label,
-        type: columnType(rows, key),
-    })), [rows, table]);
-
-    const shown = useMemo(() => {
-        const search = query.trim().toLowerCase();
-        return filterRows(rows, filters, filterColumns).filter((row) =>
-            keys.some((key) => String(row[key]).toLowerCase().includes(search)));
-    }, [rows, filters, filterColumns, query, keys]);
-
-    const columns = table.columns.map(([key, title, width]) => ({
-        key,
-        dataIndex: key,
-        title,
-        width,
-        sorter: (a, b) => compare(a[key], b[key]),
-        ellipsis: { showTitle: false },
-        render: (value) => <Tooltip title={value} placement="topLeft">{value}</Tooltip>,
-    }));
+    const filterColumns = table.columns.map(([key, label]) => ({ key, label, type: columnType(rows, key) }));
 
     return (
         <section className="questnet-table-block">
@@ -112,8 +85,8 @@ function DetailTable({ name, table, rows }) {
             <DataTable
                 className="kyc-history-table questnet-detail-table"
                 loading={loading}
-                columns={columns}
-                dataSource={shown}
+                columns={table.columns.map(([key, title, width]) => tooltipColumn(key, title, width))}
+                dataSource={searchRows(filterRows(rows, filters, filterColumns), query, keys)}
                 pagination={false}
             />
         </section>

@@ -1,3 +1,4 @@
+import { DAY, formatDate } from "../../utils/formatDate";
 import { seededNumber } from "../../utils/seededRandom";
 
 export const BATCH_TABS = [
@@ -30,15 +31,7 @@ const UPLOADERS = ["abdullah", "hafiz", "kumar", "aisyah"];
 const SOURCES = ["File", "System", "Both"];
 const ROWS_PER_TAB = 100;
 const ARCHIVED_PER_TAB = 12;
-const DAY = 24 * 60 * 60 * 1000;
 const LATEST = Date.UTC(2025, 10, 28);
-
-function formatDate(time) {
-    const date = new Date(time);
-    const dd = String(date.getUTCDate()).padStart(2, "0");
-    const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
-    return `${dd}-${mm}-${date.getUTCFullYear()}`;
-}
 
 function makeRow(tab, index, archived) {
     const seed = `${tab}-${archived ? "a" : "l"}-${index}`;

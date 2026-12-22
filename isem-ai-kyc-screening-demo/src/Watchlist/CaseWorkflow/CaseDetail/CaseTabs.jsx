@@ -2,10 +2,9 @@ import { useMemo, useState } from "react";
 import { Tag, Tooltip } from "antd";
 import { FileDownloadIcon, InfoCircleIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
 import ActionButton from "../../../components/ActionButton";
-import MatchChip from "../../../components/MatchChip";
 import SegmentTabs from "../../../components/SegmentTabs";
-import StackedTitle from "../../../components/StackedTitle";
 import { downloadFile } from "../../../utils/downloadFile";
+import { chipColumn, column, stackedColumn } from "../../../utils/tableColumns";
 import MatchDetailModal from "../../Maintenance/Exposure/MatchDetailModal";
 import { getMatches } from "../../Maintenance/maintenanceData";
 import { getAdverseMedia, getHistory, getKyc, getModuleCases, getRedFlagRows, KYC_TABS } from "../caseWorkflowData";
@@ -13,61 +12,53 @@ import RecordTable from "../../../components/RecordTable";
 import { CaseDetailsModal, HeadlineModal } from "./CaseModals";
 import HistoryChart from "./HistoryChart";
 
-const stacked = (key, small, top, bottom, width) => ({
-    key,
-    label: top,
-    title: <StackedTitle top={top} bottom={bottom} />,
-    width,
-    render: (value, row) => <StackedTitle top={value} bottom={row[small]} />,
-});
-const chip = (value) => <MatchChip value={value} />;
 const tag = (value) => <Tag className={`case-tag case-tag-${value.toLowerCase().replace(" ", "-")}`}>{value}</Tag>;
 
 const FLAG_COLUMNS = [
-    { key: "caseId", title: "Case ID", width: 100 },
-    { key: "redFlagId", title: "Red Flag ID", width: 100 },
-    { key: "ruleCategory", title: "Rule Category", width: 120 },
-    { key: "ruleType", title: "Rule Type", width: 100 },
-    stacked("scenario", "description", "Scenario Type", "Scenario Description", 140),
-    { key: "osDays", title: "OS Days", width: 140 },
-    { key: "createdDate", title: "Created Date", width: 114 },
+    column("caseId", "Case ID", 100),
+    column("redFlagId", "Red Flag ID", 100),
+    column("ruleCategory", "Rule Category", 120),
+    column("ruleType", "Rule Type", 100),
+    stackedColumn("scenario", "description", "Scenario Type", "Scenario Description", 140),
+    column("osDays", "OS Days", 140),
+    column("createdDate", "Created Date", 114),
 ];
 
 const MATCH_COLUMNS = [
-    stacked("source", "entityId", "Info Source", "Entity ID", 120),
-    { key: "nameMatch", title: "Name Match", width: 111, render: chip },
-    { key: "faceMatch", title: "Face Match", width: 110, render: chip },
-    { key: "findings", title: "Findings", width: 112, ellipsis: true },
-    stacked("name", "idReference", "Name", "ID Reference", 110),
-    { key: "birthDate", title: "Date of Birth", width: 111 },
-    stacked("entityType", "gender", "Entity Type", "Gender", 100),
-    { key: "country", title: "Country", width: 110 },
-    { key: "category", title: "Category", width: 110 },
+    stackedColumn("source", "entityId", "Info Source", "Entity ID", 120),
+    chipColumn("nameMatch", "Name Match", 111),
+    chipColumn("faceMatch", "Face Match", 110),
+    column("findings", "Findings", 112, { ellipsis: true }),
+    stackedColumn("name", "idReference", "Name", "ID Reference", 110),
+    column("birthDate", "Date of Birth", 111),
+    stackedColumn("entityType", "gender", "Entity Type", "Gender", 100),
+    column("country", "Country", 110),
+    column("category", "Category", 110),
 ];
 
 const HISTORY_COLUMNS = [
-    { key: "masterCaseId", title: "Master Case ID", width: 148 },
-    { key: "caseId", title: "Case ID", width: 110 },
-    { key: "status", title: "Case Status", width: 120 },
-    { key: "subStatus", title: "Sub Status", width: 138, ellipsis: true },
-    { key: "createdDate", title: "Created Date", width: 130 },
-    { key: "completedDate", title: "Completed Date", width: 128 },
+    column("masterCaseId", "Master Case ID", 148),
+    column("caseId", "Case ID", 110),
+    column("status", "Case Status", 120),
+    column("subStatus", "Sub Status", 138, { ellipsis: true }),
+    column("createdDate", "Created Date", 130),
+    column("completedDate", "Completed Date", 128),
 ];
 
 const MODULE_COLUMNS = [
-    { key: "module", title: "Module", width: 130, render: tag },
-    stacked("caseId", "createdDate", "Case ID", "Created Date", 110),
-    stacked("masterNo", "clientNo", "Master No.", "Client No.", 110),
-    { key: "name", title: "Full Name", width: 110, ellipsis: true },
-    stacked("status", "subStatus", "Case Status", "Sub Status", 110),
-    { key: "osDays", title: "OS Days", width: 94 },
-    stacked("assignee", "level", "Assignee", "Case Level", 110),
+    column("module", "Module", 130, { render: tag }),
+    stackedColumn("caseId", "createdDate", "Case ID", "Created Date", 110),
+    stackedColumn("masterNo", "clientNo", "Master No.", "Client No.", 110),
+    column("name", "Full Name", 110, { ellipsis: true }),
+    stackedColumn("status", "subStatus", "Case Status", "Sub Status", 110),
+    column("osDays", "OS Days", 94),
+    stackedColumn("assignee", "level", "Assignee", "Case Level", 110),
 ];
 
 const MEDIA_COLUMNS = [
-    { key: "matchId", title: "Match ID", width: 194 },
-    { key: "matchDate", title: "Match Date", width: 193 },
-    { key: "total", title: "Total Result", width: 193 },
+    column("matchId", "Match ID", 194),
+    column("matchDate", "Match Date", 193),
+    column("total", "Total Result", 193),
     {
         key: "status",
         label: "Status",
@@ -119,7 +110,7 @@ export function RedFlagsTab({ record }) {
 export function KycTab({ record }) {
     const [sub, setSub] = useState(KYC_TABS[0].key);
     const tab = KYC_TABS.find((item) => item.key === sub);
-    const columns = tab.columns.map(([key, title]) => ({ key, title, width: Math.floor(864 / tab.columns.length), ellipsis: true }));
+    const columns = tab.columns.map(([key, title]) => column(key, title, Math.floor(864 / tab.columns.length), { ellipsis: true }));
 
     return (
         <>

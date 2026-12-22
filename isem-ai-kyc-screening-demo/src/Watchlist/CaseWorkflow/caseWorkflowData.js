@@ -1,13 +1,8 @@
+import { DAY, formatDate } from "../../utils/formatDate";
 import { seededNumber } from "../../utils/seededRandom";
 
 const pick = (list, seed) => list[seededNumber(seed, 0, list.length - 1)];
-const pad = (value) => String(value).padStart(2, "0");
-const DAY = 24 * 60 * 60 * 1000;
 const TODAY = Date.UTC(2025, 10, 28);
-const dateText = (time) => {
-    const date = new Date(time);
-    return `${pad(date.getUTCDate())}-${pad(date.getUTCMonth() + 1)}-${date.getUTCFullYear()}`;
-};
 
 export const CURRENT_USER = "complianceofficerL1";
 export const CASE_TABS = [
@@ -33,7 +28,7 @@ let cases = Array.from({ length: 160 }, (_, index) => {
         masterCaseId: `MC${1200 - Math.floor(index / 2)}`,
         caseId: `WMC${1200 - index}`,
         createdAt,
-        createdDate: dateText(createdAt),
+        createdDate: formatDate(createdAt),
         masterNo: `MST${seededNumber(`${seed}-master`, 100000, 999999)}`,
         clientNo: `CLN${seededNumber(`${seed}-client`, 100000, 999999)}`,
         name: NAMES[index % NAMES.length],
@@ -69,7 +64,7 @@ export function addCase({ name, ubo }) {
         masterCaseId: `MC${number}`,
         caseId: `WMC${number}`,
         createdAt: now,
-        createdDate: dateText(now),
+        createdDate: formatDate(now),
         masterNo: `MST${seededNumber(`built-${number}-master`, 100000, 999999)}`,
         clientNo: `CLN${seededNumber(`built-${number}-client`, 100000, 999999)}`,
         name,
@@ -130,7 +125,7 @@ export function getRedFlagRows(row) {
             scenario: pick(["EOD Screening", "KYC Screening"], `${seed}-scenario`),
             description: pick(["Name match", "Country risk"], `${seed}-text`),
             osDays: seededNumber(`${seed}-days`, 1, 90),
-            createdDate: dateText(TODAY - seededNumber(`${seed}-date`, 1, 90) * DAY),
+            createdDate: formatDate(TODAY - seededNumber(`${seed}-date`, 1, 90) * DAY),
         };
     });
 }
@@ -148,8 +143,8 @@ export function getHistory(row) {
             caseId: `WMC${seededNumber(`${seed}-case`, 100, 999)}`,
             status,
             subStatus: status === "Unassigned" ? "Unassigned" : pick(SUB_STATUS.slice(1), `${seed}-sub`),
-            createdDate: dateText(start),
-            completedDate: status === "Closed" ? dateText(start + 20 * DAY) : "-",
+            createdDate: formatDate(start),
+            completedDate: status === "Closed" ? formatDate(start + 20 * DAY) : "-",
         };
     });
 }
@@ -162,7 +157,7 @@ export function getModuleCases(row, group) {
             key: seed,
             module: MODULES[Math.floor(index / 5)],
             caseId: `CS${seededNumber(`${seed}-case`, 1000, 9999)}`,
-            createdDate: dateText(createdAt),
+            createdDate: formatDate(createdAt),
             masterNo: row.masterNo,
             clientNo: row.clientNo,
             name: row.name,
@@ -182,7 +177,7 @@ export function getAdverseMedia(row) {
         return {
             key: seed,
             matchId: `AM${seededNumber(seed, 10000, 99999)}`,
-            matchDate: dateText(TODAY - days * DAY),
+            matchDate: formatDate(TODAY - days * DAY),
             total: seededNumber(`${seed}-total`, 3, 12),
             status: days > 90 ? "Expired" : "Active",
         };

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Button, message, Tag, Tooltip } from "antd";
 import DataTable from "../../components/DataTable/DataTable";
 import SearchInput from "../../components/SearchInput";
@@ -17,10 +17,10 @@ import FilterModal from "../../components/FilterModal/FilterModal";
 import LinkButton from "../../components/LinkButton";
 import TablePager from "../../components/TablePager";
 import useLoading from "../../hooks/useLoading";
+import useTable from "../../hooks/useTable";
 import { INTERNAL_UPLOAD_ADD_PATH } from "../../routePaths";
 import { downloadFile } from "../../utils/downloadFile";
-import { filterRows } from "../../utils/filterRows";
-import { PAGE_SIZES } from "../../utils/pageSizes";
+import { actionColumn, column, toFilterColumns } from "../../utils/tableColumns";
 import BatchConfirmModal from "../BatchScreening/BatchConfirmModal";
 import IngestFile from "./IngestFile/IngestFile";
 import {
@@ -36,37 +36,30 @@ import "../BatchScreening/BatchScreening.scss";
 const INGEST_TIME = 4000;
 const TEMPLATE_HEADER = "ADD_DEL_MODE,Entity Type,Name,Date of Birth,ID Reference,Country";
 
-const byText = (key) => (a, b) => String(a[key]).localeCompare(String(b[key]));
-const byNumber = (key) => (a, b) => a[key] - b[key];
-
 const COLUMNS = [
-    { key: "batchId", title: "Batch ID", width: 133, sorter: byText("batchId") },
-    { key: "source", title: "Source", width: 133, sorter: byText("source") },
-    { key: "fileName", title: "File Name", width: 134, sorter: byText("fileName") },
-    { key: "totalRecords", title: "Total Records", width: 134, sorter: byNumber("totalRecords"), type: "Number" },
-    { key: "fileSize", title: "File Size (Bytes)", width: 133, sorter: byNumber("fileSize"), type: "Number" },
-    { key: "uploadedDate", title: "Uploaded Date", width: 134, sorter: byNumber("uploadedAt"), type: "Date" },
-    { key: "uploadedBy", title: "Uploaded by", width: 133, sorter: byText("uploadedBy") },
-    { key: "status", title: "Status", width: 133, sorter: byText("status") },
+    column("batchId", "Batch ID", 133),
+    column("source", "Source", 133),
+    column("fileName", "File Name", 134),
+    column("totalRecords", "Total Records", 134, { type: "Number" }),
+    column("fileSize", "File Size (Bytes)", 133, { type: "Number" }),
+    column("uploadedDate", "Uploaded Date", 134, { type: "Date" }),
+    column("uploadedBy", "Uploaded by", 133),
+    column("status", "Status", 133, {
+        render: (status) => (
+            <Tag className={`batch-status batch-status-${status.toLowerCase().replace(" ", "-")}`}>{status}</Tag>
+        ),
+    }),
 ];
-const FILTER_COLUMNS = COLUMNS.map(({ key, title, type }) => ({ key, label: title, type }));
-
-const renderStatus = (status) => (
-    <Tag className={`batch-status batch-status-${status.toLowerCase().replace(" ", "-")}`}>{status}</Tag>
-);
+const FILTER_COLUMNS = toFilterColumns(COLUMNS);
 
 const toCsv = (rows) => [
-    COLUMNS.map((column) => column.title).join(","),
-    ...rows.map((row) => COLUMNS.map((column) => row[column.key]).join(",")),
+    COLUMNS.map(({ title }) => title).join(","),
+    ...rows.map((row) => COLUMNS.map(({ key }) => row[key]).join(",")),
 ].join("\n");
 
 export default function InternalUpload() {
     const [params, setParams] = useSearchParams();
     const archived = params.get("view") === "archived";
-    const [query, setQuery] = useState("");
-    const [filters, setFilters] = useState([]);
-    const [page, setPage] = useState(1);
-    const [pageSize, setPageSize] = useState(PAGE_SIZES[0]);
     const [confirm, setConfirm] = useState(null);
     const [ingestRows, setIngestRows] = useState([]);
     const [version, setVersion] = useState(0);
@@ -74,16 +67,10 @@ export default function InternalUpload() {
     const refresh = () => setVersion((value) => value + 1);
 
     const source = getUploads(archived ? "archived" : "list");
-    const rows = useMemo(() => {
-        const search = query.trim().toLowerCase();
-        return filterRows(source, filters, FILTER_COLUMNS).filter((row) =>
-            COLUMNS.some(({ key }) => String(row[key]).toLowerCase().includes(search)));
-    }, [source, query, filters]);
+    const { reset, searchProps, filterProps, tableProps, pagerProps } = useTable(source, FILTER_COLUMNS);
 
     const toggleArchived = () => {
-        setQuery("");
-        setFilters([]);
-        setPage(1);
+        reset();
         setParams(archived ? {} : { view: "archived" }, { replace: true });
     };
 
@@ -148,46 +135,11 @@ export default function InternalUpload() {
         );
     };
 
-    const columns = [
-        ...COLUMNS.map((column) => ({
-            key: column.key,
-            dataIndex: column.key,
-            title: column.title,
-            width: column.width,
-            sorter: column.sorter,
-            render: column.key === "status" ? renderStatus : undefined,
-        })),
-        {
-            key: "action",
-            title: "Action",
-            width: 90,
-            align: "center",
-            fixed: "right",
-            className: "kyc-history-action batch-action-cell",
-            render: renderAction,
-        },
-    ];
-
     return (
         <div className="internal-upload">
             <div className="kyc-history-actions batch-toolbar">
-                <SearchInput
-                    aria-label="Search uploads"
-                    value={query}
-                    onSearch={(text) => {
-                        setQuery(text);
-                        setPage(1);
-                    }}
-                />
-                <FilterModal
-                    label="Filter uploads"
-                    columns={FILTER_COLUMNS}
-                    value={filters}
-                    onChange={(value) => {
-                        setFilters(value);
-                        setPage(1);
-                    }}
-                />
+                <SearchInput aria-label="Search uploads" {...searchProps} />
+                <FilterModal label="Filter uploads" {...filterProps} />
                 <Tooltip title={archived ? "Hide Archived" : "Show Archived"}>
                     <Button
                         className={`kyc-history-filter batch-tool${archived ? " batch-tool-active" : ""}`}
@@ -228,15 +180,11 @@ export default function InternalUpload() {
             <DataTable
                 className="kyc-history-table batch-table"
                 loading={loading}
-                columns={columns}
-                dataSource={rows}
-                pagination={{ current: page, pageSize, position: ["none"] }}
-                onChange={(_, __, ___, extra) => {
-                    if (extra.action === "sort") setPage(1);
-                }}
+                columns={[...COLUMNS, actionColumn(renderAction)]}
+                {...tableProps}
             />
 
-            <TablePager page={page} pageSize={pageSize} total={rows.length} onPage={setPage} onPageSize={setPageSize} />
+            <TablePager {...pagerProps} />
 
             <IngestFile
                 key={ingestRows.map((row) => row.key).join()}

@@ -3,16 +3,19 @@ import { Button, Modal } from "antd";
 import { ModalCloseIcon } from "../../../assets/SVGIcon/SVGLogo";
 import DataTable from "../../../components/DataTable/DataTable";
 import SearchInput from "../../../components/SearchInput";
+import { searchRows } from "../../../utils/searchRows";
+import { column } from "../../../utils/tableColumns";
 import { DOCUMENT_TYPES, findMatches } from "../../KycScreening/kycScreeningData";
 import UboConfirmModal from "../../KycScreening/UboMatchSelection/UboConfirmModal";
 import DocumentTypeCard from "../../Ubo/DocumentTypeCard";
 import "../../InternalUpload/IngestFile/IngestFile.scss";
 
 const COLUMNS = [
-    { key: "source", title: "Info Source", width: 306, render: (source) => <span className="ubo-match-source">{source}</span> },
-    { key: "name", title: "Company Name", width: 308 },
-    { key: "registrationNo", title: "Registration No.", width: 306 },
-].map((column) => ({ ...column, dataIndex: column.key, sorter: (a, b) => a[column.key].localeCompare(b[column.key]) }));
+    column("source", "Info Source", 306, { render: (source) => <span className="ubo-match-source">{source}</span> }),
+    column("name", "Company Name", 308),
+    column("registrationNo", "Registration No.", 306),
+];
+const SEARCH_KEYS = COLUMNS.map(({ key }) => key);
 
 function CheckingForm({ record, onProceed }) {
     const matches = findMatches(record.ubo.company, record.ubo.registrationNo);
@@ -20,7 +23,6 @@ function CheckingForm({ record, onProceed }) {
     const [match, setMatch] = useState(record.ubo.match ?? matches[0]?.key);
     const [type, setType] = useState(DOCUMENT_TYPES[0].key);
     const [confirming, setConfirming] = useState(false);
-    const text = query.trim().toLowerCase();
 
     return (
         <>
@@ -37,7 +39,7 @@ function CheckingForm({ record, onProceed }) {
             <DataTable
                 className="kyc-history-table batch-table maintenance-table maintenance-table-tall"
                 columns={COLUMNS}
-                dataSource={matches.filter((row) => [row.source, row.name, row.registrationNo].some((value) => value.toLowerCase().includes(text)))}
+                dataSource={searchRows(matches, query, SEARCH_KEYS)}
                 tableLayout="fixed"
                 pagination={false}
                 rowSelection={{ type: "radio", columnWidth: 50, selectedRowKeys: match ? [match] : [], onChange: ([key]) => setMatch(key) }}

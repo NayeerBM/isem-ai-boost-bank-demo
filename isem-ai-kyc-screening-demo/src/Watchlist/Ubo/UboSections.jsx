@@ -35,11 +35,7 @@ function CorporateInfo({ record, documents, width }) {
                     <InfoCard title="Address Information" items={record.address} />
                     <DataTable
                         className="kyc-history-table batch-table maintenance-table maintenance-table-tall"
-                        columns={fitColumns(CAPITAL_COLUMNS, width).map((column) => ({
-                            ...column,
-                            dataIndex: column.key,
-                            sorter: (a, b) => a[column.key].localeCompare(b[column.key]),
-                        }))}
+                        columns={fitColumns(CAPITAL_COLUMNS, width)}
                         dataSource={record.capital}
                         pagination={false}
                     />
