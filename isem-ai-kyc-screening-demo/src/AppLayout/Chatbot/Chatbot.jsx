@@ -45,10 +45,10 @@ export default function Chatbot({ onClose }) {
                 <ChatbotIcon />
                 <h2 id="chatbot-title" className="chatbot-title">Chatbot</h2>
                 <div className="chatbot-controls">
-                    <Button type="text" className="chatbot-control" aria-label="Start a new chat" onClick={restart}>
+                    <Button className="chatbot-control" aria-label="Start a new chat" onClick={restart}>
                         <ChatRefreshIcon />
                     </Button>
-                    <Button type="text" className="chatbot-control" aria-label="Minimise chat" onClick={onClose}>
+                    <Button className="chatbot-control" aria-label="Minimise chat" onClick={onClose}>
                         <ChatMinusIcon />
                     </Button>
                 </div>

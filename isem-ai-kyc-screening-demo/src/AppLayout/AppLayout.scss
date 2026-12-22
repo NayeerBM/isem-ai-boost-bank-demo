@@ -58,6 +58,12 @@
         border-color: transparent;
         background: transparent;
     }
+
+    // devtest: the bell and chat buttons get a white background, not while the chat is open.
+    &.ant-btn-default:not([aria-expanded="true"]):hover,
+    &.ant-btn-default:not([aria-expanded="true"]):focus {
+        background: var(--color-surface);
+    }
 }
 
 .header-icon {

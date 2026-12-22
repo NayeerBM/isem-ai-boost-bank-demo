@@ -111,7 +111,7 @@ function Header({ homePath, currentPath, chatOpen, onChatToggle }) {
                         aria-expanded={chatOpen}
                         onClick={onChatToggle}
                     >
-                        <Badge dot className="header-badge-chat"><MessageIcon /></Badge>
+                        <Badge dot className="header-badge-chat"><MessageIcon color={chatOpen ? "#E53935" : undefined} /></Badge>
                         <span className="header-ai">AI</span>
                     </Button>
                 </Tooltip>
