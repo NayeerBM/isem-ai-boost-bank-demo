@@ -96,7 +96,7 @@ export default function FilterModal({ label, columns, value, onChange }) {
             <Modal
                 className="filter-modal"
                 open={open}
-                width={940}
+                width={1011}
                 footer={null}
                 destroyOnClose
                 closeIcon={<CloseOutlined className="filter-modal-round" />}
