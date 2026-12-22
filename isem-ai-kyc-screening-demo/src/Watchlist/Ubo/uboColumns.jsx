@@ -48,7 +48,7 @@ export function fitColumns(columns, width) {
     let left = width;
     return columns.map((column, index) => {
         // The last column takes what rounding left, so the table never scrolls by a pixel.
-        const fitted = index === columns.length - 1 ? left : Math.round((column.width / total) * width);
+        const fitted = index === columns.length - 1 ? left : Math.ceil((column.width / total) * width - 0.5);
         left -= fitted;
         return { ...column, width: fitted };
     });

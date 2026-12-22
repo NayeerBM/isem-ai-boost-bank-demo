@@ -39,7 +39,7 @@ export default function PeopleTables({ record, query = "", only, type, selected 
                     {index === 0 && actions}
                 </div>
                 <DataTable
-                    className="kyc-history-table batch-table maintenance-table maintenance-table-tall"
+                    className={`kyc-history-table batch-table maintenance-table maintenance-table-tall${type && category !== "directors" ? " maintenance-table-middle" : ""}`}
                     columns={modalColumns(category, type ? 920 : 930)}
                     dataSource={rows}
                     tableLayout="fixed"

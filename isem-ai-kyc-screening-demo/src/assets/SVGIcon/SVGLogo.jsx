@@ -924,7 +924,7 @@ export function RemoveIcon(props) {
 export function BackArrowIcon(props) {
     return (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>
-            <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" d="M5 12h14M5 12l4 4m-4-4l4-4" />
+            <path fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.44" d="M5 12h14M5 12l4 4m-4-4l4-4" />
         </svg>
     );
 }

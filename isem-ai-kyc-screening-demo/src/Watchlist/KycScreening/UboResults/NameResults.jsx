@@ -60,14 +60,16 @@ export default function NameResults() {
             <StatCards hits result={{ match: [person] }} />
             <SegmentTabs label="Name results" className="ubo-tabs" items={TABS} value="match" />
 
-            <RecordTable
-                name="match records"
-                className="maintenance-table-tall"
-                columns={COLUMNS}
-                rows={rows}
-                scrollX={1158}
-                action={(_, row) => <ActionButton label={`View ${row.entityId}`} tip="View" onClick={() => setViewed(row)}><ViewIcon /></ActionButton>}
-            />
+            <div className="ubo-name-records">
+                <RecordTable
+                    name="match records"
+                    className="maintenance-table-tall"
+                    columns={COLUMNS}
+                    rows={rows}
+                    scrollX={1158}
+                    action={(_, row) => <ActionButton label={`View ${row.entityId}`} tip="View" onClick={() => setViewed(row)}><ViewIcon /></ActionButton>}
+                />
+            </div>
 
             <MatchDetailModal row={viewed} onClose={() => setViewed(null)} />
             <BuildCaseModal open={building} record={record} person={key} ubo={ubo} onClose={() => setBuilding(false)} />

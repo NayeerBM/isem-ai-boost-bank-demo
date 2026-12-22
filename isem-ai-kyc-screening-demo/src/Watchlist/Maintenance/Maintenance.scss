@@ -167,9 +167,10 @@
     display: inline-flex;
     vertical-align: top;
     align-items: center;
+    gap: 4px;
     height: 30px;
     margin-top: var(--space-4);
-    padding: 0 8px;
+    padding: 0 6px;
     border-radius: var(--radius-pill);
     background: var(--color-surface-muted);
     font-size: var(--font-size-body);

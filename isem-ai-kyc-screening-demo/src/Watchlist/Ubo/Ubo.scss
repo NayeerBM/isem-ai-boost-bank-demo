@@ -65,7 +65,7 @@
         font-size: var(--font-size-title);
         font-weight: 500;
         line-height: 21px;
-        letter-spacing: 0.2px;
+        letter-spacing: 0.4px;
     }
 
     &-actions {
@@ -137,6 +137,14 @@
     margin-top: var(--space-4);
 }
 
+.ubo-name-records {
+    padding-top: 1px;
+
+    .record-table .maintenance-table.kyc-history-table {
+        margin-top: 17px;
+    }
+}
+
 .ubo-missing {
     padding-top: 120px;
 }
@@ -171,7 +179,7 @@
         font-size: var(--font-size-body);
         font-weight: 500;
         line-height: 18px;
-        letter-spacing: 0.2px;
+        letter-spacing: 0.4px;
     }
 
     &-joined {
