@@ -6,7 +6,7 @@ import RecordTable from "../../../components/RecordTable";
 import MatchDetailModal from "../../Maintenance/Exposure/MatchDetailModal";
 import { CaseDetailsModal, HeadlineModal } from "./CaseModals";
 import HistoryChart from "./HistoryChart";
-import { FileDownloadIcon, InfoCircleIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { FileDownloadIcon, InfoCircleIcon, ViewIcon } from "../../../assets/icons/SVGLogo";
 import { downloadFile } from "../../../utils/downloadFile";
 import { chipColumn, column, stackedColumn } from "../../../utils/tableColumns";
 import { getMatches } from "../../Maintenance/maintenanceData";

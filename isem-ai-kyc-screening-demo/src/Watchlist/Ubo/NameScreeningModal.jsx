@@ -4,7 +4,7 @@ import AppModal from "../../components/AppModal";
 import SearchInput from "../../components/SearchInput";
 import { StepProgress } from "../BatchScreening/BatchUpload/UploadParts";
 import PeopleTables from "./PeopleTables";
-import { ConfirmAlertIcon } from "../../assets/SVGIcon/SVGLogo";
+import { ConfirmAlertIcon } from "../../assets/images/SVGImage";
 import { getPeople } from "./uboData";
 import "./Ubo.scss";
 

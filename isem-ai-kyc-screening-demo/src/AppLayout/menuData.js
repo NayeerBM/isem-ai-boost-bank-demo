@@ -8,7 +8,7 @@ import {
     FolderIcon,
     HomeIcon,
     TxMonitoringIcon,
-} from "../assets/SVGIcon/SVGLogo";
+} from "../assets/icons/SVGLogo";
 import {
     BATCH_SCREENING_PATH,
     CASE_WORKFLOW_PATH,

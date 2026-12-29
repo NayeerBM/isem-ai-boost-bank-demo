@@ -21,7 +21,7 @@ import {
     FileDownloadIcon,
     RowArchiveIcon,
     TemplateDocumentIcon,
-} from "../../assets/SVGIcon/SVGLogo";
+} from "../../assets/icons/SVGLogo";
 import { INTERNAL_UPLOAD_ADD_PATH } from "../../routePaths";
 import { downloadFile } from "../../utils/downloadFile";
 import { actionColumn, column, toFilterColumns } from "../../utils/tableColumns";

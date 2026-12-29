@@ -10,7 +10,7 @@ import {
     ChevronDownIcon,
     MessageIcon,
     SidebarCollapseIcon,
-} from "../assets/SVGIcon/SVGLogo";
+} from "../assets/icons/SVGLogo";
 import { KYC_SCREENING_PATH } from "../routePaths";
 import { findGroup, MENU } from "./menuData";
 import "./AppLayout.scss";

@@ -1,12 +1,8 @@
 import { Button, Radio, Result, Steps, Tooltip } from "antd";
 import FileDrop from "../../../components/FileDrop";
 import DataTable from "../../../components/DataTable/DataTable";
-import {
-    InfoCircleIcon,
-    StepDoneIcon,
-    UploadDoneIcon,
-    UploadErrorIcon,
-} from "../../../assets/SVGIcon/SVGLogo";
+import { InfoCircleIcon, StepDoneIcon } from "../../../assets/icons/SVGLogo";
+import { UploadDoneIcon, UploadErrorIcon } from "../../../assets/images/SVGImage";
 import { column } from "../../../utils/tableColumns";
 import { TEMPLATE_NOTE } from "./uploadText";
 import "./BatchUpload.scss";

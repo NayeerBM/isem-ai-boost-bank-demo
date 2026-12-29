@@ -13,7 +13,7 @@ import {
     CaseReviewIcon,
     CaseReworkIcon,
     SidebarCollapseIcon,
-} from "../../../assets/SVGIcon/SVGLogo";
+} from "../../../assets/icons/SVGLogo";
 import { KYC_SCREENING_PATH, MAINTENANCE_EXPOSURE_PATH } from "../../../routePaths";
 
 const MORE = ["Manage Draft Report", "Manage EDD", "Manage Adverse Media"];

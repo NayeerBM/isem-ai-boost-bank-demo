@@ -10,7 +10,7 @@ import {
     UsageAidaIcon,
     UsageProfileIcon,
     UsageUboIcon,
-} from "../../assets/SVGIcon/SVGLogo";
+} from "../../assets/icons/SVGLogo";
 import { APP_USAGE_UBO_PATH } from "../../routePaths";
 import "./AppUsage.scss";
 

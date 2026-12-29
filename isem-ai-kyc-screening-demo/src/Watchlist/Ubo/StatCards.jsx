@@ -1,4 +1,4 @@
-import { StrongHitsIcon, TotalHitsIcon, WeakHitsIcon } from "../../assets/SVGIcon/SVGLogo";
+import { StrongHitsIcon, TotalHitsIcon, WeakHitsIcon } from "../../assets/icons/SVGLogo";
 
 const RECORD_STATS = [
     ["Total Records", ({ rows }) => rows.length, <TotalHitsIcon />],

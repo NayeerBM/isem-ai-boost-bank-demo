@@ -8,7 +8,7 @@ import BuildCaseModal from "../../Ubo/BuildCaseModal";
 import NameScreeningModal from "../../Ubo/NameScreeningModal";
 import StatCards from "../../Ubo/StatCards";
 import UboSection from "../../Ubo/UboSections";
-import { FileDownloadIcon, InfoCircleIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { FileDownloadIcon, InfoCircleIcon, ViewIcon } from "../../../assets/icons/SVGLogo";
 import { downloadFile } from "../../../utils/downloadFile";
 import { column } from "../../../utils/tableColumns";
 import { findMatches } from "../../KycScreening/kycScreeningData";

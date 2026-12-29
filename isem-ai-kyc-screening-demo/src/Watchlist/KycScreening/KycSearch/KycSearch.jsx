@@ -9,7 +9,7 @@ import {
     PlusIcon,
     SettingConfigIcon,
     SubtractIcon,
-} from "../../../assets/SVGIcon/SVGLogo";
+} from "../../../assets/icons/SVGLogo";
 import samplePassport from "../../../assets/images/sample-passport.png";
 import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
 import { toOptions } from "../../../utils/toOptions";

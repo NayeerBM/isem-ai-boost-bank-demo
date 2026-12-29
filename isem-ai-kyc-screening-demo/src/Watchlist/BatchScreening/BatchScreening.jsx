@@ -22,7 +22,7 @@ import {
     FileScanIcon,
     RowArchiveIcon,
     TemplateDocumentIcon,
-} from "../../assets/SVGIcon/SVGLogo";
+} from "../../assets/icons/SVGLogo";
 import { BATCH_UPLOAD_PATH } from "../../routePaths";
 import { downloadFile } from "../../utils/downloadFile";
 import { actionColumn, column, toFilterColumns } from "../../utils/tableColumns";

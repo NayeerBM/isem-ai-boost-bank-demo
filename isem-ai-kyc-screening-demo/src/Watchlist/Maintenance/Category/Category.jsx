@@ -7,7 +7,7 @@ import PagedTable from "../../../components/PagedTable";
 import BatchConfirmModal from "../../BatchScreening/BatchConfirmModal";
 import CategoryForm from "./CategoryForm";
 import useLoading from "../../../hooks/useLoading";
-import { BackArrowIcon, RowDeleteIcon, RowEditIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { BackArrowIcon, RowDeleteIcon, RowEditIcon } from "../../../assets/icons/SVGLogo";
 import { MAINTENANCE_PATH } from "../../../routePaths";
 import { searchRows } from "../../../utils/searchRows";
 import { actionColumn, column } from "../../../utils/tableColumns";

@@ -3,7 +3,7 @@ import { Button, Checkbox, message, Select, Tag, Tooltip } from "antd";
 import AppModal from "../../../components/AppModal";
 import RichText from "../../../components/RichText/RichText";
 import RecordTable from "../../../components/RecordTable";
-import { HeadlineLinkIcon, InfoCircleIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { HeadlineLinkIcon, InfoCircleIcon } from "../../../assets/icons/SVGLogo";
 import { toOptions } from "../../../utils/toOptions";
 import { plainText } from "../../../utils/plainText";
 import { column } from "../../../utils/tableColumns";

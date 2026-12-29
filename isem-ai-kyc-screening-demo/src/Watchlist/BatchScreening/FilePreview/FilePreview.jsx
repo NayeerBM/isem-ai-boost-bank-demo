@@ -6,7 +6,7 @@ import {
     PreviewPrintIcon,
     ZoomInIcon,
     ZoomOutIcon,
-} from "../../../assets/SVGIcon/SVGLogo";
+} from "../../../assets/icons/SVGLogo";
 import { downloadFile } from "../../../utils/downloadFile";
 import { BATCH_TABS } from "../batchScreeningData";
 import { fileRecords } from "./fileRecords";

@@ -6,7 +6,7 @@ import FilterModal from "../../components/FilterModal/FilterModal";
 import LinkButton from "../../components/LinkButton";
 import useLoading from "../../hooks/useLoading";
 import useTable from "../../hooks/useTable";
-import { FileDownloadIcon, ViewIcon } from "../../assets/SVGIcon/SVGLogo";
+import { FileDownloadIcon, ViewIcon } from "../../assets/icons/SVGLogo";
 import { QUESTNET_NEW_SCREENING_PATH, QUESTNET_SCREENING_DETAIL_PATH } from "../../routePaths";
 import { downloadFile } from "../../utils/downloadFile";
 import { actionColumn, toFilterColumns, tooltipColumn } from "../../utils/tableColumns";

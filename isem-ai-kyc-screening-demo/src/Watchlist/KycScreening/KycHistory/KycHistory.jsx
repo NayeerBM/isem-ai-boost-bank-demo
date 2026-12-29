@@ -10,7 +10,7 @@ import LinkButton from "../../../components/LinkButton";
 import SegmentTabs from "../../../components/SegmentTabs";
 import useLoading from "../../../hooks/useLoading";
 import useTable from "../../../hooks/useTable";
-import { ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { ViewIcon } from "../../../assets/icons/SVGLogo";
 import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
 import { withQuery } from "../../../utils/withQuery";
 import { actionColumn, column, toFilterColumns } from "../../../utils/tableColumns";

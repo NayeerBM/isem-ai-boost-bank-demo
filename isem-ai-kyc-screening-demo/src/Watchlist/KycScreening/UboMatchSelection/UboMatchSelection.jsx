@@ -9,7 +9,7 @@ import FilterModal from "../../../components/FilterModal/FilterModal";
 import DocumentTypeCard from "../../Ubo/DocumentTypeCard";
 import UboConfirmModal from "./UboConfirmModal";
 import useLoading from "../../../hooks/useLoading";
-import { EditIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { EditIcon } from "../../../assets/icons/SVGLogo";
 import { KYC_SCREENING_PATH, UBO_SEARCH_RESULTS_PATH } from "../../../routePaths";
 import { filterRows } from "../../../utils/filterRows";
 import { searchRows } from "../../../utils/searchRows";

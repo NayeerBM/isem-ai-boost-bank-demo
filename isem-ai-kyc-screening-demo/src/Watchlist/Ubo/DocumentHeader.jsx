@@ -1,5 +1,5 @@
 import { Tooltip } from "antd";
-import { FileTextIcon, OfficeIcon, OrgChartIcon, TimerIcon } from "../../assets/SVGIcon/SVGLogo";
+import { FileTextIcon, OfficeIcon, OrgChartIcon, TimerIcon } from "../../assets/icons/SVGLogo";
 import { DOCUMENTS } from "./uboData";
 import "./Ubo.scss";
 

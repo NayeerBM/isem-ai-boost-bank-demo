@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, DatePicker, Input, InputNumber, message, Modal, Select, Tooltip } from "antd";
 import moment from "moment";
-import { FilterIcon, ModalCloseIcon, ModalResetIcon, RemoveIcon } from "../../assets/SVGIcon/SVGLogo";
+import { FilterIcon, ModalCloseIcon, ModalResetIcon, RemoveIcon } from "../../assets/icons/SVGLogo";
 import { CONDITION_LABELS, CONDITIONS } from "../../utils/filterRows";
 import { DATE_FORMAT } from "../../utils/formatDate";
 import "./FilterModal.scss";

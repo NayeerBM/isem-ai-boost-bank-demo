@@ -18,7 +18,7 @@ import {
     ExportIcon,
     ModalCloseIcon,
     RowEditIcon,
-} from "../../assets/SVGIcon/SVGLogo";
+} from "../../assets/icons/SVGLogo";
 import { CASE_DETAIL_PATH } from "../../routePaths";
 import { downloadFile } from "../../utils/downloadFile";
 import { actionColumn, column, stackedColumn, toFilterColumns } from "../../utils/tableColumns";

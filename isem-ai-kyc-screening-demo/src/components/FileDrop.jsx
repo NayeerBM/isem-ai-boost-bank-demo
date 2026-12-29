@@ -1,5 +1,6 @@
 import { Button, Upload } from "antd";
-import { DeleteIcon, UploadPicIcon } from "../assets/SVGIcon/SVGLogo";
+import { DeleteIcon } from "../assets/icons/SVGLogo";
+import { UploadPicIcon } from "../assets/images/SVGImage";
 
 export default function FileDrop({ files, formats, hint, className = "", onChange }) {
     const addFile = (file) => {

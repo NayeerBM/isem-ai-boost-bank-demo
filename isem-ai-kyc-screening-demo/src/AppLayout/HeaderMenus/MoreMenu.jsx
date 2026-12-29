@@ -6,7 +6,7 @@ import {
     GuidebookIcon,
     PeopleIcon,
     SettingsIcon,
-} from "../../assets/SVGIcon/SVGLogo";
+} from "../../assets/icons/SVGLogo";
 import {
     APP_CENTER_PATH,
     GUIDEBOOK_PATH,

@@ -7,7 +7,7 @@ import SegmentTabs from "../../../components/SegmentTabs";
 import BuildCaseModal from "../../Ubo/BuildCaseModal";
 import DocumentHeader from "../../Ubo/DocumentHeader";
 import StatCards from "../../Ubo/StatCards";
-import { BackArrowIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { BackArrowIcon, ViewIcon } from "../../../assets/icons/SVGLogo";
 import { UBO_NAME_RESULTS_PATH, UBO_SEARCH_RESULTS_PATH } from "../../../routePaths";
 import { withQuery } from "../../../utils/withQuery";
 import { matchColumns, noMatchColumns } from "../../Ubo/resultColumns";

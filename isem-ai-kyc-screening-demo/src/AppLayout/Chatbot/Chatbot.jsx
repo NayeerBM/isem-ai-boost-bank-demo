@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Input } from "antd";
-import { ChatbotIcon, ChatMinusIcon, ChatRefreshIcon } from "../../assets/SVGIcon/SVGLogo";
+import { ChatbotIcon, ChatMinusIcon, ChatRefreshIcon } from "../../assets/icons/SVGLogo";
 import "./Chatbot.scss";
 
 const WELCOME = { from: "bot", text: "Welcome to AI Chatbot. How can I assist you today?" };

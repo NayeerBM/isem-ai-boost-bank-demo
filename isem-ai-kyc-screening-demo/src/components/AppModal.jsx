@@ -1,5 +1,5 @@
 import { Modal } from "antd";
-import { ModalCloseIcon } from "../assets/SVGIcon/SVGLogo";
+import { ModalCloseIcon } from "../assets/icons/SVGLogo";
 
 export default function AppModal({ width = 500, className = "", children, ...props }) {
     return (

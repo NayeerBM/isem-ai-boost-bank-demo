@@ -8,7 +8,7 @@ import CaseRail from "./CaseRail";
 import { AdverseMediaTab, CaseHistoryTab, KycTab, OngoingCasesTab, RedFlagsTab } from "./CaseTabs";
 import UboCheckingModal from "./UboCheckingModal";
 import { UboFlagsTab, UboInfoTab } from "./UboTabs";
-import { EddFormIcon, LiveArrowIcon, LiveWatcherIcon, OpenTabIcon, TimerIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { EddFormIcon, LiveArrowIcon, LiveWatcherIcon, OpenTabIcon, TimerIcon } from "../../../assets/icons/SVGLogo";
 import { toOptions } from "../../../utils/toOptions";
 import { downloadFile } from "../../../utils/downloadFile";
 import { CURRENT_USER, findCase, SUB_STATUS, updateCase } from "../caseWorkflowData";

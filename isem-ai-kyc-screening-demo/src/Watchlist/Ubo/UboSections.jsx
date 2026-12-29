@@ -1,7 +1,7 @@
 import { Button } from "antd";
 import DataTable from "../../components/DataTable/DataTable";
 import RecordTable from "../../components/RecordTable";
-import { InfoCircleIcon } from "../../assets/SVGIcon/SVGLogo";
+import { InfoCircleIcon } from "../../assets/icons/SVGLogo";
 import { ANALYSIS_COLUMNS, CAPITAL_COLUMNS, fitColumns, PEOPLE_COLUMNS } from "./uboColumns";
 import { CATEGORY_LABELS } from "./uboData";
 import "../QuestnetScreening/ScreeningDetail/ScreeningDetail.scss";

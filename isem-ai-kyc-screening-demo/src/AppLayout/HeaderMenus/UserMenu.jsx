@@ -6,7 +6,7 @@ import {
     UserMenuChevronIcon,
     UserMenuMapPinIcon,
     UserMenuUserIcon,
-} from "../../assets/SVGIcon/SVGLogo";
+} from "../../assets/icons/SVGLogo";
 import { LOG_OUT_PATH } from "../../routePaths";
 import "./HeaderMenus.scss";
 

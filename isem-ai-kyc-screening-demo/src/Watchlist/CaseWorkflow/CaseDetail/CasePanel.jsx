@@ -18,7 +18,7 @@ import {
     SummaryFolderIcon,
     SummaryProgressIcon,
     ViewIcon,
-} from "../../../assets/SVGIcon/SVGLogo";
+} from "../../../assets/icons/SVGLogo";
 import { downloadFile } from "../../../utils/downloadFile";
 import { plainText } from "../../../utils/plainText";
 import { CURRENT_USER, getLogs } from "../caseWorkflowData";

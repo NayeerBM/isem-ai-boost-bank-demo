@@ -8,7 +8,7 @@ import { DoneCard, StepProgress } from "../../BatchScreening/BatchUpload/UploadP
 import MatchDetailModal from "./MatchDetailModal";
 import UpdateRecordModal from "./UpdateRecordModal";
 import useLoading, { ACTION_DELAY } from "../../../hooks/useLoading";
-import { RowEditIcon, ViewIcon } from "../../../assets/SVGIcon/SVGLogo";
+import { RowEditIcon, ViewIcon } from "../../../assets/icons/SVGLogo";
 import { MAINTENANCE_PATH } from "../../../routePaths";
 import { searchRows } from "../../../utils/searchRows";
 import { actionColumn, chipColumn, column, stackedColumn } from "../../../utils/tableColumns";

@@ -1,6 +1,6 @@
 import ReactQuill, { Quill } from "react-quill";
 import "react-quill/dist/quill.snow.css";
-import { QUILL_ICONS } from "../../assets/SVGIcon/quillIcons";
+import { QUILL_ICONS } from "../../assets/icons/quillIcons";
 import "./RichText.scss";
 
 const icons = Quill.import("ui/icons");
