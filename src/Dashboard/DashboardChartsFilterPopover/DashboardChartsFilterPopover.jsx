@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Button, Dropdown, Popover, Select, Tooltip } from "antd";
 import {
-    ChevronDown,
-    ChevronDownLight,
-    Filter,
-    Minus,
-    Refresh,
-} from "../../assets/images/SVGLogo";
+    SelectChevronIcon,
+    PillChevronIcon,
+    ChartFilterIcon,
+    MinusIcon,
+    RefreshIcon,
+} from "../../assets/icons/SVGLogo";
 import {
     DURATION_OPTIONS,
     MONTH_OPTIONS,
@@ -25,7 +25,7 @@ function FilterSelect({ label, large = false, ...props }) {
             <label className="chart-filter-label">{label}</label>
             <Select
                 className={`chart-filter-select${large ? " chart-filter-select-lg" : ""}`}
-                suffixIcon={<ChevronDown />}
+                suffixIcon={<SelectChevronIcon />}
                 getPopupContainer={(trigger) => trigger.parentElement}
                 {...props}
             />
@@ -67,7 +67,7 @@ export default function DashboardChartsFilterPopover({
                             onClick={() => setDraft(resetValue)}
                             aria-label="Reset filters"
                         >
-                            <Refresh />
+                            <RefreshIcon />
                         </div>
                     </Tooltip>
                     <Tooltip title="Close">
@@ -76,7 +76,7 @@ export default function DashboardChartsFilterPopover({
                             onClick={() => setOpen(false)}
                             aria-label="Close filters"
                         >
-                            <Minus />
+                            <MinusIcon />
                         </div>
                     </Tooltip>
                 </div>
@@ -142,7 +142,7 @@ export default function DashboardChartsFilterPopover({
                 className="icon-button"
                 aria-label={ariaLabel}
             >
-                <Filter />
+                <ChartFilterIcon />
             </Button>
         </Popover>
     );
@@ -193,7 +193,7 @@ export function FilterPill({
                 <span className="filter-pill-text">
                     {selected ? selected.label : placeholder}
                 </span>
-                <ChevronDownLight />
+                <PillChevronIcon />
             </Button>
         </Dropdown>
     );

@@ -38,19 +38,19 @@ import {
     CHART_TOOLTIP_PROPS,
     GRID_COLOR,
     X_AXIS_PROPS,
-    Y_AXIS_PROPS,
+    WIDE_Y_AXIS_PROPS,
 } from "../../styles/chartTheme";
 import { useElementWidth } from "../../hooks/useElementWidth";
 import { useMemo, useState } from "react";
 // import { downloadCsv } from "../../utils/downloadCsv"; // Export is disabled for now
 import {
-    AlertCircle,
-    ArrowDecrease,
-    ArrowIncrease,
-    CalendarDates,
-    CircleProgressQuarter,
-    // Share, // Export is disabled for now
-} from "../../assets/images/SVGLogo";
+    MoreInfoIcon,
+    ArrowDecreaseIcon,
+    ArrowIncreaseIcon,
+    CalendarDatesIcon,
+    CircleProgressQuarterIcon,
+    // ShareIcon, // Export is disabled for now
+} from "../../assets/icons/SVGLogo";
 import "./BoardOverviewCharts.scss";
 
 const BAR_COLORS = ["#09285F", "#5273B0", "#8EABE0", "#D5E4FF"];
@@ -95,7 +95,7 @@ function ChartCard({
 //           onClick={onClick}
 //           aria-label="Export dashboard data as CSV"
 //         >
-//           <Share />
+//           <ShareIcon />
 //         </Button>
 //       </Tooltip>
 //     </div>
@@ -112,14 +112,14 @@ function TrendBadge({ value, suffix = "" }) {
         >
             {isUp
                 ? (
-                        <ArrowIncrease
+                        <ArrowIncreaseIcon
                             role="img"
                             aria-hidden={false}
                             aria-label="Increase"
                         />
                     )
                 : (
-                        <ArrowDecrease
+                        <ArrowDecreaseIcon
                             role="img"
                             aria-hidden={false}
                             aria-label="Decrease"
@@ -139,7 +139,7 @@ function OverviewSection({ filter, kpis, onFilterChange }) {
                 <h2 className="card-title">Overview</h2>
                 <div className="overview-filters">
                     <FilterPill
-                        icon={<CircleProgressQuarter />}
+                        icon={<CircleProgressQuarterIcon />}
                         placeholder="Filter Quarter"
                         clearLabel="All Quarters"
                         value={filter.quarter}
@@ -148,7 +148,7 @@ function OverviewSection({ filter, kpis, onFilterChange }) {
                             onFilterChange({ ...filter, quarter })}
                     />
                     <FilterPill
-                        icon={<CalendarDates />}
+                        icon={<CalendarDatesIcon />}
                         placeholder="Filter Year"
                         value={filter.year}
                         options={YEAR_SELECT_OPTIONS}
@@ -169,7 +169,7 @@ function OverviewSection({ filter, kpis, onFilterChange }) {
                         placement="top"
                         overlayClassName="dark-tooltip"
                     >
-                        <AlertCircle
+                        <MoreInfoIcon
                             className="overview-info"
                             role="img"
                             aria-hidden={false}
@@ -249,7 +249,7 @@ function SummaryBarChart({
                         <CartesianGrid vertical={false} stroke={GRID_COLOR} />
                         <XAxis {...X_AXIS_PROPS} />
                         <YAxis
-                            {...Y_AXIS_PROPS}
+                            {...WIDE_Y_AXIS_PROPS}
                             domain={[0, axis.max]}
                             ticks={axis.ticks}
                         />
@@ -326,7 +326,7 @@ function RiskTrendChart({ filter, resetValue, onFilterChange, data }) {
                             padding={{ left: sidePadding, right: sidePadding }}
                         />
                         <YAxis
-                            {...Y_AXIS_PROPS}
+                            {...WIDE_Y_AXIS_PROPS}
                             domain={[0, axis.max]}
                             ticks={axis.ticks}
                         />
@@ -451,7 +451,7 @@ export default function BoardOverviewCharts() {
     // };
 
     return (
-        <main className="page">
+        <div className="page">
             <div className="board-overview">
                 {/* Export is disabled for now. */}
                 {/* <ExportButton onClick={handleExport} /> */}
@@ -490,6 +490,6 @@ export default function BoardOverviewCharts() {
 
                 <RiskAppetiteStatus items={appetite} />
             </div>
-        </main>
+        </div>
     );
 }

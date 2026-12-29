@@ -104,7 +104,7 @@
     }
 }
 
-.dark-tooltip {
+.dark-tooltip.ant-tooltip {
     max-width: none;
 
     .ant-tooltip-inner {
@@ -201,17 +201,11 @@
     }
 }
 
-.page {
-    padding: var(--space-4) var(--space-5) var(--space-5);
-}
-
 .board-overview {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-    width: 100%;
-    max-width: 1158px;
-    margin: 0 auto;
+    margin-top: var(--space-4);
 
     &-charts {
         display: grid;

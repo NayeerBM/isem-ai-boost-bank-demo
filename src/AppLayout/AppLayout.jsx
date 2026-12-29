@@ -11,7 +11,7 @@ import {
     MessageIcon,
     SidebarCollapseIcon,
 } from "../assets/icons/SVGLogo";
-import { KYC_SCREENING_PATH } from "../routePaths";
+import { BOARD_OVERVIEW_PATH } from "../routePaths";
 import { findGroup, MENU } from "./menuData";
 import "./AppLayout.scss";
 
@@ -135,7 +135,7 @@ export default function AppLayout({ currentRoute, children }) {
     return (
         <div className="app-layout">
             <Header
-                homePath={KYC_SCREENING_PATH}
+                homePath={BOARD_OVERVIEW_PATH}
                 currentPath={currentRoute.path}
                 chatOpen={chatOpen}
                 onChatToggle={() => setChatOpen((open) => !open)}

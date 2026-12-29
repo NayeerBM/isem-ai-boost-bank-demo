@@ -1,3 +1,5 @@
+export const BOARD_OVERVIEW_PATH = "/dashboard/board-overview";
+export const COMMITTEE_OVERVIEW_PATH = "/dashboard/committee-overview";
 export const KYC_SCREENING_PATH = "/watchlist/kyc-screening";
 export const UBO_MATCH_SELECTION_PATH = `${KYC_SCREENING_PATH}/ubo-match-selection`;
 export const UBO_SEARCH_RESULTS_PATH = `${KYC_SCREENING_PATH}/ubo-search-results`;

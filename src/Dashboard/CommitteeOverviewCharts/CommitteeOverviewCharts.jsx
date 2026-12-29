@@ -39,21 +39,21 @@ import {
     CHART_TOOLTIP_PROPS,
     GRID_COLOR,
     X_AXIS_PROPS,
-    Y_AXIS_PROPS,
+    WIDE_Y_AXIS_PROPS,
     AXIS_TICK,
 } from "../../styles/chartTheme";
 import { useMemo, useState } from "react";
 // import { downloadCsv } from "../../utils/downloadCsv"; // Export is disabled for now
 import {
-    CalendarDates,
-    CircleProgressQuarter,
-    ClockAlert,
-    Flag,
-    FolderOpen,
-    PlusCircleDotted,
-    // Share, // Export is disabled for now
-    ShieldAlert,
-} from "../../assets/images/SVGLogo";
+    CalendarDatesIcon,
+    CircleProgressQuarterIcon,
+    ClockAlertIcon,
+    FlagIcon,
+    FolderOpenIcon,
+    PlusCircleDottedIcon,
+    // ShareIcon, // Export is disabled for now
+    ShieldAlertIcon,
+} from "../../assets/icons/SVGLogo";
 import "./CommitteeOverviewCharts.scss";
 
 function ChartCard({
@@ -91,7 +91,7 @@ function ChartCard({
 //           onClick={onClick}
 //           aria-label="Export dashboard data as CSV"
 //         >
-//           <Share />
+//           <ShareIcon />
 //         </Button>
 //       </Tooltip>
 //     </div>
@@ -99,11 +99,11 @@ function ChartCard({
 // }
 
 const ICONS = {
-    flag: Flag,
-    folder: FolderOpen,
-    plus: PlusCircleDotted,
-    shield: ShieldAlert,
-    clock: ClockAlert,
+    flag: FlagIcon,
+    folder: FolderOpenIcon,
+    plus: PlusCircleDottedIcon,
+    shield: ShieldAlertIcon,
+    clock: ClockAlertIcon,
 };
 
 function KpiCard({ card, tone }) {
@@ -129,7 +129,7 @@ function CommitteeOverviewSection({ filter, rows, onFilterChange }) {
                 <h2 className="card-title">Overview</h2>
                 <div className="committee-overview-section-filters">
                     <FilterPill
-                        icon={<CircleProgressQuarter />}
+                        icon={<CircleProgressQuarterIcon />}
                         placeholder="Filter Quarter"
                         clearLabel="All Quarters"
                         value={filter.quarter}
@@ -138,7 +138,7 @@ function CommitteeOverviewSection({ filter, rows, onFilterChange }) {
                             onFilterChange({ ...filter, quarter })}
                     />
                     <FilterPill
-                        icon={<CalendarDates />}
+                        icon={<CalendarDatesIcon />}
                         placeholder="Filter Year"
                         value={filter.year}
                         options={YEAR_SELECT_OPTIONS}
@@ -206,7 +206,7 @@ function InflowCompletionChart({
                             padding={{ left: sidePadding, right: sidePadding }}
                         />
                         <YAxis
-                            {...Y_AXIS_PROPS}
+                            {...WIDE_Y_AXIS_PROPS}
                             domain={[0, axis.max]}
                             ticks={axis.ticks}
                         />
@@ -309,7 +309,7 @@ function BacklogChart({
                                     : label.replace(" Days", "d")}
                         />
                         <YAxis
-                            {...Y_AXIS_PROPS}
+                            {...WIDE_Y_AXIS_PROPS}
                             domain={[0, axis.max]}
                             ticks={axis.ticks}
                         />
@@ -551,7 +551,7 @@ export default function CommitteeOverviewCharts() {
     // };
 
     return (
-        <main className="page">
+        <div className="page">
             <div className="committee-overview">
                 {/* Export is disabled for now. */}
                 {/* <ExportButton onClick={handleExport} /> */}
@@ -588,6 +588,6 @@ export default function CommitteeOverviewCharts() {
 
                 <ClientRiskAppetite items={appetite} />
             </div>
-        </main>
+        </div>
     );
 }

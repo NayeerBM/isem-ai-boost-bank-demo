@@ -11,7 +11,9 @@ import {
 } from "../assets/icons/SVGLogo";
 import {
     BATCH_SCREENING_PATH,
+    BOARD_OVERVIEW_PATH,
     CASE_WORKFLOW_PATH,
+    COMMITTEE_OVERVIEW_PATH,
     INTERNAL_UPLOAD_PATH,
     KYC_SCREENING_PATH,
     MAINTENANCE_PATH,
@@ -25,6 +27,8 @@ export const MENU = [
         Icon: HomeIcon,
         chevron: false,
         children: [
+            { label: "Board Overview", path: BOARD_OVERVIEW_PATH },
+            { label: "Committee Overview", path: COMMITTEE_OVERVIEW_PATH },
             { label: "Portfolio", path: "/dashboard/portfolio" },
             { label: "Onboard Monitoring", path: "/dashboard/onboard-monitoring" },
             { label: "Client Profile", path: "/dashboard/client-profile-management" },
