@@ -1,17 +1,13 @@
 import { useState } from "react";
-import { Button, Dropdown, Popover, Select, Tooltip } from "antd";
+import { Button, Dropdown, Form, Popover, Select, Tooltip } from "antd";
 import {
-    ChevronDown,
-    ChevronDownLight,
-    Filter,
-    Minus,
-    Refresh,
-} from "../../assets/images/SVGLogo";
-import {
-    DURATION_OPTIONS,
-    MONTH_OPTIONS,
-    YEAR_SELECT_OPTIONS,
-} from "./dashboardChartPeriods";
+    ChartFilterIcon,
+    MinusIcon,
+    PillChevronIcon,
+    RefreshIcon,
+    SelectChevronIcon,
+} from "../../assets/icons/SVGLogo";
+import { DURATION_OPTIONS, MONTH_OPTIONS, YEAR_SELECT_OPTIONS } from "./dashboardChartPeriods";
 import "./DashboardChartsFilterPopover.scss";
 
 const STATISTICS_LABEL = {
@@ -19,130 +15,93 @@ const STATISTICS_LABEL = {
     weekly: "Set Weekly Statistics",
 };
 
-function FilterSelect({ label, large = false, ...props }) {
+function FilterSelect({ name, label, options, className = "" }) {
     return (
-        <div className="chart-filter-field">
-            <label className="chart-filter-label">{label}</label>
+        <Form.Item name={name} label={label}>
             <Select
-                className={`chart-filter-select${large ? " chart-filter-select-lg" : ""}`}
-                suffixIcon={<ChevronDown />}
+                className={`kyc-select ${className}`}
+                options={options}
+                suffixIcon={<SelectChevronIcon />}
                 getPopupContainer={(trigger) => trigger.parentElement}
-                {...props}
             />
-        </div>
+        </Form.Item>
     );
 }
 
-export default function DashboardChartsFilterPopover({
-    value,
-    resetValue,
-    onApply,
-    ariaLabel,
-}) {
-    const [open, setOpen] = useState(false);
-    const [draft, setDraft] = useState(value);
+function FilterForm({ value, resetValue, onApply, onClose }) {
+    const [form] = Form.useForm();
+    const duration = Form.useWatch("duration", form) ?? value.duration;
+    const statisticsLabel = STATISTICS_LABEL[duration];
 
-    const handleOpenChange = (nextOpen) => {
-        if (nextOpen) setDraft(value);
-        setOpen(nextOpen);
+    const apply = () => {
+        onApply(form.getFieldsValue(true));
+        onClose();
     };
 
-    const update = (patch) => setDraft((prev) => ({ ...prev, ...patch }));
-
-    const handleApply = () => {
-        onApply(draft);
-        setOpen(false);
-    };
-
-    const statisticsLabel = STATISTICS_LABEL[draft.duration];
-
-    const content = (
+    return (
         <div className="chart-filter">
             <div className="chart-filter-header">
-                <span className="chart-filter-title">Filters</span>
+                <span className="text-title">Filters</span>
                 <div className="chart-filter-actions">
                     <Tooltip title="Reset">
-                        <div
+                        <Button
+                            type="text"
                             className="chart-filter-icon-button"
-                            onClick={() => setDraft(resetValue)}
                             aria-label="Reset filters"
+                            onClick={() => form.setFieldsValue(resetValue)}
                         >
-                            <Refresh />
-                        </div>
+                            <RefreshIcon />
+                        </Button>
                     </Tooltip>
                     <Tooltip title="Close">
-                        <div
-                            className="chart-filter-icon-button"
-                            onClick={() => setOpen(false)}
-                            aria-label="Close filters"
-                        >
-                            <Minus />
-                        </div>
+                        <Button type="text" className="chart-filter-icon-button" aria-label="Close filters" onClick={onClose}>
+                            <MinusIcon />
+                        </Button>
                     </Tooltip>
                 </div>
             </div>
 
-            <div className="chart-filter-body">
-                <FilterSelect
-                    label="Duration"
-                    value={draft.duration}
-                    options={DURATION_OPTIONS}
-                    onChange={(duration) => update({ duration })}
-                />
+            <Form
+                form={form}
+                className="chart-filter-body"
+                layout="vertical"
+                initialValues={value}
+                requiredMark={false}
+                onFinish={apply}
+            >
+                <FilterSelect name="duration" label="Duration" options={DURATION_OPTIONS} className="chart-filter-duration" />
 
                 {statisticsLabel && (
-                    <div className="chart-filter-field">
-                        <span className="chart-filter-label">
-                            {statisticsLabel}
-                        </span>
+                    <div>
+                        <div className="text-label">{statisticsLabel}</div>
                         <div className="chart-filter-group">
-                            <FilterSelect
-                                label="Year"
-                                large
-                                value={draft.year}
-                                options={YEAR_SELECT_OPTIONS}
-                                onChange={(year) => update({ year })}
-                            />
-                            {draft.duration === "weekly" && (
-                                <FilterSelect
-                                    label="Month"
-                                    large
-                                    value={draft.month}
-                                    options={MONTH_OPTIONS}
-                                    onChange={(month) => update({ month })}
-                                />
-                            )}
+                            <FilterSelect name="year" label="Year" options={YEAR_SELECT_OPTIONS} />
+                            {duration === "weekly" && <FilterSelect name="month" label="Month" options={MONTH_OPTIONS} />}
                         </div>
                     </div>
                 )}
 
-                <Button
-                    type="primary"
-                    className="chart-filter-apply"
-                    onClick={handleApply}
-                >
-                    Apply
-                </Button>
-            </div>
+                <Button type="primary" htmlType="submit" className="chart-filter-apply">Apply</Button>
+            </Form>
         </div>
     );
+}
+
+export default function DashboardChartsFilterPopover({ value, resetValue, onApply, ariaLabel }) {
+    const [open, setOpen] = useState(false);
 
     return (
         <Popover
             trigger="click"
             placement="bottomRight"
             open={open}
-            onOpenChange={handleOpenChange}
-            content={content}
+            onOpenChange={setOpen}
+            content={<FilterForm value={value} resetValue={resetValue} onApply={onApply} onClose={() => setOpen(false)} />}
             overlayClassName="chart-filter-overlay"
             destroyTooltipOnHide
         >
-            <Button
-                type="text"
-                className="icon-button"
-                aria-label={ariaLabel}
-            >
-                <Filter />
+            <Button type="text" className="icon-button" aria-label={ariaLabel}>
+                <ChartFilterIcon />
             </Button>
         </Popover>
     );
@@ -193,7 +152,7 @@ export function FilterPill({
                 <span className="filter-pill-text">
                     {selected ? selected.label : placeholder}
                 </span>
-                <ChevronDownLight />
+                <PillChevronIcon />
             </Button>
         </Dropdown>
     );

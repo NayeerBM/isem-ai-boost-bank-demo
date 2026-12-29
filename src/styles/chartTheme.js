@@ -14,9 +14,11 @@ export const Y_AXIS_PROPS = {
     axisLine: false,
     tickLine: false,
     tick: AXIS_TICK,
-    width: 51,
-    tickMargin: 10,
+    width: 41,
+    tickMargin: 14,
 };
+
+export const WIDE_Y_AXIS_PROPS = { ...Y_AXIS_PROPS, width: 51, tickMargin: 10 };
 
 export const X_AXIS_PROPS = {
     dataKey: "label",

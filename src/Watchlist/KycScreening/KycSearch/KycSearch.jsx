@@ -1,0 +1,436 @@
+import { useState } from "react";
+import { Button, Collapse, DatePicker, Image, Input, Popover, Select, Switch } from "antd";
+import { useNavigate } from "react-router-dom";
+import FileDrop from "../../../components/FileDrop/FileDrop";
+import { ACTION_DELAY } from "../../../hooks/useLoading";
+import {
+    CancelIcon,
+    InfoCircleIcon,
+    PlusIcon,
+    SettingConfigIcon,
+    SubtractIcon,
+} from "../../../assets/icons/SVGLogo";
+import samplePassport from "../../../assets/images/sample-passport.png";
+import { KYC_SEARCH_RESULTS_PATH, UBO_MATCH_SELECTION_PATH } from "../../../routePaths";
+import { toOptions } from "../../../utils/toOptions";
+import { withQuery } from "../../../utils/withQuery";
+import {
+    COUNT_OPTIONS,
+    COUNTRY_OPTIONS,
+    DIFFERENCE_OPTIONS,
+    ENTITY_TYPE_OPTIONS,
+    GENDER_OPTIONS,
+    ID_TYPE_OPTIONS,
+    NAME_SECTIONS,
+    NAME_SETTINGS,
+    PEP_OPTIONS,
+    PURPOSE_OPTIONS,
+    SAMPLE_ATTACHMENTS,
+    SANCTION_COUNTRY_OPTIONS,
+    SPECIAL_INTEREST_OPTIONS,
+} from "../kycScreeningData";
+import "./KycSearch.scss";
+
+function Field({ id, label, children, ...inputProps }) {
+    return (
+        <div className="kyc-field">
+            <label className="text-label" htmlFor={id}>{label}</label>
+            {children || <Input id={id} className="kyc-input" {...inputProps} />}
+        </div>
+    );
+}
+
+function SelectField({ id, label, options, multiple, ...props }) {
+    return (
+        <Field id={id} label={label}>
+            <Select
+                id={id}
+                className="kyc-select"
+                popupClassName="kyc-select-dropdown"
+                placeholder="Please select"
+                mode={multiple ? "multiple" : undefined}
+                maxTagCount="responsive"
+                showArrow
+                showSearch
+                options={toOptions(options)}
+                {...props}
+            />
+        </Field>
+    );
+}
+
+function DateField({ id, label, ...props }) {
+    return (
+        <Field id={id} label={label}>
+            <DatePicker
+                id={id}
+                className="kyc-picker"
+                popupClassName="kyc-picker-dropdown"
+                {...props}
+            />
+        </Field>
+    );
+}
+
+function SwitchRow({ id, label, checked, onChange, className = "" }) {
+    return (
+        <div className={`kyc-switch-row ${className}`}>
+            <Switch id={id} className="kyc-switch" checked={checked} onChange={onChange} />
+            <label className="text-body" htmlFor={id}>{label}</label>
+        </div>
+    );
+}
+
+function MultipleNameFields() {
+    const [rows, setRows] = useState([1, 2]);
+    const [nextId, setNextId] = useState(3);
+    const addRow = () => {
+        setRows((list) => [...list, nextId]);
+        setNextId((id) => id + 1);
+    };
+    return (
+        <>
+            {rows.map((rowId, index) => (
+                <div key={rowId} className="kyc-name-row">
+                    <Field id={`kyc-multiple-name-${rowId}`} label={`Multiple Name ${index + 1}`} />
+                    <Button
+                        type="text"
+                        className="kyc-name-remove"
+                        aria-label={`Remove Multiple Name ${index + 1}`}
+                        onClick={() => setRows((list) => list.filter((id) => id !== rowId))}
+                    >
+                        <CancelIcon />
+                    </Button>
+                </div>
+            ))}
+            <Button type="link" className="kyc-name-add" onClick={addRow}>
+                + Add Multiple Name
+            </Button>
+        </>
+    );
+}
+
+function IdFields({ suffix = "" }) {
+    const [sampleOpen, setSampleOpen] = useState(false);
+    return (
+        <>
+            <SelectField id={`kyc-id-type${suffix}`} label="ID Type" options={ID_TYPE_OPTIONS} defaultValue="Identity Number" />
+            <Field
+                id={`kyc-id-reference${suffix}`}
+                label={(
+                    <span className="kyc-label-info">
+                        ID Reference
+                        <Button
+                            type="text"
+                            className="kyc-info-button"
+                            aria-label="Show sample passport"
+                            onClick={(event) => {
+                                event.preventDefault();
+                                setSampleOpen(true);
+                            }}
+                        >
+                            <InfoCircleIcon />
+                        </Button>
+                    </span>
+                )}
+            />
+            <Image
+                className="kyc-sample-passport"
+                src={samplePassport}
+                alt="Sample passport"
+                preview={{ visible: sampleOpen, src: samplePassport, onVisibleChange: setSampleOpen }}
+            />
+            <Field id={`kyc-security-no${suffix}`} label="Security No." />
+            <DateField id={`kyc-expiry-date${suffix}`} label="Expiry Date" placeholder="Please select" format="DD/MM/YYYY" />
+            <Field id={`kyc-expiry-security-no${suffix}`} label="Expiry Date Security No." />
+        </>
+    );
+}
+
+const IDENTIFICATIONS = [1, 2];
+
+function SearchIdFields() {
+    const [multipleId, setMultipleId] = useState(false);
+    return (
+        <div className="kyc-fields">
+            {multipleId
+                ? IDENTIFICATIONS.map((number) => (
+                        <section key={number} className="kyc-id-card" aria-labelledby={`kyc-identification-${number}`}>
+                            <h5 id={`kyc-identification-${number}`} className="kyc-id-card-header text-title">
+                                {`Identification ${number}`}
+                            </h5>
+                            <div className="kyc-fields kyc-id-card-body">
+                                <IdFields suffix={`-${number}`} />
+                            </div>
+                        </section>
+                    ))
+                : <IdFields />}
+            <SwitchRow id="kyc-multiple-id" label="Multiple ID" checked={multipleId} onChange={setMultipleId} />
+        </div>
+    );
+}
+
+function SearchFilterFields() {
+    return (
+        <div className="kyc-fields">
+            <SelectField id="kyc-country" label="Country" options={COUNTRY_OPTIONS} multiple />
+            <DateField
+                id="kyc-year-of-birth"
+                label="Year of Birth / Date of Incorporation"
+                picker="year"
+                placeholder="yyyy"
+            />
+            <div className="kyc-field-pair">
+                <SelectField id="kyc-difference" label="Difference" options={DIFFERENCE_OPTIONS} showSearch={false} />
+                <SelectField id="kyc-count" label="Count" options={COUNT_OPTIONS} showSearch={false} />
+            </div>
+            <SelectField id="kyc-entity-type" label="Entity Type" options={ENTITY_TYPE_OPTIONS} showSearch={false} />
+            <SelectField id="kyc-gender" label="Gender" options={GENDER_OPTIONS} showSearch={false} />
+        </div>
+    );
+}
+
+function CategoryFilterFields() {
+    const [suspended, setSuspended] = useState(false);
+    return (
+        <div className="kyc-fields">
+            <SelectField id="kyc-pep" label="Politically Exposed Person" options={PEP_OPTIONS} multiple />
+            <SelectField
+                id="kyc-special-interest"
+                label="Special Interest Category"
+                options={SPECIAL_INTEREST_OPTIONS}
+                multiple
+            />
+            <SelectField id="kyc-sanction-country" label="Sanction Country" options={SANCTION_COUNTRY_OPTIONS} multiple />
+            <SwitchRow
+                id="kyc-suspended-list"
+                className="kyc-switch-row-loose"
+                label="Display Suspended List"
+                checked={suspended}
+                onChange={setSuspended}
+            />
+        </div>
+    );
+}
+
+function SearchImageUpload() {
+    const [files, setFiles] = useState(SAMPLE_ATTACHMENTS);
+    return (
+        <FileDrop
+            files={files}
+            formats={[".jpg", ".jpeg", ".png"]}
+            hint="Formats allowed are .jpg, .jpeg, .png"
+            onChange={setFiles}
+        />
+    );
+}
+
+function ScreeningPurposeFields() {
+    const [purpose, setPurpose] = useState("Others");
+    return (
+        <div className="kyc-fields">
+            <SelectField
+                id="kyc-purpose"
+                label="Purpose"
+                options={PURPOSE_OPTIONS}
+                value={purpose}
+                onChange={setPurpose}
+                showSearch={false}
+            />
+            {purpose === "Others" && <Field id="kyc-purpose-other" label="Specify Others" />}
+        </div>
+    );
+}
+
+const SECTION_BODIES = {
+    searchId: SearchIdFields,
+    searchFilter: SearchFilterFields,
+    categoryFilter: CategoryFilterFields,
+    searchImage: SearchImageUpload,
+    screeningPurpose: ScreeningPurposeFields,
+};
+
+function CardHeader({ title, titleId, enabled, onToggle, children }) {
+    return (
+        <header className="kyc-card-header">
+            <h2 id={titleId} className="text-title">{title}</h2>
+            <div className="kyc-card-header-actions">
+                {children}
+                <Switch
+                    className="kyc-switch"
+                    checked={enabled}
+                    onChange={onToggle}
+                    aria-label={`${title} on or off`}
+                />
+            </div>
+        </header>
+    );
+}
+
+function NameSettings({ settings, onChange }) {
+    return (
+        <ul className="kyc-settings">
+            {NAME_SETTINGS.map((item) => (
+                <li key={item.key} className="kyc-switch-row">
+                    <Switch
+                        id={`setting-${item.key}`}
+                        className="kyc-switch"
+                        checked={settings[item.key]}
+                        onChange={(checked) => onChange({ ...settings, [item.key]: checked })}
+                    />
+                    <label className="text-body" htmlFor={`setting-${item.key}`}>
+                        {item.label}
+                    </label>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+export default function KycSearch() {
+    const navigate = useNavigate();
+    const [uboEnabled, setUboEnabled] = useState(true);
+    const [nameEnabled, setNameEnabled] = useState(true);
+    const [multipleName, setMultipleName] = useState(false);
+    const [openSection, setOpenSection] = useState();
+    const [settings, setSettings] = useState({
+        passport: true,
+        countryRisk: true,
+        adverseMedia: true,
+    });
+    const [search, setSearch] = useState({ company: "", registrationNo: "", name: "" });
+    const setValue = (key) => (event) => setSearch((values) => ({ ...values, [key]: event.target.value }));
+
+    const uboReady = uboEnabled && search.company.trim() !== "";
+    const nameReady = nameEnabled && search.name.trim() !== "";
+    const [searching, setSearching] = useState(false);
+    const runSearch = () => {
+        setSearching(true);
+        setTimeout(openResults, ACTION_DELAY);
+    };
+    const openResults = () => {
+        navigate(uboReady
+            ? withQuery(UBO_MATCH_SELECTION_PATH, {
+                    company: search.company.trim(),
+                    registrationNo: search.registrationNo.trim(),
+                })
+            : withQuery(KYC_SEARCH_RESULTS_PATH, { name: search.name.trim() }));
+    };
+
+    return (
+        <div className="kyc-search">
+            <section className="card kyc-card" aria-labelledby="kyc-ubo-title">
+                <CardHeader
+                    title="UBO Screening"
+                    titleId="kyc-ubo-title"
+                    enabled={uboEnabled}
+                    onToggle={setUboEnabled}
+                />
+                {uboEnabled && (
+                    <div className="kyc-card-body kyc-ubo-body">
+                        <h3 className="text-title">Search Name</h3>
+                        <div className="kyc-fields">
+                            <Field
+                                id="kyc-company-name"
+                                label="Company Name"
+                                value={search.company}
+                                onChange={setValue("company")}
+                                onPressEnter={() => uboReady && runSearch()}
+                            />
+                            <Field
+                                id="kyc-registration-no"
+                                label="Registration No."
+                                value={search.registrationNo}
+                                onChange={setValue("registrationNo")}
+                                onPressEnter={() => uboReady && runSearch()}
+                            />
+                        </div>
+                    </div>
+                )}
+            </section>
+
+            <section className="card kyc-card" aria-labelledby="kyc-name-title">
+                <CardHeader
+                    title="Name Screening"
+                    titleId="kyc-name-title"
+                    enabled={nameEnabled}
+                    onToggle={setNameEnabled}
+                >
+                    <Popover
+                        mouseEnterDelay={0.1}
+                        mouseLeaveDelay={0.1}
+                        placement="bottomRight"
+                        align={{ offset: [11, 5] }}
+                        overlayClassName="kyc-settings-popover"
+                        content={<NameSettings settings={settings} onChange={setSettings} />}
+                    >
+                        <Button type="text" className="kyc-icon-button" aria-label="Name Screening settings">
+                            <SettingConfigIcon />
+                        </Button>
+                    </Popover>
+                </CardHeader>
+
+                {nameEnabled && (
+                    <div className="kyc-card-body kyc-name-body">
+                        <h3 className="text-title kyc-name-title">Search Name</h3>
+                        <div className="kyc-fields">
+                            <Field
+                                id="kyc-name"
+                                label="Name"
+                                value={search.name}
+                                onChange={setValue("name")}
+                                onPressEnter={() => (uboReady || nameReady) && runSearch()}
+                            />
+                            <SwitchRow
+                                id="kyc-multiple-name"
+                                label="Multiple Name"
+                                checked={multipleName}
+                                onChange={setMultipleName}
+                            />
+                            {multipleName && <MultipleNameFields />}
+                        </div>
+
+                        <Collapse
+                            className="kyc-sections"
+                            ghost
+                            accordion
+                            activeKey={openSection}
+                            onChange={setOpenSection}
+                            expandIcon={({ isActive }) => (
+                                <span className="kyc-plus-button">{isActive ? <SubtractIcon /> : <PlusIcon />}</span>
+                            )}
+                        >
+                            {NAME_SECTIONS.map((section) => {
+                                const Body = SECTION_BODIES[section.key];
+                                const showDivider = !section.noDivider
+                                    || openSection === section.key
+                                    || openSection === "categoryFilter";
+                                return (
+                                    <Collapse.Panel
+                                        key={section.key}
+                                        className={`kyc-section${showDivider ? " kyc-section-divider" : ""}`}
+                                        header={<h4 className="text-title">{section.title}</h4>}
+                                    >
+                                        <Body />
+                                    </Collapse.Panel>
+                                );
+                            })}
+                        </Collapse>
+                    </div>
+                )}
+            </section>
+
+            <div className="kyc-search-actions">
+                <Button
+                    type="primary"
+                    className="kyc-primary-button"
+                    disabled={!uboReady && !nameReady}
+                    loading={searching}
+                    onClick={runSearch}
+                >
+                    Search
+                </Button>
+            </div>
+        </div>
+    );
+}

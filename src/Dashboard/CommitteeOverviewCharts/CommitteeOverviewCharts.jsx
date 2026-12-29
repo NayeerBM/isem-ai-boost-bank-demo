@@ -1,183 +1,93 @@
-// import { Button, Tooltip } from "antd"; // Export is disabled for now
+import { useMemo, useState } from "react";
+import { Card } from "antd";
 import {
-    QUARTER_SELECT_OPTIONS,
-    YEAR_SELECT_OPTIONS,
-    DEFAULT_GLOBAL_FILTER,
-    defaultChartFilter,
-    // exportFileName, // Export is disabled for now
-    withGlobalYear,
-} from "../DashboardChartsFilterPopover/dashboardChartPeriods";
-import {
+    Bar,
+    BarChart,
     CartesianGrid,
+    Cell,
     Line,
     LineChart,
-    ResponsiveContainer,
     Tooltip as RechartsTooltip,
     XAxis,
     YAxis,
-    Bar,
-    BarChart,
-    Cell,
 } from "recharts";
-import DashboardChartsFilterPopover, {
-    FilterPill,
-} from "../DashboardChartsFilterPopover/DashboardChartsFilterPopover";
+import ChartCard from "../ChartCard/ChartCard";
+// import ExportButton from "../ExportButton/ExportButton";
+import OverviewHeader from "../OverviewHeader/OverviewHeader";
 import { useElementWidth } from "../../hooks/useElementWidth";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import {
-    INFLOW_SERIES,
+    ClockAlertIcon,
+    FlagIcon,
+    FolderOpenIcon,
+    PlusCircleDottedIcon,
+    ShieldAlertIcon,
+} from "../../assets/icons/SVGLogo";
+import { AXIS_TICK, CHART_TOOLTIP_PROPS, GRID_COLOR, WIDE_Y_AXIS_PROPS, X_AXIS_PROPS } from "../../styles/chartTheme";
+// import { downloadCsv } from "../../utils/downloadCsv";
+import {
+    DEFAULT_GLOBAL_FILTER,
+    defaultChartFilter,
+    // exportFileName,
+    withGlobalYear,
+} from "../DashboardChartsFilterPopover/dashboardChartPeriods";
+import {
     buildAppetite,
-    // buildExportRows, // Export is disabled for now
     buildBacklog,
-    buildTopRules,
+    // buildExportRows,
     buildInflowAxis,
     buildInflowSeries,
     buildKpiRows,
+    buildTopRules,
     defaultInflowFilter,
+    INFLOW_SERIES,
 } from "./committeeOverviewChartsData";
-import {
-    CHART_TOOLTIP_PROPS,
-    GRID_COLOR,
-    X_AXIS_PROPS,
-    Y_AXIS_PROPS,
-    AXIS_TICK,
-} from "../../styles/chartTheme";
-import { useMemo, useState } from "react";
-// import { downloadCsv } from "../../utils/downloadCsv"; // Export is disabled for now
-import {
-    CalendarDates,
-    CircleProgressQuarter,
-    ClockAlert,
-    Flag,
-    FolderOpen,
-    PlusCircleDotted,
-    // Share, // Export is disabled for now
-    ShieldAlert,
-} from "../../assets/images/SVGLogo";
 import "./CommitteeOverviewCharts.scss";
 
-function ChartCard({
-    title,
-    subtitle,
-    filter,
-    className = "",
-    children,
-}) {
-    return (
-        <section className={`card chart-card ${className}`.trim()}>
-            <header className="chart-card-header">
-                <div>
-                    <h3 className="card-title">{title}</h3>
-                    <p className="chart-card-subtitle text-body">
-                        {subtitle}
-                    </p>
-                </div>
-                {filter}
-            </header>
-            {children}
-        </section>
-    );
-}
-
-// Export is disabled for now. Uncomment this, handleExport and the
-// <ExportButton /> line below (plus the imports above) to enable it again.
-// function ExportButton({ onClick }) {
-//   return (
-//     <div className="page-toolbar">
-//       <Tooltip title="Export CSV" placement="left">
-//         <Button
-//           type="text"
-//           className="icon-button"
-//           onClick={onClick}
-//           aria-label="Export dashboard data as CSV"
-//         >
-//           <Share />
-//         </Button>
-//       </Tooltip>
-//     </div>
-//   );
-// }
-
 const ICONS = {
-    flag: Flag,
-    folder: FolderOpen,
-    plus: PlusCircleDotted,
-    shield: ShieldAlert,
-    clock: ClockAlert,
+    flag: FlagIcon,
+    folder: FolderOpenIcon,
+    plus: PlusCircleDottedIcon,
+    shield: ShieldAlertIcon,
+    clock: ClockAlertIcon,
 };
+
+const NARROW_WIDTH = 700;
+const RULES_NARROW_WIDTH = 640;
+const INFLOW_PADDING_RATIO = 0.28;
+const BACKLOG_PADDING_RATIO = 0.2;
 
 function KpiCard({ card, tone }) {
     const Icon = ICONS[card.icon];
+
     return (
-        <article className={`committee-kpi committee-kpi-${card.tone ?? tone}`}>
+        <Card className={`tile committee-kpi committee-kpi-${card.tone ?? tone}`}>
             <span className="text-value">{card.value}</span>
             <span className="committee-kpi-label text-body">{card.label}</span>
-            <span className="committee-kpi-caption text-caption">
-                {card.caption}
-            </span>
-            {Icon && (
-                <Icon className="committee-kpi-icon" color="currentColor" />
-            )}
-        </article>
+            <span className="committee-kpi-caption text-caption">{card.caption}</span>
+            {Icon && <Icon className="committee-kpi-icon" color="currentColor" />}
+        </Card>
     );
 }
 
-function CommitteeOverviewSection({ filter, rows, onFilterChange }) {
+function OverviewSection({ filter, rows, onFilterChange }) {
     return (
-        <section className="card committee-overview-section">
-            <header className="committee-overview-section-header">
-                <h2 className="card-title">Overview</h2>
-                <div className="committee-overview-section-filters">
-                    <FilterPill
-                        icon={<CircleProgressQuarter />}
-                        placeholder="Filter Quarter"
-                        clearLabel="All Quarters"
-                        value={filter.quarter}
-                        options={QUARTER_SELECT_OPTIONS}
-                        onChange={(quarter) =>
-                            onFilterChange({ ...filter, quarter })}
-                    />
-                    <FilterPill
-                        icon={<CalendarDates />}
-                        placeholder="Filter Year"
-                        value={filter.year}
-                        options={YEAR_SELECT_OPTIONS}
-                        onChange={(year) =>
-                            onFilterChange({
-                                ...filter,
-                                year: year ?? filter.year,
-                            })}
-                    />
-                </div>
-            </header>
+        <Card className="panel overview">
+            <OverviewHeader filter={filter} onFilterChange={onFilterChange} />
 
             {rows.map((row) => (
-                <div key={row.key} className="committee-overview-section-row">
-                    {row.cards.map((card) => (
-                        <KpiCard key={card.key} card={card} tone={row.tone} />
-                    ))}
+                <div key={row.key} className="committee-kpi-row">
+                    {row.cards.map((card) => <KpiCard key={card.key} card={card} tone={row.tone} />)}
                 </div>
             ))}
-        </section>
+        </Card>
     );
 }
 
-const FEW_POINTS_PADDING_RATIO = 0.28;
-const INFLOW_NARROW_WIDTH = 700;
-
-function InflowCompletionChart({
-    filter,
-    resetValue,
-    onFilterChange,
-    data,
-    axis,
-}) {
+function InflowCompletionChart({ filterProps, data, axis }) {
     const { ref, width } = useElementWidth();
     const reducedMotion = usePrefersReducedMotion();
-    const sidePadding
-        = data.length <= 5 && width >= INFLOW_NARROW_WIDTH
-            ? Math.round(width * FEW_POINTS_PADDING_RATIO)
-            : 24;
+    const sidePadding = data.length <= 5 && width >= NARROW_WIDTH ? Math.round(width * INFLOW_PADDING_RATIO) : 24;
     const hasHighlight = data.some((point) => point.highlighted);
 
     return (
@@ -185,153 +95,71 @@ function InflowCompletionChart({
             className="inflow-card"
             title="Red Flag Inflow vs Case Investigation Completion"
             subtitle="Productivity Summary"
-            filter={(
-                <DashboardChartsFilterPopover
-                    value={filter}
-                    resetValue={resetValue}
-                    onApply={onFilterChange}
-                    ariaLabel="Filter Red Flag Inflow vs Case Investigation Completion"
-                />
-            )}
+            filterProps={filterProps}
+            legend={INFLOW_SERIES}
+            plotRef={ref}
         >
-            <div className="chart-card-plot" ref={ref}>
-                <ResponsiveContainer width="100%" height="100%">
-                    <LineChart
-                        data={data}
-                        margin={{ top: 8, right: 41, bottom: 0, left: 30 }}
-                    >
-                        <CartesianGrid vertical={false} stroke={GRID_COLOR} />
-                        <XAxis
-                            {...X_AXIS_PROPS}
-                            padding={{ left: sidePadding, right: sidePadding }}
-                        />
-                        <YAxis
-                            {...Y_AXIS_PROPS}
-                            domain={[0, axis.max]}
-                            ticks={axis.ticks}
-                        />
-                        <RechartsTooltip
-                            cursor={{ stroke: GRID_COLOR }}
-                            {...CHART_TOOLTIP_PROPS}
-                        />
-                        {INFLOW_SERIES.map((series) => (
-                            <Line
-                                key={series.key}
-                                type="monotone"
-                                dataKey={series.key}
-                                name={series.name}
-                                stroke={series.color}
-                                strokeWidth={1}
-                                dot={({ cx, cy, payload, index }) => (
-                                    <circle
-                                        key={index}
-                                        cx={cx}
-                                        cy={cy}
-                                        r={3}
-                                        fill={series.color}
-                                        opacity={
-                                            hasHighlight && !payload.highlighted
-                                                ? 0.35
-                                                : 1
-                                        }
-                                    />
-                                )}
-                                activeDot={{ r: 5 }}
-                                isAnimationActive={!reducedMotion}
-                                animationDuration={500}
+            <LineChart data={data} margin={{ top: 8, right: 41, bottom: 0, left: 30 }}>
+                <CartesianGrid vertical={false} stroke={GRID_COLOR} />
+                <XAxis {...X_AXIS_PROPS} padding={{ left: sidePadding, right: sidePadding }} />
+                <YAxis {...WIDE_Y_AXIS_PROPS} domain={[0, axis.max]} ticks={axis.ticks} />
+                <RechartsTooltip cursor={{ stroke: GRID_COLOR }} {...CHART_TOOLTIP_PROPS} />
+                {INFLOW_SERIES.map(({ key, name, color }) => (
+                    <Line
+                        key={key}
+                        type="monotone"
+                        dataKey={key}
+                        name={name}
+                        stroke={color}
+                        strokeWidth={1}
+                        dot={({ cx, cy, payload, index }) => (
+                            <circle
+                                key={index}
+                                cx={cx}
+                                cy={cy}
+                                r={3}
+                                fill={color}
+                                opacity={hasHighlight && !payload.highlighted ? 0.35 : 1}
                             />
-                        ))}
-                    </LineChart>
-                </ResponsiveContainer>
-            </div>
-
-            <ul className="inflow-legend">
-                {INFLOW_SERIES.map((series) => (
-                    <li
-                        key={series.key}
-                        className="inflow-legend-item text-body"
-                    >
-                        <span
-                            className="inflow-legend-dot"
-                            style={{ background: series.color }}
-                        />
-                        {series.name}
-                    </li>
+                        )}
+                        activeDot={{ r: 5 }}
+                        isAnimationActive={!reducedMotion}
+                        animationDuration={500}
+                    />
                 ))}
-            </ul>
+            </LineChart>
         </ChartCard>
     );
 }
 
-const SIDE_PADDING_RATIO = 0.2;
-const BACKLOG_NARROW_WIDTH = 700;
-
-function BacklogChart({
-    filter,
-    resetValue,
-    onFilterChange,
-    data,
-    axis,
-}) {
+function BacklogChart({ filterProps, data, axis }) {
     const { ref, width } = useElementWidth();
     const reducedMotion = usePrefersReducedMotion();
-    const sidePadding
-        = width >= BACKLOG_NARROW_WIDTH
-            ? Math.round(width * SIDE_PADDING_RATIO)
-            : 8;
+    const wide = width >= NARROW_WIDTH;
+    const sidePadding = wide ? Math.round(width * BACKLOG_PADDING_RATIO) : 8;
 
     return (
-        <ChartCard
-            title="AML Investigation Backlogs"
-            subtitle="Cases Summary"
-            filter={(
-                <DashboardChartsFilterPopover
-                    value={filter}
-                    resetValue={resetValue}
-                    onApply={onFilterChange}
-                    ariaLabel="Filter AML Investigation Backlogs"
+        <ChartCard title="AML Investigation Backlogs" subtitle="Cases Summary" filterProps={filterProps} plotRef={ref}>
+            <BarChart data={data} margin={{ top: 8, right: 41, bottom: 0, left: 30 }}>
+                <CartesianGrid vertical={false} stroke={GRID_COLOR} />
+                <XAxis
+                    {...X_AXIS_PROPS}
+                    padding={{ left: sidePadding, right: sidePadding }}
+                    tickFormatter={(label) => (wide ? label : label.replace(" Days", "d"))}
                 />
-            )}
-        >
-            <div className="chart-card-plot" ref={ref}>
-                <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                        data={data}
-                        margin={{ top: 8, right: 41, bottom: 0, left: 30 }}
-                    >
-                        <CartesianGrid vertical={false} stroke={GRID_COLOR} />
-                        <XAxis
-                            {...X_AXIS_PROPS}
-                            padding={{ left: sidePadding, right: sidePadding }}
-                            tickFormatter={(label) =>
-                                width >= BACKLOG_NARROW_WIDTH
-                                    ? label
-                                    : label.replace(" Days", "d")}
-                        />
-                        <YAxis
-                            {...Y_AXIS_PROPS}
-                            domain={[0, axis.max]}
-                            ticks={axis.ticks}
-                        />
-                        <RechartsTooltip
-                            cursor={{ fill: "rgba(9, 40, 95, 0.04)" }}
-                            {...CHART_TOOLTIP_PROPS}
-                        />
-                        <Bar
-                            dataKey="cases"
-                            name="Open cases"
-                            barSize={10}
-                            radius={[2, 2, 0, 0]}
-                            isAnimationActive={!reducedMotion}
-                            animationDuration={500}
-                        >
-                            {data.map((point) => (
-                                <Cell key={point.key} fill={point.color} />
-                            ))}
-                        </Bar>
-                    </BarChart>
-                </ResponsiveContainer>
-            </div>
+                <YAxis {...WIDE_Y_AXIS_PROPS} domain={[0, axis.max]} ticks={axis.ticks} />
+                <RechartsTooltip cursor={{ fill: "rgba(9, 40, 95, 0.04)" }} {...CHART_TOOLTIP_PROPS} />
+                <Bar
+                    dataKey="cases"
+                    name="Open cases"
+                    barSize={10}
+                    radius={[2, 2, 0, 0]}
+                    isAnimationActive={!reducedMotion}
+                    animationDuration={500}
+                >
+                    {data.map((point) => <Cell key={point.key} fill={point.color} />)}
+                </Bar>
+            </BarChart>
         </ChartCard>
     );
 }
@@ -340,7 +168,6 @@ const LABEL_WIDTH = 125;
 const LABEL_GAP = 15;
 const MAX_CHARS_PER_LINE = 15;
 const LINE_HEIGHT = 18;
-const RULES_NARROW_WIDTH = 640;
 
 function wrapLabel(text) {
     return text.split(" ").reduce((lines, word) => {
@@ -386,111 +213,71 @@ const NUMBER_AXIS_PROPS = {
     interval: 0,
 };
 
-function TopRulesChart({
-    filter,
-    resetValue,
-    onFilterChange,
-    data,
-    axis,
-}) {
-    const reducedMotion = usePrefersReducedMotion();
+function TopRulesChart({ filterProps, data, axis }) {
     const { ref, width } = useElementWidth();
+    const reducedMotion = usePrefersReducedMotion();
     const domain = [0, axis.max];
-    const ticks
-        = width && width < RULES_NARROW_WIDTH
-            ? axis.ticks.filter((_, index) => index % 2 === 0)
-            : axis.ticks;
+    const ticks = width && width < RULES_NARROW_WIDTH ? axis.ticks.filter((_, index) => index % 2 === 0) : axis.ticks;
 
     return (
         <ChartCard
             className="rules-card"
             title="Top 10 Rules Generating Red Flags"
             subtitle="Rules Summary"
-            filter={(
-                <DashboardChartsFilterPopover
-                    value={filter}
-                    resetValue={resetValue}
-                    onApply={onFilterChange}
-                    ariaLabel="Filter Top 10 Rules Generating Red Flags"
-                />
-            )}
+            filterProps={filterProps}
+            plotRef={ref}
         >
-            <div className="chart-card-plot rules-card-plot" ref={ref}>
-                <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                        data={data}
-                        layout="vertical"
-                        margin={{ top: 0, right: 40, bottom: 0, left: 20 }}
-                    >
-                        <CartesianGrid
-                            horizontal={false}
-                            stroke={GRID_COLOR}
-                            xAxisId="count"
-                        />
-                        <XAxis
-                            {...NUMBER_AXIS_PROPS}
-                            xAxisId="share"
-                            orientation="top"
-                            tickMargin={10}
-                            domain={domain}
-                            ticks={ticks}
-                            tickFormatter={(value) =>
-                                `${Math.round((value / axis.max) * 100)}%`}
-                        />
-                        <XAxis
-                            {...NUMBER_AXIS_PROPS}
-                            xAxisId="count"
-                            domain={domain}
-                            tickMargin={11}
-                            ticks={ticks}
-                        />
-                        <YAxis
-                            type="category"
-                            dataKey="rule"
-                            axisLine={false}
-                            tickLine={false}
-                            width={LABEL_WIDTH + LABEL_GAP}
-                            tickMargin={LABEL_GAP}
-                            interval={0}
-                            tick={<RuleTick />}
-                        />
-                        <RechartsTooltip
-                            cursor={{ fill: "rgba(9, 40, 95, 0.04)" }}
-                            {...CHART_TOOLTIP_PROPS}
-                        />
-                        <Bar
-                            dataKey="redFlags"
-                            name="Red flags"
-                            xAxisId="count"
-                            barSize={20}
-                            radius={[0, 2, 2, 0]}
-                            isAnimationActive={!reducedMotion}
-                            animationDuration={500}
-                        >
-                            {data.map((point) => (
-                                <Cell key={point.key} fill={point.color} />
-                            ))}
-                        </Bar>
-                    </BarChart>
-                </ResponsiveContainer>
-            </div>
+            <BarChart data={data} layout="vertical" margin={{ top: 0, right: 40, bottom: 0, left: 20 }}>
+                <CartesianGrid horizontal={false} stroke={GRID_COLOR} xAxisId="count" />
+                <XAxis
+                    {...NUMBER_AXIS_PROPS}
+                    xAxisId="share"
+                    orientation="top"
+                    tickMargin={10}
+                    domain={domain}
+                    ticks={ticks}
+                    tickFormatter={(value) => `${Math.round((value / axis.max) * 100)}%`}
+                />
+                <XAxis {...NUMBER_AXIS_PROPS} xAxisId="count" domain={domain} tickMargin={11} ticks={ticks} />
+                <YAxis
+                    type="category"
+                    dataKey="rule"
+                    axisLine={false}
+                    tickLine={false}
+                    width={LABEL_WIDTH + LABEL_GAP}
+                    tickMargin={LABEL_GAP}
+                    interval={0}
+                    tick={<RuleTick />}
+                />
+                <RechartsTooltip cursor={{ fill: "rgba(9, 40, 95, 0.04)" }} {...CHART_TOOLTIP_PROPS} />
+                <Bar
+                    dataKey="redFlags"
+                    name="Red flags"
+                    xAxisId="count"
+                    barSize={20}
+                    radius={[0, 2, 2, 0]}
+                    isAnimationActive={!reducedMotion}
+                    animationDuration={500}
+                >
+                    {data.map((point) => <Cell key={point.key} fill={point.color} />)}
+                </Bar>
+            </BarChart>
         </ChartCard>
     );
 }
 
 function ClientRiskAppetite({ items }) {
     return (
-        <section className="card client-appetite">
-            <h3 className="card-title">Client Risk Appetite</h3>
+        <Card className="panel" title={<h3 className="card-title">Client Risk Appetite</h3>}>
             <div className="client-appetite-grid">
                 {items.map((item) => (
-                    <article key={item.key} className="client-appetite-item">
+                    <Card key={item.key} className="tile client-appetite-item">
                         <span className="text-body">{item.title}</span>
                         <span className="text-value">{item.value}</span>
-                    </article>
+                    </Card>
                 ))}
             </div>
-        </section>
+        </Card>
     );
 }
 
@@ -508,8 +295,11 @@ export default function CommitteeOverviewCharts() {
         defaultChartFilters(DEFAULT_GLOBAL_FILTER));
 
     const resetFilters = defaultChartFilters(filter);
-    const setChartFilter = (key) => (value) =>
-        setChartFilters((prev) => ({ ...prev, [key]: value }));
+    const filterProps = (key, value) => ({
+        value,
+        resetValue: resetFilters[key],
+        onApply: (next) => setChartFilters((prev) => ({ ...prev, [key]: next })),
+    });
 
     const kpiRows = useMemo(() => buildKpiRows(filter), [filter]);
 
@@ -551,43 +341,18 @@ export default function CommitteeOverviewCharts() {
     // };
 
     return (
-        <main className="page">
-            <div className="committee-overview">
-                {/* Export is disabled for now. */}
-                {/* <ExportButton onClick={handleExport} /> */}
+        <div className="committee-overview">
+            {/* <ExportButton onClick={handleExport} /> */}
 
-                <CommitteeOverviewSection
-                    filter={filter}
-                    rows={kpiRows}
-                    onFilterChange={setFilter}
-                />
+            <OverviewSection filter={filter} rows={kpiRows} onFilterChange={setFilter} />
 
-                <InflowCompletionChart
-                    filter={inflow.filter}
-                    resetValue={resetFilters.inflow}
-                    onFilterChange={setChartFilter("inflow")}
-                    data={inflow.data}
-                    axis={inflow.axis}
-                />
+            <InflowCompletionChart filterProps={filterProps("inflow", inflow.filter)} data={inflow.data} axis={inflow.axis} />
 
-                <BacklogChart
-                    filter={backlog.filter}
-                    resetValue={resetFilters.backlog}
-                    onFilterChange={setChartFilter("backlog")}
-                    data={backlog.data}
-                    axis={backlog.axis}
-                />
+            <BacklogChart filterProps={filterProps("backlog", backlog.filter)} data={backlog.data} axis={backlog.axis} />
 
-                <TopRulesChart
-                    filter={rules.filter}
-                    resetValue={resetFilters.rules}
-                    onFilterChange={setChartFilter("rules")}
-                    data={rules.data}
-                    axis={rules.axis}
-                />
+            <TopRulesChart filterProps={filterProps("rules", rules.filter)} data={rules.data} axis={rules.axis} />
 
-                <ClientRiskAppetite items={appetite} />
-            </div>
-        </main>
+            <ClientRiskAppetite items={appetite} />
+        </div>
     );
 }

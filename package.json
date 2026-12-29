@@ -1,5 +1,5 @@
 {
-  "name": "isem-dashboard",
+  "name": "isem-ai",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,15 +7,18 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview",
     "lint:css": "stylelint \"src/**/*.scss\"",
-    "format": "eslint . --fix && stylelint \"src/**/*.scss\" --fix"
+    "format": "eslint . --fix && stylelint \"src/**/*.scss\" --fix",
+    "preview": "vite preview"
   },
   "dependencies": {
+    "@ant-design/icons": "^4.8.3",
     "antd": "^4.24.16",
     "moment": "^2.31.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-quill": "^2.0.0",
+    "react-router-dom": "^6.30.6",
     "recharts": "^2.15.4"
   },
   "devDependencies": {

@@ -1,0 +1,76 @@
+.card-title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-title);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.2px;
+}
+
+.panel.ant-card,
+.tile.ant-card {
+    border-color: var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+}
+
+// antd's clearfix would count as extra flex items.
+.tile .ant-card-body {
+    &::before,
+    &::after {
+        display: none;
+    }
+}
+
+.panel.ant-card {
+    padding: 15px 19px 19px;
+
+    &.overview {
+        padding-top: 19px;
+    }
+
+    > .ant-card-head {
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .ant-card-head-title,
+    .ant-card-extra {
+        padding: 0;
+        white-space: normal;
+    }
+
+    > .ant-card-body {
+        padding: 0;
+    }
+}
+
+.icon-button.ant-btn {
+    position: static;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    border: 0;
+    border-radius: 30px;
+    background: var(--color-surface-muted);
+    line-height: 1;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+
+    &:focus,
+    &:active {
+        background: var(--color-surface-muted);
+    }
+
+    &:hover,
+    &:focus-visible,
+    &.ant-popover-open {
+        background: var(--color-surface-hover);
+    }
+}

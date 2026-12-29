@@ -1,56 +1,40 @@
-import { Tooltip } from "antd";
-// import { Button } from "antd"; // Export is disabled for now
-import { formatRM } from "../../utils/formatValue";
-import {
-    buildKpiCards,
-    buildAppetite,
-    // buildExportRows, // Export is disabled for now
-    buildKpis,
-    buildSeries,
-} from "./boardOverviewChartsData";
-import {
-    QUARTER_SELECT_OPTIONS,
-    YEAR_SELECT_OPTIONS,
-    DURATION_SUMMARY,
-    buildAxis,
-    DEFAULT_GLOBAL_FILTER,
-    defaultChartFilter,
-    // exportFileName, // Export is disabled for now
-    withGlobalYear,
-} from "../DashboardChartsFilterPopover/dashboardChartPeriods";
+import { useMemo, useState } from "react";
+import { Card, Tag, Tooltip } from "antd";
 import {
     Bar,
     BarChart,
     CartesianGrid,
     Cell,
-    ResponsiveContainer,
+    Line,
+    LineChart,
     Tooltip as RechartsTooltip,
     XAxis,
     YAxis,
-    Line,
-    LineChart,
 } from "recharts";
-import DashboardChartsFilterPopover, {
-    FilterPill,
-} from "../DashboardChartsFilterPopover/DashboardChartsFilterPopover";
-import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
-import {
-    CHART_TOOLTIP_PROPS,
-    GRID_COLOR,
-    X_AXIS_PROPS,
-    Y_AXIS_PROPS,
-} from "../../styles/chartTheme";
+import ChartCard from "../ChartCard/ChartCard";
+// import ExportButton from "../ExportButton/ExportButton";
+import OverviewHeader from "../OverviewHeader/OverviewHeader";
 import { useElementWidth } from "../../hooks/useElementWidth";
-import { useMemo, useState } from "react";
-// import { downloadCsv } from "../../utils/downloadCsv"; // Export is disabled for now
+import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
+import { ArrowDecreaseIcon, ArrowIncreaseIcon, MoreInfoIcon } from "../../assets/icons/SVGLogo";
+import { CHART_TOOLTIP_PROPS, GRID_COLOR, WIDE_Y_AXIS_PROPS, X_AXIS_PROPS } from "../../styles/chartTheme";
+// import { downloadCsv } from "../../utils/downloadCsv";
+import { formatRM } from "../../utils/formatValue";
 import {
-    AlertCircle,
-    ArrowDecrease,
-    ArrowIncrease,
-    CalendarDates,
-    CircleProgressQuarter,
-    // Share, // Export is disabled for now
-} from "../../assets/images/SVGLogo";
+    buildAxis,
+    DEFAULT_GLOBAL_FILTER,
+    defaultChartFilter,
+    DURATION_SUMMARY,
+    // exportFileName,
+    withGlobalYear,
+} from "../DashboardChartsFilterPopover/dashboardChartPeriods";
+import {
+    buildAppetite,
+    // buildExportRows,
+    buildKpiCards,
+    buildKpis,
+    buildSeries,
+} from "./boardOverviewChartsData";
 import "./BoardOverviewCharts.scss";
 
 const BAR_COLORS = ["#09285F", "#5273B0", "#8EABE0", "#D5E4FF"];
@@ -60,108 +44,29 @@ const LINE_SERIES = [
     { key: "fraudPrevented", name: "Fraud Prevented", color: "#1A7D71" },
 ];
 
-function ChartCard({
-    title,
-    subtitle,
-    filter,
-    className = "",
-    children,
-}) {
-    return (
-        <section className={`card chart-card ${className}`.trim()}>
-            <header className="chart-card-header">
-                <div>
-                    <h3 className="card-title">{title}</h3>
-                    <p className="chart-card-subtitle text-body">
-                        {subtitle}
-                    </p>
-                </div>
-                {filter}
-            </header>
-            {children}
-        </section>
-    );
-}
+const QUARTER_PADDING_RATIO = 0.27;
 
-// Export is disabled for now. Uncomment this, handleExport and the
-// <ExportButton /> line below (plus the imports above) to enable it again.
-// function ExportButton({ onClick }) {
-//   return (
-//     <div className="page-toolbar">
-//       <Tooltip title="Export CSV" placement="left">
-//         <Button
-//           type="text"
-//           className="icon-button"
-//           onClick={onClick}
-//           aria-label="Export dashboard data as CSV"
-//         >
-//           <Share />
-//         </Button>
-//       </Tooltip>
-//     </div>
-//   );
-// }
-
-function TrendBadge({ value, suffix = "" }) {
-    if (value === 0) return null;
+function TrendTag({ value, suffix = "" }) {
+    if (!value) return null;
     const isUp = value > 0;
+    const Icon = isUp ? ArrowIncreaseIcon : ArrowDecreaseIcon;
 
     return (
-        <span
-            className={`trend-badge ${isUp ? "trend-badge-up" : "trend-badge-down"}`}
+        <Tag
+            className={`trend-tag trend-tag-${isUp ? "up" : "down"}`}
+            icon={<Icon role="img" aria-hidden={false} aria-label={isUp ? "Increase" : "Decrease"} />}
         >
-            {isUp
-                ? (
-                        <ArrowIncrease
-                            role="img"
-                            aria-hidden={false}
-                            aria-label="Increase"
-                        />
-                    )
-                : (
-                        <ArrowDecrease
-                            role="img"
-                            aria-hidden={false}
-                            aria-label="Decrease"
-                        />
-                    )}
-            {isUp ? "" : "-"}
-            {Math.abs(value)}
-            {suffix}
-        </span>
+            {`${value}${suffix}`}
+        </Tag>
     );
 }
 
 function OverviewSection({ filter, kpis, onFilterChange }) {
     return (
-        <section className="card overview">
-            <header className="overview-header">
-                <h2 className="card-title">Overview</h2>
-                <div className="overview-filters">
-                    <FilterPill
-                        icon={<CircleProgressQuarter />}
-                        placeholder="Filter Quarter"
-                        clearLabel="All Quarters"
-                        value={filter.quarter}
-                        options={QUARTER_SELECT_OPTIONS}
-                        onChange={(quarter) =>
-                            onFilterChange({ ...filter, quarter })}
-                    />
-                    <FilterPill
-                        icon={<CalendarDates />}
-                        placeholder="Filter Year"
-                        value={filter.year}
-                        options={YEAR_SELECT_OPTIONS}
-                        onChange={(year) =>
-                            onFilterChange({
-                                ...filter,
-                                year: year ?? filter.year,
-                            })}
-                    />
-                </div>
-            </header>
+        <Card className="panel overview">
+            <OverviewHeader filter={filter} onFilterChange={onFilterChange} />
 
-            <div className="overview-losses">
+            <Card className="tile overview-losses">
                 <div className="overview-losses-label text-body">
                     Fraud Losses
                     <Tooltip
@@ -169,231 +74,119 @@ function OverviewSection({ filter, kpis, onFilterChange }) {
                         placement="top"
                         overlayClassName="dark-tooltip"
                     >
-                        <AlertCircle
-                            className="overview-info"
-                            role="img"
-                            aria-hidden={false}
-                            aria-label="More information"
-                        />
+                        <MoreInfoIcon className="overview-info" role="img" aria-hidden={false} aria-label="More information" />
                     </Tooltip>
                 </div>
                 <div className="overview-losses-value">
-                    <span className="text-value">
-                        {formatRM(kpis.fraudLossesAmount)}
-                    </span>
-                    <TrendBadge value={kpis.fraudLossesChangePct} suffix="%" />
+                    <span className="text-value">{formatRM(kpis.fraudLossesAmount)}</span>
+                    <TrendTag value={kpis.fraudLossesChangePct} suffix="%" />
                 </div>
-            </div>
+            </Card>
 
             <div className="overview-kpis">
                 {buildKpiCards(kpis).map((card) => (
-                    <article key={card.key} className="overview-kpi">
+                    <Card key={card.key} className="tile overview-kpi">
                         <div className="overview-kpi-value">
                             <span className="text-value">{card.value}</span>
-                            {card.change !== undefined && (
-                                <TrendBadge value={card.change} />
-                            )}
+                            <TrendTag value={card.change} />
                         </div>
-                        <div className="overview-kpi-label text-body">
-                            {card.label}
-                        </div>
-                        <p className="overview-kpi-description text-caption">
-                            {card.description}
-                        </p>
-                    </article>
+                        <div className="overview-kpi-label text-body">{card.label}</div>
+                        <p className="overview-kpi-description text-caption">{card.description}</p>
+                    </Card>
                 ))}
             </div>
-        </section>
+        </Card>
     );
 }
 
-function SummaryBarChart({
-    title,
-    metric,
-    filter,
-    resetValue,
-    onFilterChange,
-    data,
-}) {
+function SummaryBarChart({ title, metric, filterProps, data }) {
     const reducedMotion = usePrefersReducedMotion();
-
-    const axis = buildAxis(
-        Math.max(...data.map((point) => point[metric])),
-        filter.duration,
-    );
+    const { duration } = filterProps.value;
+    const axis = buildAxis(Math.max(...data.map((point) => point[metric])), duration);
     const hasHighlight = data.some((point) => point.highlighted);
-    const bars = data.map((point, index) => ({
-        ...point,
-        color: BAR_COLORS[index % BAR_COLORS.length],
-    }));
+    const bars = data.map((point, index) => ({ ...point, color: BAR_COLORS[index % BAR_COLORS.length] }));
 
     return (
-        <ChartCard
-            title={title}
-            subtitle={DURATION_SUMMARY[filter.duration]}
-            filter={(
-                <DashboardChartsFilterPopover
-                    value={filter}
-                    resetValue={resetValue}
-                    onApply={onFilterChange}
-                    ariaLabel={`Filter ${title}`}
-                />
-            )}
-        >
-            <div className="chart-card-plot">
-                <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                        data={bars}
-                        margin={{ top: 8, right: 11, bottom: 0, left: 0 }}
-                    >
-                        <CartesianGrid vertical={false} stroke={GRID_COLOR} />
-                        <XAxis {...X_AXIS_PROPS} />
-                        <YAxis
-                            {...Y_AXIS_PROPS}
-                            domain={[0, axis.max]}
-                            ticks={axis.ticks}
-                        />
-                        <RechartsTooltip
-                            cursor={{ fill: "rgba(9, 40, 95, 0.04)" }}
-                            {...CHART_TOOLTIP_PROPS}
-                        />
-                        <Bar
-                            dataKey={metric}
-                            name={title}
-                            barSize={10}
-                            radius={[2, 2, 0, 0]}
-                            isAnimationActive={!reducedMotion}
-                            animationDuration={500}
-                        >
-                            {bars.map((point) => (
-                                <Cell
-                                    key={point.key}
-                                    fill={point.color}
-                                    fillOpacity={
-                                        hasHighlight && !point.highlighted
-                                            ? 0.25
-                                            : 1
-                                    }
-                                />
-                            ))}
-                        </Bar>
-                    </BarChart>
-                </ResponsiveContainer>
-            </div>
+        <ChartCard title={title} subtitle={DURATION_SUMMARY[duration]} filterProps={filterProps}>
+            <BarChart data={bars} margin={{ top: 8, right: 11, bottom: 0, left: 0 }}>
+                <CartesianGrid vertical={false} stroke={GRID_COLOR} />
+                <XAxis {...X_AXIS_PROPS} />
+                <YAxis {...WIDE_Y_AXIS_PROPS} domain={[0, axis.max]} ticks={axis.ticks} />
+                <RechartsTooltip cursor={{ fill: "rgba(9, 40, 95, 0.04)" }} {...CHART_TOOLTIP_PROPS} />
+                <Bar
+                    dataKey={metric}
+                    name={title}
+                    barSize={10}
+                    radius={[2, 2, 0, 0]}
+                    isAnimationActive={!reducedMotion}
+                    animationDuration={500}
+                >
+                    {bars.map((point) => (
+                        <Cell key={point.key} fill={point.color} fillOpacity={hasHighlight && !point.highlighted ? 0.25 : 1} />
+                    ))}
+                </Bar>
+            </BarChart>
         </ChartCard>
     );
 }
 
-const QUARTER_PADDING_RATIO = 0.27;
-
-function RiskTrendChart({ filter, resetValue, onFilterChange, data }) {
+function RiskTrendChart({ filterProps, data }) {
     const { ref, width } = useElementWidth();
     const reducedMotion = usePrefersReducedMotion();
-
     const axis = buildAxis(
-        Math.max(
-            ...data.map((point) =>
-                Math.max(point.fraudLoss, point.fraudPrevented)),
-        ),
-        filter.duration,
+        Math.max(...data.flatMap((point) => [point.fraudLoss, point.fraudPrevented])),
+        filterProps.value.duration,
     );
-    const sidePadding
-        = data.length <= 4 ? Math.round(width * QUARTER_PADDING_RATIO) : 24;
+    const sidePadding = data.length <= 4 ? Math.round(width * QUARTER_PADDING_RATIO) : 24;
 
     return (
         <ChartCard
             className="trend-card"
             title="Financial Crime Risk Trends"
             subtitle="Fraud Loss vs Fraud Prevented"
-            filter={(
-                <DashboardChartsFilterPopover
-                    value={filter}
-                    resetValue={resetValue}
-                    onApply={onFilterChange}
-                    ariaLabel="Filter Financial Crime Risk Trends"
-                />
-            )}
+            filterProps={filterProps}
+            legend={LINE_SERIES}
+            plotRef={ref}
         >
-            <div className="chart-card-plot" ref={ref}>
-                <ResponsiveContainer width="100%" height="100%">
-                    <LineChart
-                        data={data}
-                        margin={{ top: 8, right: 41, bottom: 0, left: 30 }}
-                    >
-                        <CartesianGrid vertical={false} stroke={GRID_COLOR} />
-                        <XAxis
-                            {...X_AXIS_PROPS}
-                            padding={{ left: sidePadding, right: sidePadding }}
-                        />
-                        <YAxis
-                            {...Y_AXIS_PROPS}
-                            domain={[0, axis.max]}
-                            ticks={axis.ticks}
-                        />
-                        <RechartsTooltip
-                            cursor={{ stroke: GRID_COLOR }}
-                            {...CHART_TOOLTIP_PROPS}
-                        />
-                        {LINE_SERIES.map((series) => (
-                            <Line
-                                key={series.key}
-                                type="monotone"
-                                dataKey={series.key}
-                                name={series.name}
-                                stroke={series.color}
-                                strokeWidth={1}
-                                dot={{
-                                    r: 3,
-                                    fill: series.color,
-                                    stroke: series.color,
-                                }}
-                                activeDot={{ r: 5 }}
-                                isAnimationActive={!reducedMotion}
-                                animationDuration={500}
-                            />
-                        ))}
-                    </LineChart>
-                </ResponsiveContainer>
-            </div>
-
-            <ul className="trend-legend">
-                {LINE_SERIES.map((series) => (
-                    <li
-                        key={series.key}
-                        className="trend-legend-item text-body"
-                    >
-                        <span
-                            className="trend-legend-dot"
-                            style={{ background: series.color }}
-                        />
-                        {series.name}
-                    </li>
+            <LineChart data={data} margin={{ top: 8, right: 41, bottom: 0, left: 30 }}>
+                <CartesianGrid vertical={false} stroke={GRID_COLOR} />
+                <XAxis {...X_AXIS_PROPS} padding={{ left: sidePadding, right: sidePadding }} />
+                <YAxis {...WIDE_Y_AXIS_PROPS} domain={[0, axis.max]} ticks={axis.ticks} />
+                <RechartsTooltip cursor={{ stroke: GRID_COLOR }} {...CHART_TOOLTIP_PROPS} />
+                {LINE_SERIES.map(({ key, name, color }) => (
+                    <Line
+                        key={key}
+                        type="monotone"
+                        dataKey={key}
+                        name={name}
+                        stroke={color}
+                        strokeWidth={1}
+                        dot={{ r: 3, fill: color, stroke: color }}
+                        activeDot={{ r: 5 }}
+                        isAnimationActive={!reducedMotion}
+                        animationDuration={500}
+                    />
                 ))}
-            </ul>
+            </LineChart>
         </ChartCard>
     );
 }
 
 function RiskAppetiteStatus({ items }) {
     return (
-        <section className="card appetite">
-            <h3 className="card-title">Financial Crime Risk Appetite Status</h3>
+        <Card className="panel" title={<h3 className="card-title">Financial Crime Risk Appetite Status</h3>}>
             <div className="appetite-grid">
                 {items.map((item) => (
-                    <article key={item.key} className="appetite-item">
+                    <Card key={item.key} className="tile appetite-item">
                         <div className="appetite-item-top">
                             <span className="text-body">{item.title}</span>
-                            <span
-                                className={`status-chip status-chip-${item.tone}`}
-                            >
-                                {item.status}
-                            </span>
+                            <Tag className={`appetite-tag appetite-tag-${item.tone}`}>{item.status}</Tag>
                         </div>
                         <span className="text-value">{item.value}</span>
-                    </article>
+                    </Card>
                 ))}
             </div>
-        </section>
+        </Card>
     );
 }
 
@@ -416,8 +209,11 @@ export default function BoardOverviewCharts() {
         defaultChartFilters(DEFAULT_GLOBAL_FILTER));
 
     const resetFilters = defaultChartFilters(filter);
-    const setChartFilter = (key) => (value) =>
-        setChartFilters((prev) => ({ ...prev, [key]: value }));
+    const filterProps = (key, value) => ({
+        value,
+        resetValue: resetFilters[key],
+        onApply: (next) => setChartFilters((prev) => ({ ...prev, [key]: next })),
+    });
 
     const kpis = useMemo(() => buildKpis(filter), [filter]);
     const appetite = useMemo(() => buildAppetite(filter, kpis), [filter, kpis]);
@@ -451,45 +247,29 @@ export default function BoardOverviewCharts() {
     // };
 
     return (
-        <main className="page">
-            <div className="board-overview">
-                {/* Export is disabled for now. */}
-                {/* <ExportButton onClick={handleExport} /> */}
+        <div className="board-overview">
+            {/* <ExportButton onClick={handleExport} /> */}
 
-                <OverviewSection
-                    filter={filter}
-                    kpis={kpis}
-                    onFilterChange={setFilter}
+            <OverviewSection filter={filter} kpis={kpis} onFilterChange={setFilter} />
+
+            <div className="board-overview-charts">
+                <SummaryBarChart
+                    title="Fraud Loss"
+                    metric="fraudLoss"
+                    filterProps={filterProps("fraudLoss", fraudLoss.filter)}
+                    data={fraudLoss.data}
                 />
-
-                <div className="board-overview-charts">
-                    <SummaryBarChart
-                        title="Fraud Loss"
-                        metric="fraudLoss"
-                        filter={fraudLoss.filter}
-                        resetValue={resetFilters.fraudLoss}
-                        onFilterChange={setChartFilter("fraudLoss")}
-                        data={fraudLoss.data}
-                    />
-                    <SummaryBarChart
-                        title="Fraud Prevented"
-                        metric="fraudPrevented"
-                        filter={fraudPrevented.filter}
-                        resetValue={resetFilters.fraudPrevented}
-                        onFilterChange={setChartFilter("fraudPrevented")}
-                        data={fraudPrevented.data}
-                    />
-                </div>
-
-                <RiskTrendChart
-                    filter={trend.filter}
-                    resetValue={resetFilters.trend}
-                    onFilterChange={setChartFilter("trend")}
-                    data={trend.data}
+                <SummaryBarChart
+                    title="Fraud Prevented"
+                    metric="fraudPrevented"
+                    filterProps={filterProps("fraudPrevented", fraudPrevented.filter)}
+                    data={fraudPrevented.data}
                 />
-
-                <RiskAppetiteStatus items={appetite} />
             </div>
-        </main>
+
+            <RiskTrendChart filterProps={filterProps("trend", trend.filter)} data={trend.data} />
+
+            <RiskAppetiteStatus items={appetite} />
+        </div>
     );
 }
