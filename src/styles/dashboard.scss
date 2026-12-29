@@ -7,9 +7,44 @@
     letter-spacing: 0.2px;
 }
 
-.page-toolbar {
-    display: flex;
-    justify-content: flex-end;
+.panel.ant-card,
+.tile.ant-card {
+    border-color: var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+}
+
+// antd's clearfix would count as extra flex items.
+.tile .ant-card-body {
+    &::before,
+    &::after {
+        display: none;
+    }
+}
+
+.panel.ant-card {
+    padding: 15px 19px 19px;
+
+    &.overview {
+        padding-top: 19px;
+    }
+
+    > .ant-card-head {
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .ant-card-head-title,
+    .ant-card-extra {
+        padding: 0;
+        white-space: normal;
+    }
+
+    > .ant-card-body {
+        padding: 0;
+    }
 }
 
 .icon-button.ant-btn {
@@ -37,36 +72,5 @@
     &:focus-visible,
     &.ant-popover-open {
         background: var(--color-surface-hover);
-    }
-}
-
-.chart-card {
-    display: flex;
-    flex-direction: column;
-    min-height: 341px;
-    padding: 15px 19px 19px;
-
-    &-header {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: var(--space-3);
-
-        > .icon-button.ant-btn {
-            margin-right: -4px;
-        }
-    }
-
-    &-subtitle {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        margin: var(--space-2) 0 0;
-    }
-
-    &-plot {
-        width: 100%;
-        height: 239px;
-        margin-top: var(--space-5);
     }
 }
