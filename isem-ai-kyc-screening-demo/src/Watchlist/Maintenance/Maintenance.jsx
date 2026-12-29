@@ -1,4 +1,4 @@
-import LinkButton from "../../components/LinkButton";
+import LinkButton from "../../components/LinkButton/LinkButton";
 import { CategoryIcon, ExposureIcon } from "../../assets/icons/SVGLogo";
 import { MAINTENANCE_CATEGORY_PATH, MAINTENANCE_EXPOSURE_PATH } from "../../routePaths";
 import "./Maintenance.scss";

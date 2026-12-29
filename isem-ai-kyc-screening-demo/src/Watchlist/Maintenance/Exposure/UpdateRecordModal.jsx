@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Input, message, Select } from "antd";
-import AppModal from "../../../components/AppModal";
+import AppModal from "../../../components/AppModal/AppModal";
 import RichText from "../../../components/RichText/RichText";
 import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { toOptions } from "../../../utils/toOptions";

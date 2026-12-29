@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Button, Modal, Result, Select } from "antd";
-import AppModal from "../../../components/AppModal";
+import AppModal from "../../../components/AppModal/AppModal";
 import DataTable from "../../../components/DataTable/DataTable";
-import SearchInput from "../../../components/SearchInput";
-import ActionButton from "../../../components/ActionButton";
-import TablePager from "../../../components/TablePager";
+import SearchInput from "../../../components/SearchInput/SearchInput";
+import ActionButton from "../../../components/ActionButton/ActionButton";
+import TablePager from "../../../components/TablePager/TablePager";
 import ViewComparison from "./ViewComparison";
 import { ModalCloseIcon, ViewIcon } from "../../../assets/icons/SVGLogo";
 import { UploadDoneIcon } from "../../../assets/images/SVGImage";

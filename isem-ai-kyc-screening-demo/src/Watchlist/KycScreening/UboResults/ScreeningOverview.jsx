@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { Button, Empty } from "antd";
-import ActionButton from "../../../components/ActionButton";
-import LinkButton from "../../../components/LinkButton";
-import RecordTable from "../../../components/RecordTable";
-import SegmentTabs from "../../../components/SegmentTabs";
+import ActionButton from "../../../components/ActionButton/ActionButton";
+import LinkButton from "../../../components/LinkButton/LinkButton";
+import RecordTable from "../../../components/RecordTable/RecordTable";
+import SegmentTabs from "../../../components/SegmentTabs/SegmentTabs";
 import BuildCaseModal from "../../Ubo/BuildCaseModal";
 import DocumentHeader from "../../Ubo/DocumentHeader";
 import StatCards from "../../Ubo/StatCards";

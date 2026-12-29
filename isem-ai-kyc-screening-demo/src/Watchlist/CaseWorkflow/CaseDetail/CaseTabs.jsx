@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { Tag, Tooltip } from "antd";
-import ActionButton from "../../../components/ActionButton";
-import SegmentTabs from "../../../components/SegmentTabs";
-import RecordTable from "../../../components/RecordTable";
+import ActionButton from "../../../components/ActionButton/ActionButton";
+import SegmentTabs from "../../../components/SegmentTabs/SegmentTabs";
+import RecordTable from "../../../components/RecordTable/RecordTable";
 import MatchDetailModal from "../../Maintenance/Exposure/MatchDetailModal";
 import { CaseDetailsModal, HeadlineModal } from "./CaseModals";
 import HistoryChart from "./HistoryChart";

@@ -1,5 +1,5 @@
 import { Button, Radio, Result, Steps, Tooltip } from "antd";
-import FileDrop from "../../../components/FileDrop";
+import FileDrop from "../../../components/FileDrop/FileDrop";
 import DataTable from "../../../components/DataTable/DataTable";
 import { InfoCircleIcon, StepDoneIcon } from "../../../assets/icons/SVGLogo";
 import { UploadDoneIcon, UploadErrorIcon } from "../../../assets/images/SVGImage";

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, message } from "antd";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import LinkButton from "../../../components/LinkButton";
+import LinkButton from "../../../components/LinkButton/LinkButton";
 import { ChoiceGroup, DoneCard, ErrorCard, StepProgress, UploadFileSection, UploadSection } from "./UploadParts";
 import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { BATCH_SCREENING_PATH } from "../../../routePaths";

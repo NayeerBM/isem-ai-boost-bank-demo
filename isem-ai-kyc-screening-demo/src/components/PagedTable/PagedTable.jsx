@@ -1,7 +1,7 @@
 import { useState } from "react";
-import DataTable from "./DataTable/DataTable";
-import TablePager from "./TablePager";
-import { PAGE_SIZES } from "../utils/pageSizes";
+import DataTable from "../DataTable/DataTable";
+import TablePager from "../TablePager/TablePager";
+import { PAGE_SIZES } from "../../utils/pageSizes";
 
 export default function PagedTable({ rows, className = "", ...props }) {
     const [page, setPage] = useState(1);

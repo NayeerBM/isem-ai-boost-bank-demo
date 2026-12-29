@@ -1,11 +1,11 @@
-import DataTable from "./DataTable/DataTable";
-import SearchInput from "./SearchInput";
-import FilterModal from "./FilterModal/FilterModal";
-import TablePager from "./TablePager";
-import useLoading from "../hooks/useLoading";
-import useTable from "../hooks/useTable";
-import { actionColumn, sortBy } from "../utils/tableColumns";
-import { PAGE_SIZES } from "../utils/pageSizes";
+import DataTable from "../DataTable/DataTable";
+import SearchInput from "../SearchInput/SearchInput";
+import FilterModal from "../FilterModal/FilterModal";
+import TablePager from "../TablePager/TablePager";
+import useLoading from "../../hooks/useLoading";
+import useTable from "../../hooks/useTable";
+import { actionColumn, sortBy } from "../../utils/tableColumns";
+import { PAGE_SIZES } from "../../utils/pageSizes";
 
 const DATE = /^\d{2}-\d{2}-\d{4}$/;
 

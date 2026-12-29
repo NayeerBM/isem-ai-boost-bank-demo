@@ -1,4 +1,4 @@
-import LinkButton from "../../components/LinkButton";
+import LinkButton from "../../components/LinkButton/LinkButton";
 import { FileTextIcon, OfficeIcon, OrgChartIcon } from "../../assets/icons/SVGLogo";
 import { UBO_VIEW_SAMPLE_PATH } from "../../routePaths";
 import { withQuery } from "../../utils/withQuery";

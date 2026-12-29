@@ -1,5 +1,5 @@
 import { Pagination } from "antd";
-import { PAGE_SIZES } from "../utils/pageSizes";
+import { PAGE_SIZES } from "../../utils/pageSizes";
 
 export default function TablePager({ page, pageSize, total, onPage, onPageSize }) {
     return (

@@ -1,6 +1,6 @@
 import { Tooltip } from "antd";
-import MatchChip from "../components/MatchChip";
-import StackedTitle from "../components/StackedTitle";
+import MatchChip from "../components/MatchChip/MatchChip";
+import StackedTitle from "../components/StackedTitle/StackedTitle";
 
 const DATE = /^(\d{2})-(\d{2})-(\d{4})$/;
 const THOUSANDS = /(\d),(?=\d{3})/g;

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Button, Empty } from "antd";
 import { useHref, useNavigate } from "react-router-dom";
-import AppModal from "../../../components/AppModal";
-import SegmentTabs from "../../../components/SegmentTabs";
+import AppModal from "../../../components/AppModal/AppModal";
+import SegmentTabs from "../../../components/SegmentTabs/SegmentTabs";
 import DocumentHeader from "../../Ubo/DocumentHeader";
 import NameScreeningModal from "../../Ubo/NameScreeningModal";
 import UboSection from "../../Ubo/UboSections";

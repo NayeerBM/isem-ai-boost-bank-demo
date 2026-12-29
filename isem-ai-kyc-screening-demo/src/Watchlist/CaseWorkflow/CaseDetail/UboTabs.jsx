@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Button } from "antd";
-import ActionButton from "../../../components/ActionButton";
-import RecordTable from "../../../components/RecordTable";
-import SegmentTabs from "../../../components/SegmentTabs";
+import ActionButton from "../../../components/ActionButton/ActionButton";
+import RecordTable from "../../../components/RecordTable/RecordTable";
+import SegmentTabs from "../../../components/SegmentTabs/SegmentTabs";
 import MatchDetailModal from "../../Maintenance/Exposure/MatchDetailModal";
 import BuildCaseModal from "../../Ubo/BuildCaseModal";
 import NameScreeningModal from "../../Ubo/NameScreeningModal";

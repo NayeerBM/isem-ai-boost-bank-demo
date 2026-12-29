@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Input } from "antd";
-import { SearchIcon } from "../assets/icons/SVGLogo";
+import { SearchIcon } from "../../assets/icons/SVGLogo";
 
 export default function SearchInput({ className = "", value, ...props }) {
     const [text, setText] = useState(value);

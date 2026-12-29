@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Avatar, Button, Dropdown, Empty, message, Select, Switch, Tooltip } from "antd";
 import { useSearchParams } from "react-router-dom";
-import SegmentTabs from "../../../components/SegmentTabs";
+import SegmentTabs from "../../../components/SegmentTabs/SegmentTabs";
 import { AssignModal, DecisionModal } from "./CaseModals";
 import CasePanel from "./CasePanel";
 import CaseRail from "./CaseRail";

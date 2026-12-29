@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, message, Select } from "antd";
 import { useNavigate } from "react-router-dom";
-import LinkButton from "../../../components/LinkButton";
+import LinkButton from "../../../components/LinkButton/LinkButton";
 import {
     ChoiceGroup,
     DoneCard,

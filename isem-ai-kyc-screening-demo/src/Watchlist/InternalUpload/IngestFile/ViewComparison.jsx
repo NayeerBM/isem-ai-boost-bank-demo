@@ -1,8 +1,8 @@
 import { useState } from "react";
-import AppModal from "../../../components/AppModal";
+import AppModal from "../../../components/AppModal/AppModal";
 import DataTable from "../../../components/DataTable/DataTable";
-import SearchInput from "../../../components/SearchInput";
-import SegmentTabs from "../../../components/SegmentTabs";
+import SearchInput from "../../../components/SearchInput/SearchInput";
+import SegmentTabs from "../../../components/SegmentTabs/SegmentTabs";
 import { searchRows } from "../../../utils/searchRows";
 import { chipColumn, column, stackedColumn } from "../../../utils/tableColumns";
 import { getComparison } from "./duplicateData";

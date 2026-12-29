@@ -1,13 +1,13 @@
-import StatusTag from "../../../components/StatusTag";
+import StatusTag from "../../../components/StatusTag/StatusTag";
 import { useState } from "react";
 import { Tooltip } from "antd";
 import { useSearchParams } from "react-router-dom";
 import DataTable from "../../../components/DataTable/DataTable";
-import SearchInput from "../../../components/SearchInput";
-import TablePager from "../../../components/TablePager";
+import SearchInput from "../../../components/SearchInput/SearchInput";
+import TablePager from "../../../components/TablePager/TablePager";
 import FilterModal from "../../../components/FilterModal/FilterModal";
-import LinkButton from "../../../components/LinkButton";
-import SegmentTabs from "../../../components/SegmentTabs";
+import LinkButton from "../../../components/LinkButton/LinkButton";
+import SegmentTabs from "../../../components/SegmentTabs/SegmentTabs";
 import useLoading from "../../../hooks/useLoading";
 import useTable from "../../../hooks/useTable";
 import { ViewIcon } from "../../../assets/icons/SVGLogo";

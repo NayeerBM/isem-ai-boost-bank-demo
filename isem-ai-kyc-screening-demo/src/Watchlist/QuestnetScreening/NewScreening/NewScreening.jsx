@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Button, Input, message } from "antd";
 import { useNavigate } from "react-router-dom";
-import FileDrop from "../../../components/FileDrop";
-import LinkButton from "../../../components/LinkButton";
+import FileDrop from "../../../components/FileDrop/FileDrop";
+import LinkButton from "../../../components/LinkButton/LinkButton";
 import { ACTION_DELAY } from "../../../hooks/useLoading";
 import { QUESTNET_SCREENING_DETAIL_PATH, QUESTNET_SCREENING_PATH } from "../../../routePaths";
 import { withQuery } from "../../../utils/withQuery";

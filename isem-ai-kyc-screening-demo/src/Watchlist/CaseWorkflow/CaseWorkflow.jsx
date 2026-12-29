@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Checkbox, Drawer, message, Tooltip } from "antd";
 import { useSearchParams } from "react-router-dom";
-import ToolButton from "../../components/ToolButton";
+import ToolButton from "../../components/ToolButton/ToolButton";
 import DataTable from "../../components/DataTable/DataTable";
-import SearchInput from "../../components/SearchInput";
-import ActionButton from "../../components/ActionButton";
+import SearchInput from "../../components/SearchInput/SearchInput";
+import ActionButton from "../../components/ActionButton/ActionButton";
 import FilterModal from "../../components/FilterModal/FilterModal";
-import SegmentTabs from "../../components/SegmentTabs";
-import StackedTitle from "../../components/StackedTitle";
-import TablePager from "../../components/TablePager";
+import SegmentTabs from "../../components/SegmentTabs/SegmentTabs";
+import StackedTitle from "../../components/StackedTitle/StackedTitle";
+import TablePager from "../../components/TablePager/TablePager";
 import useLoading from "../../hooks/useLoading";
 import useTable from "../../hooks/useTable";
 import {

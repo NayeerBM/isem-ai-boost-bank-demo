@@ -1,9 +1,9 @@
 import DataTable from "../../components/DataTable/DataTable";
-import SearchInput from "../../components/SearchInput";
-import ActionButton from "../../components/ActionButton";
-import TablePager from "../../components/TablePager";
+import SearchInput from "../../components/SearchInput/SearchInput";
+import ActionButton from "../../components/ActionButton/ActionButton";
+import TablePager from "../../components/TablePager/TablePager";
 import FilterModal from "../../components/FilterModal/FilterModal";
-import LinkButton from "../../components/LinkButton";
+import LinkButton from "../../components/LinkButton/LinkButton";
 import useLoading from "../../hooks/useLoading";
 import useTable from "../../hooks/useTable";
 import { FileDownloadIcon, ViewIcon } from "../../assets/icons/SVGLogo";

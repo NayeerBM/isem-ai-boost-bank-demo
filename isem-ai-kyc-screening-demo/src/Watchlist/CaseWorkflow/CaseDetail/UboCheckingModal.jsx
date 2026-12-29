@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Button } from "antd";
-import AppModal from "../../../components/AppModal";
+import AppModal from "../../../components/AppModal/AppModal";
 import DataTable from "../../../components/DataTable/DataTable";
-import SearchInput from "../../../components/SearchInput";
+import SearchInput from "../../../components/SearchInput/SearchInput";
 import UboConfirmModal from "../../KycScreening/UboMatchSelection/UboConfirmModal";
 import DocumentTypeCard from "../../Ubo/DocumentTypeCard";
 import { searchRows } from "../../../utils/searchRows";

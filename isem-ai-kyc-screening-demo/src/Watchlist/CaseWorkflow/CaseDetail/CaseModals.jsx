@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Button, Checkbox, message, Select, Tag, Tooltip } from "antd";
-import AppModal from "../../../components/AppModal";
+import AppModal from "../../../components/AppModal/AppModal";
 import RichText from "../../../components/RichText/RichText";
-import RecordTable from "../../../components/RecordTable";
+import RecordTable from "../../../components/RecordTable/RecordTable";
 import { HeadlineLinkIcon, InfoCircleIcon } from "../../../assets/icons/SVGLogo";
 import { toOptions } from "../../../utils/toOptions";
 import { plainText } from "../../../utils/plainText";

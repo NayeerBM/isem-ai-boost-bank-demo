@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, message, Modal, Select, Steps, Switch, Tag, Upload } from "antd";
 import moment from "moment";
-import ActionButton from "../../../components/ActionButton";
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import RichText from "../../../components/RichText/RichText";
 import RichTextView from "../../../components/RichText/RichTextView";
 import { ACTION_DELAY } from "../../../hooks/useLoading";

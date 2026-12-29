@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "antd";
-import AppModal from "../../components/AppModal";
-import SearchInput from "../../components/SearchInput";
+import AppModal from "../../components/AppModal/AppModal";
+import SearchInput from "../../components/SearchInput/SearchInput";
 import { StepProgress } from "../BatchScreening/BatchUpload/UploadParts";
 import PeopleTables from "./PeopleTables";
 import { ConfirmAlertIcon } from "../../assets/images/SVGImage";

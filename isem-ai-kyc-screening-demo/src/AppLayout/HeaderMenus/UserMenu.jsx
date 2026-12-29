@@ -1,5 +1,5 @@
 import { Avatar, Button, Popover } from "antd";
-import LinkButton from "../../components/LinkButton";
+import LinkButton from "../../components/LinkButton/LinkButton";
 import {
     LogOutIcon,
     UserMenuBriefcaseIcon,

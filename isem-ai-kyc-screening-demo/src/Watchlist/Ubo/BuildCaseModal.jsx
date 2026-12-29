@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Button, Radio } from "antd";
 import { useNavigate } from "react-router-dom";
-import AppModal from "../../components/AppModal";
-import SearchInput from "../../components/SearchInput";
+import AppModal from "../../components/AppModal/AppModal";
+import SearchInput from "../../components/SearchInput/SearchInput";
 import PeopleTables from "./PeopleTables";
 import { CASE_DETAIL_PATH } from "../../routePaths";
 import { withQuery } from "../../utils/withQuery";

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, Collapse, DatePicker, Image, Input, Popover, Select, Switch } from "antd";
 import { useNavigate } from "react-router-dom";
-import FileDrop from "../../../components/FileDrop";
+import FileDrop from "../../../components/FileDrop/FileDrop";
 import { ACTION_DELAY } from "../../../hooks/useLoading";
 import {
     CancelIcon,

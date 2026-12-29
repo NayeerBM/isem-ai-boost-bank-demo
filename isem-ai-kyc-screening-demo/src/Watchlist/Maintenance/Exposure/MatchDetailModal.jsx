@@ -1,5 +1,5 @@
-import AppModal from "../../../components/AppModal";
-import MatchChip from "../../../components/MatchChip";
+import AppModal from "../../../components/AppModal/AppModal";
+import MatchChip from "../../../components/MatchChip/MatchChip";
 
 const FIELDS = [
     ["source", "Info Source"],

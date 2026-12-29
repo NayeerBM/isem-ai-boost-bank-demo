@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Button, Input, message } from "antd";
-import SearchInput from "../../../components/SearchInput";
-import ActionButton from "../../../components/ActionButton";
-import LinkButton from "../../../components/LinkButton";
-import PagedTable from "../../../components/PagedTable";
+import SearchInput from "../../../components/SearchInput/SearchInput";
+import ActionButton from "../../../components/ActionButton/ActionButton";
+import LinkButton from "../../../components/LinkButton/LinkButton";
+import PagedTable from "../../../components/PagedTable/PagedTable";
 import { DoneCard, StepProgress } from "../../BatchScreening/BatchUpload/UploadParts";
 import MatchDetailModal from "./MatchDetailModal";
 import UpdateRecordModal from "./UpdateRecordModal";
