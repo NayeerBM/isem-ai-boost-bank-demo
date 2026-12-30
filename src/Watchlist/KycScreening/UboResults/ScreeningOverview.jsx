@@ -31,7 +31,6 @@ export default function ScreeningOverview() {
 
     const query = Object.fromEntries(params);
     const tab = TABS.find(({ key }) => key === query.tab) ?? TABS[0];
-    const found = result.match.length > 0;
     const isMatch = tab.key === "match";
 
     return (
@@ -47,8 +46,8 @@ export default function ScreeningOverview() {
                 <Button type="primary" className="kyc-primary-button" onClick={() => setBuilding(true)}>Build Case</Button>
             </DocumentHeader>
 
-            <div className={`ubo-match-banner ubo-banner ubo-match-banner-${found ? "found" : "none"}`} role="status">
-                {found ? "MATCH FOUND" : "NO MATCH FOUND"}
+            <div className={`ubo-match-banner ubo-banner ubo-match-banner-${result.match.length > 0 ? "found" : "none"}`} role="status">
+                {result.match.length > 0 ? "MATCH FOUND" : "NO MATCH FOUND"}
             </div>
 
             <StatCards result={result} hits={!isMatch} />
