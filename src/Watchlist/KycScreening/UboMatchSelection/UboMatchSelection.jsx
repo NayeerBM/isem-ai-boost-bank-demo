@@ -41,14 +41,13 @@ export default function UboMatchSelection() {
     const [selectedMatch, setSelectedMatch] = useState(matches[0]?.key);
     const [documentType, setDocumentType] = useState(DOCUMENT_TYPES[0].key);
     const [confirmOpen, setConfirmOpen] = useState(false);
-    const found = matches.length > 0;
 
     const rows = searchRows(filterRows(matches, filters, FILTER_COLUMNS), query, SEARCH_KEYS);
 
     return (
         <div className="ubo-match">
-            <div className={`ubo-match-banner ubo-match-banner-${found ? "found" : "none"}`} role="status">
-                {found ? "MATCH FOUND" : "NO MATCH FOUND"}
+            <div className={`ubo-match-banner ubo-match-banner-${matches.length > 0 ? "found" : "none"}`} role="status">
+                {matches.length > 0 ? "MATCH FOUND" : "NO MATCH FOUND"}
             </div>
 
             <div className="ubo-match-toolbar">
@@ -78,7 +77,7 @@ export default function UboMatchSelection() {
             </div>
 
             <DataTable
-                className={`app-table ubo-match-table${found ? "" : " ubo-match-table-empty"}`}
+                className={`app-table ubo-match-table${matches.length > 0 ? "" : " ubo-match-table-empty"}`}
                 loading={loading}
                 columns={COLUMNS}
                 dataSource={rows}
@@ -92,7 +91,7 @@ export default function UboMatchSelection() {
                 onRow={(row) => ({ onClick: () => setSelectedMatch(row.key) })}
             />
 
-            {found && (
+            {matches.length > 0 && (
                 <section className="ubo-document" aria-labelledby="ubo-document-title">
                     <div className="ubo-document-intro">
                         <h2 id="ubo-document-title" className="text-title">Document Type</h2>
@@ -115,7 +114,7 @@ export default function UboMatchSelection() {
 
             <div className="ubo-match-buttons">
                 <LinkButton className="kyc-secondary-button" to={BACK_PATH}>Back</LinkButton>
-                {found
+                {matches.length > 0
                     ? (
                             <Button type="primary" className="kyc-primary-button" disabled={!selectedMatch} onClick={() => setConfirmOpen(true)}>
                                 Proceed
